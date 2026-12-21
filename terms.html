@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Item 2 — Terms install and find/replace</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500;600&display=swap"><link rel="stylesheet" href="style.css"></head>
+<body class="page"><div class="doc"><a class="back" href="index.html">← Back to the demo</a>
+<h1>Item 2 — Terms install and liability find/replace</h1>
+<p>Your text, placed exactly as written. No copywriting, no edits to wording. The care here is all in not breaking anything.</p>
+
+<h2>Installing the Terms text</h2>
+<ol>
+<li>Export and save the current Terms step code before touching it.</li>
+<li>Paste your final text into the Terms step as supplied, character for character.</li>
+<li>Wrap it in the step's existing type styles so it inherits <code>--wl-primary</code> and the brokerage font. The words do not change; only the colour and face follow the brokerage.</li>
+<li>Escape nothing silently. If your text contains a character that breaks the widget, I flag it to you rather than altering the text myself.</li>
+<li>Check it reads correctly on phone and desktop, and that long clauses do not overflow.</li>
+</ol>
+
+<h2>Running the find/replace table</h2>
+<p>Ten steps, one table, no improvising. The order below is what keeps a replace from corrupting the page.</p>
+<ol>
+<li><b>Back up all ten steps first</b>, as separate saved files, before a single replacement runs.</li>
+<li><b>Longest string first.</b> Running a short phrase before a longer one that contains it produces doubled or broken wording. Sorting by length prevents it.</li>
+<li><b>Whole-string, case-sensitive matching.</b> No partial or fuzzy matches.</li>
+<li><b>Skip code regions.</b> Replacements apply to visible copy, never inside URLs, class names, IDs, <code>href</code> values or script bodies, where an innocent-looking phrase can appear and break the page.</li>
+<li><b>Count every hit.</b> A dry run first, reporting how many times each string was found per step.</li>
+<li><b>Review the count with you</b> before anything is written, so an unexpected number is caught before it ships, not after.</li>
+<li><b>Apply, then re-scan</b> to confirm zero instances of the old wording remain anywhere in the ten steps.</li>
+</ol>
+
+<h2>The dry-run report you receive</h2>
+<table><tr><th>Step</th><th>Find</th><th>Hits</th><th>Status</th></tr>
+<tr><td>Step 1 — Home</td><td>[old liability wording]</td><td>3</td><td>Ready</td></tr>
+<tr><td>Step 2 — Property</td><td>[old liability wording]</td><td>1</td><td>Ready</td></tr>
+<tr><td>Step 4 — Capital</td><td>[second string]</td><td>0</td><td>Not found — flagged to you</td></tr>
+<tr><td>Step 7 — Terms</td><td>[second string]</td><td>2</td><td>Ready</td></tr></table>
+<p>A zero is reported, never guessed at. If a string in your table does not appear anywhere, I tell you before touching the rest, because it usually means the wording on the page differs slightly from the table.</p>
+
+<div class="cal"><b>The one case I will stop and ask about.</b> If a find string appears inside a link, a script, or a tracking parameter rather than in visible copy, replacing it would break the page. I pause and confirm with you rather than deciding on your behalf. That is the only kind of question you should expect from me during this job.</div>
+
+<h2>What you get at handover</h2>
+<ul>
+<li>Backups of all ten steps as they were before any edit.</li>
+<li>The ten wired steps on the cloned draft funnel, payments still in test mode.</li>
+<li>The clone test, recorded step by step, showing a re-brand from one place with no code edits.</li>
+<li>A plain-English guide, about one page, showing exactly where to change each value.</li>
+<li>The dry-run and post-run counts for every find/replace string.</li>
+</ul>
+</div></body></html>

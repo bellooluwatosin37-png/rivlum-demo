@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>White-label engine — demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500&family=DM+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="shell">
+<aside class="panel">
+  <div class="ph"><span class="dot"></span><b>GHL Custom Values</b></div>
+  <p class="pn">Edit here. Every step re-brands. No code touched.</p>
+  <div class="presets"><span>Clone test:</span>
+    <button data-p="0" class="on">Rivlum</button><button data-p="1">Hartwell</button><button data-p="2">Meridian</button>
+  </div>
+  <label>WL_Brand_Name<input id="v_name" value="Rivlum Partners"></label>
+  <label>WL_Page_Name<input id="v_page" value="Rivlum Partners | Space Planning &amp; Capital"></label>
+  <label>WL_Logo_URL<input id="v_logo" placeholder="https://… (blank = wordmark)"></label>
+  <div class="row">
+    <label>WL_Primary<span class="cw"><input type="color" id="v_pri" value="#3c3836"><i id="h_pri">#3c3836</i></span></label>
+    <label>WL_Accent<span class="cw"><input type="color" id="v_acc" value="#ae7b66"><i id="h_acc">#ae7b66</i></span></label>
+  </div>
+  <div class="row">
+    <label>WL_Surface<span class="cw"><input type="color" id="v_sur" value="#f7f5f2"><i id="h_sur">#f7f5f2</i></span></label>
+    <label>WL_Font_Head<select id="v_font"><option value="'Cormorant Garamond',Georgia,serif">Cormorant</option><option value="'Playfair Display',Georgia,serif">Playfair</option><option value="Georgia,'Times New Roman',serif">Georgia</option><option value="'DM Sans',system-ui,sans-serif">DM Sans</option></select></label>
+  </div>
+  <div class="tabline"><b>Browser tab now:</b><span id="tabv"></span></div>
+  <div class="pf"><a href="code.html">See the code →</a><a href="terms.html">Item 2 →</a></div>
+</aside>
+
+<main class="stage">
+  <div class="bar"><span id="stepname">Step 1 of 10 — Home</span><div class="steps"><button class="on" data-s="0">1</button><button data-s="1">2</button><button data-s="2">3</button></div></div>
+
+  <div class="frame">
+    <header class="fh"><div class="logo" id="logo"></div><nav><a>HOME</a><a>SPACE PLANNING</a><a>CAPITAL LENDING</a><a>CONTACT</a></nav><span class="arw">↗</span></header>
+
+    <section class="step" id="s0">
+      <p class="eye">CHOOSE YOUR PATH</p>
+      <h1>Two disciplines.<br>One investment strategy.</h1>
+      <p class="lead"><b data-wl="name"></b> gives residential investors both halves of the deal: a 2D layout planned for resale, and the private money matched to it — before the rehab money is spent.</p>
+      <div class="cards"><div class="card"><h3>Space planning</h3><p>Layouts planned for resale, by <b data-wl="name"></b>.</p><span class="btn">Discover options</span></div><div class="card"><h3>Capital lending</h3><p>Private money matched to the plan through <b data-wl="name"></b>.</p><span class="btn">Apply now</span></div></div>
+      <p class="fine">Brought to you by <b data-wl="name"></b>, powered by the spatial design and private capital infrastructure of Rivlum.</p>
+    </section>
+
+    <section class="step" id="s1" hidden>
+      <p class="eye">STEP 2</p><h1>Tell us about the property.</h1>
+      <p class="lead"><b data-wl="name"></b> uses this to match the layout to the resale target.</p>
+      <div class="form"><label>Property address<input placeholder="123 Main St"></label><div class="row2"><label>Beds<input placeholder="3"></label><label>Baths<input placeholder="2"></label></div><span class="btn">Continue</span></div>
+      <p class="fine">Your information is handled under the <b data-wl="name"></b> privacy terms.</p>
+    </section>
+
+    <section class="step" id="s2" hidden>
+      <p class="eye">STEP 3</p><h1>Choose your plan.</h1>
+      <p class="lead">Billing is handled by <b data-wl="name"></b>. Payments shown in test mode.</p>
+      <div class="tiers"><div class="tier"><h3>Layout only</h3><b>$1,450</b><span class="btn gh">Select</span></div><div class="tier hl"><span class="tag">Most chosen</span><h3>Layout + capital match</h3><b>$2,900</b><span class="btn">Select</span></div></div>
+      <p class="fine">Processed securely for <b data-wl="name"></b>.</p>
+    </section>
+  </div>
+  <p class="note">Three of the ten steps, shown with the brokerage's own branding pulled from the values on the left. Static demo of the wiring pattern, not a copy of the live funnel.</p>
+</main></div>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How the wiring is structured</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500;600&display=swap"><link rel="stylesheet" href="style.css"></head>
+<body class="page"><div class="doc"><a class="back" href="index.html">← Back to the demo</a>
+<h1>How the wiring is structured</h1>
+<p>One block per step, pasted at the top of the step's existing Custom Code widget. Nothing below it changes. This is the structure behind the demo.</p>
+
+<h2>1. One source of truth per step</h2>
+<p>A single block reads every <code>WL_*</code> value once, writes them into CSS variables on <code>:root</code>, and sets the tab title. Every colour, font and name on the step then points at a variable instead of a hard-coded value.</p>
+<pre>&lt;script&gt;
+(function(){
+  <span class="cm">// GHL merge fields render server-side, before this runs.</span>
+  var WL = {
+    name:    <span class="s">"{{ custom_values.wl_brand_name }}"</span>,
+    page:    <span class="s">"{{ custom_values.wl_page_name }}"</span>,
+    logo:    <span class="s">"{{ custom_values.wl_logo_url }}"</span>,
+    primary: <span class="s">"{{ custom_values.wl_primary }}"</span>,
+    accent:  <span class="s">"{{ custom_values.wl_accent }}"</span>,
+    surface: <span class="s">"{{ custom_values.wl_surface }}"</span>,
+    font:    <span class="s">"{{ custom_values.wl_font_head }}"</span>
+  };
+
+  <span class="cm">// Fallbacks: an empty or unrendered value never blanks the page.</span>
+  var F = { name:"Your Brokerage", primary:"#3c3836", accent:"#ae7b66",
+            surface:"#f7f5f2", font:"Georgia, serif" };
+  function val(v, f){ v = (v||"").trim();
+    return (!v || v.charAt(0) === "{") ? f : v; }
+
+  var r = document.documentElement.style;
+  r.setProperty(<span class="s">"--wl-primary"</span>, val(WL.primary, F.primary));
+  r.setProperty(<span class="s">"--wl-accent"</span>,  val(WL.accent,  F.accent));
+  r.setProperty(<span class="s">"--wl-surface"</span>, val(WL.surface, F.surface));
+  r.setProperty(<span class="s">"--wl-font-head"</span>, val(WL.font, F.font));
+
+  window.WL = WL; window.WLv = val; window.WLf = F;
+})();
+&lt;/script&gt;</pre>
+<div class="cal"><b>Why the <code>charAt(0) === "{"</code> check matters.</b> If a Custom Value is missing or a step is previewed outside the funnel, GHL leaves the raw <code>{{ … }}</code> text in place. Without this guard the brokerage sees literal braces on a live page. With it, the fallback takes over silently.</div>
+
+<h2>2. The name, in all 16 places at once</h2>
+<p>Your home step alone carries <b>16</b> copies of <code>[Insert Brokerage Name Here]</code> and <b>4</b> of the logo placeholder. Each text copy becomes a tagged span once, then one line updates all of them.</p>
+<pre><span class="cm">// Before (repeated 16 times, each one a future edit)</span>
+&lt;p&gt;[Insert Brokerage Name Here] gives residential investors…&lt;/p&gt;
+
+<span class="cm">// After</span>
+&lt;p&gt;&lt;span data-wl="name"&gt;&lt;/span&gt; gives residential investors…&lt;/p&gt;
+
+<span class="cm">// One line fills every instance on the step</span>
+var nm = WLv(WL.name, WLf.name);
+[].forEach.call(document.querySelectorAll(<span class="s">'[data-wl="name"]'</span>),
+  function(el){ el.textContent = nm; });</pre>
+
+<h2>3. Logo, with a wordmark fallback</h2>
+<p>A brokerage without a logo file still gets a clean header rather than a broken image icon.</p>
+<pre>var box = document.querySelector(<span class="s">'[data-wl="logo"]'</span>), url = (WL.logo||"").trim();
+<span class="k">if</span> (url &amp;&amp; url.charAt(0) !== "{") {
+  var img = new Image();
+  img.alt = nm;
+  img.onerror = function(){ box.textContent = nm; };  <span class="cm">// dead URL → wordmark</span>
+  img.src = url;
+  box.appendChild(img);
+} <span class="k">else</span> { box.textContent = nm; }</pre>
+
+<h2>4. The tab title</h2>
+<p>Right now <code>site.rivlum.com</code> serves an empty <code>&lt;title&gt;</code>, so the browser tab shows the bare URL and search engines have nothing to display. <code>WL_Page_Name</code> fixes that per step.</p>
+<pre>document.title = WLv(WL.page, nm);</pre>
+
+<h2>5. Fonts</h2>
+<p>If the brokerage's font is a Google font, the family name alone is enough to drive both the stylesheet request and the CSS variable, so no step needs editing when a brokerage picks a different face.</p>
+<pre>var fam = WLv(WL.font, WLf.font);
+<span class="k">if</span> (/^[A-Za-z0-9 ]+$/.test(fam)) {              <span class="cm">// plain family name</span>
+  var l = document.createElement(<span class="s">"link"</span>);
+  l.rel = <span class="s">"stylesheet"</span>;
+  l.href = <span class="s">"https://fonts.googleapis.com/css2?family="</span> +
+           encodeURIComponent(fam) + <span class="s">":wght@300;400;500;600&amp;display=swap"</span>;
+  document.head.appendChild(l);
+  fam = <span class="s">"'"</span> + fam + <span class="s">"', Georgia, serif"</span>;
+}
+document.documentElement.style.setProperty(<span class="s">"--wl-font-head"</span>, fam);</pre>
+
+<h2>6. The CSS side</h2>
+<p>Every hard-coded colour in the existing stylesheet is swapped for its variable. Nothing about the layout or the design changes.</p>
+<pre><span class="cm">/* before */</span>  .hero h1 { color:#3c3836; font-family:'Cormorant Garamond',serif; }
+<span class="cm">/* after  */</span>  .hero h1 { color:var(--wl-primary); font-family:var(--wl-font-head); }
+
+<span class="cm">/* after  */</span>  .cta     { background:var(--wl-accent); }
+<span class="cm">/* after  */</span>  body     { background:var(--wl-surface); }</pre>
+
+<h2>7. The clone test</h2>
+<ol>
+<li>Clone the funnel into a fresh sub-account.</li>
+<li>Set the <code>WL_*</code> values there, and nothing else.</li>
+<li>Load all ten steps. Name, logo, colours, fonts and tab title follow, with zero code edits.</li>
+<li>Clear one value deliberately and confirm the fallback holds instead of showing braces.</li>
+<li>Record the pass, step by step, in the handover guide.</li>
+</ol>
+<div class="cal"><b>Safeguards, as the brief asks.</b> Every page's code is exported and saved before the first edit. All work happens on a cloned draft funnel. Payments stay in test mode. No access to Conversations is needed or requested.</div>
+
+<h2>What the brokerage edits, afterwards</h2>
+<table><tr><th>Custom Value</th><th>What it changes</th><th>Format</th></tr>
+<tr><td>WL_Brand_Name</td><td>Every mention of the brokerage, all steps</td><td>Plain text</td></tr>
+<tr><td>WL_Page_Name</td><td>Browser tab and page title</td><td>Plain text</td></tr>
+<tr><td>WL_Logo_URL</td><td>Header logo, falls back to the name</td><td>Direct image URL</td></tr>
+<tr><td>WL_Primary</td><td>Headings and body text</td><td>Hex, e.g. #3c3836</td></tr>
+<tr><td>WL_Accent</td><td>Buttons, links, highlights</td><td>Hex</td></tr>
+<tr><td>WL_Surface</td><td>Page background</td><td>Hex</td></tr>
+<tr><td>WL_Font_Head</td><td>Heading font</td><td>Google font family name</td></tr></table>
+<p class="note" style="color:#7d756e">Your spec document is the authority. Where it names values or behaviour differently from the above, the spec wins and I will follow it exactly.</p>
+</div></body></html>
