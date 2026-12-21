@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoove Art — trade registration for the January markets</title>
+<meta name="description" content="Register as a trade buyer with Zoove Art at the January markets. Wholesale pricing on framed hand-painted oil paintings, $750 order minimum, USA manufactured.">
+<style>
+  :root{
+    --ink:#121214;
+    --ink-2:#3A3A3F;
+    --paper:#F7F6F3;
+    --paper-2:#EDEBE5;
+    --line:#D6D3CA;
+    --green:#1F5F52;      /* one signal colour, used only for the trade action */
+    --green-dk:#143F36;
+    --rail:260px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:16.5px;line-height:1.6}
+  img{max-width:100%;display:block}
+  a{color:var(--green-dk)}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+  .demonote{background:#1A1A1E;color:#E6E0D2;font-size:13.5px;line-height:1.5;padding:12px 18px}
+  .demonote b{color:#86C2B0}
+
+  /* ---------- shell: fixed left rail, content right. No centred hero. ---------- */
+  .shell{display:grid;grid-template-columns:var(--rail) 1fr;min-height:100vh}
+
+  aside.rail{background:var(--ink);color:#E8E6E0;padding:26px 22px 30px;position:sticky;top:0;height:100vh;overflow-y:auto}
+  aside.rail .logo{background:#fff;padding:14px 12px;border-radius:2px;margin-bottom:24px}
+  aside.rail .logo img{width:100%}
+  .railLabel{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8A8780;margin:0 0 12px;font-weight:600}
+  .shows{list-style:none;margin:0 0 28px;padding:0}
+  .shows li{margin-bottom:6px}
+  .shows button{
+    width:100%;text-align:left;background:none;border:1px solid rgba(255,255,255,.16);
+    color:#E8E6E0;font:inherit;font-size:15px;padding:12px 13px;border-radius:2px;cursor:pointer;line-height:1.35
+  }
+  .shows button:hover{border-color:rgba(255,255,255,.45)}
+  .shows button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+  .shows .when{display:block;font-size:12px;color:#A7A49C;margin-top:3px}
+  .shows button[aria-pressed="true"] .when{color:#C6E4DA}
+  .railFact{border-top:1px solid rgba(255,255,255,.14);padding-top:18px;font-size:13.5px;color:#A7A49C}
+  .railFact strong{color:#fff;display:block;font-size:19px;margin-bottom:2px}
+
+  main{padding:0}
+  .bar{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:20}
+  .bar .in{display:flex;align-items:center;gap:18px;padding:14px 34px;flex-wrap:wrap}
+  .bar .in p{margin:0;font-size:14px;color:var(--ink-2)}
+  .bar .in .sep{color:var(--line)}
+  .btn{display:inline-block;text-decoration:none;font:inherit;font-size:15px;font-weight:600;
+    padding:12px 20px;border-radius:2px;cursor:pointer;border:1px solid transparent}
+  .btn-green{background:var(--green);color:#fff;border-color:var(--green)}
+  .btn-green:hover{background:var(--green-dk);border-color:var(--green-dk)}
+  .btn-ink{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn-line{background:none;color:var(--ink);border-color:var(--ink)}
+  .btn-line:hover{background:var(--paper-2)}
+  .bar .btn{margin-left:auto}
+
+  .pad{padding:40px 34px 10px}
+  .head{display:grid;grid-template-columns:1.25fr .75fr;gap:46px;align-items:start}
+  h1{font-size:clamp(28px,3.6vw,46px);line-height:1.06;letter-spacing:-.02em;margin:0 0 16px;font-weight:600}
+  .showname{color:var(--green)}
+  .lede{font-size:18px;color:var(--ink-2);margin:0 0 22px;max-width:52ch}
+  .facts{border:1px solid var(--line);background:#fff}
+  .facts div{display:flex;justify-content:space-between;gap:14px;padding:13px 16px;border-bottom:1px solid var(--line);font-size:15px}
+  .facts div:last-child{border-bottom:0}
+  .facts dt,.facts span.k{color:var(--ink-2)}
+  .facts span.v{font-weight:600;text-align:right}
+
+  /* ---------- registration: the actual deliverable, given the weight ---------- */
+  .reg{margin:44px 34px 0;border:2px solid var(--ink);background:#fff}
+  .reg .regHead{background:var(--ink);color:#fff;padding:18px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .reg .regHead h2{margin:0;font-size:21px;font-weight:600}
+  .reg .regHead p{margin:0;font-size:13.5px;color:#A7A49C}
+  .steps{display:flex;gap:6px;margin-left:auto;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .steps span{padding:5px 11px;border:1px solid rgba(255,255,255,.28);border-radius:999px;color:#A7A49C}
+  .steps span.on{background:#fff;color:var(--ink);border-color:#fff;font-weight:700}
+  .regBody{padding:26px 24px 28px}
+  fieldset{border:0;margin:0;padding:0}
+  fieldset[hidden]{display:none}
+  legend{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--green-dk);font-weight:700;margin-bottom:16px}
+  .rows{display:grid;gap:16px}
+  .r2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  label{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-weight:600;margin-bottom:6px}
+  input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 13px;border:1px solid var(--line);border-radius:2px;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+  .hint{font-size:13px;color:var(--ink-2);margin:6px 0 0}
+  .nav{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;align-items:center}
+  .err{color:#A32E13;font-size:14px;margin:12px 0 0}
+  .err[hidden]{display:none}
+  .done{padding:28px 24px;background:#F0F6F3;border-top:2px solid var(--green)}
+  .done[hidden]{display:none}
+  .done h3{margin:0 0 10px;font-size:21px;color:var(--green-dk)}
+  .done .pix{margin-top:16px;background:var(--ink);color:#86C2B0;padding:12px 14px;border-radius:2px;font-size:13px;overflow-x:auto}
+
+  /* ---------- catalogue: dense, SKU-led, price gated (as the real store does) ---------- */
+  .cat{padding:52px 34px 20px}
+  .cat h2{margin:0 0 6px;font-size:clamp(24px,2.6vw,32px);font-weight:600;letter-spacing:-.01em}
+  .cat .sub{margin:0 0 22px;color:var(--ink-2);max-width:62ch}
+  .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
+  .tools button{background:#fff;border:1px solid var(--line);border-radius:2px;padding:9px 15px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink-2)}
+  .tools button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tools .count{margin-left:auto;font-size:14px;color:var(--ink-2)}
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+  .p{border:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
+  .p[hidden]{display:none}
+  .p .im{background:var(--paper-2);aspect-ratio:4/5;overflow:hidden}
+  .p .im img{width:100%;height:100%;object-fit:cover}
+  .p .meta{padding:13px 14px 15px;display:flex;flex-direction:column;gap:5px;flex:1}
+  .p h3{margin:0;font-size:16.5px;font-weight:600;line-height:1.3}
+  .p .sku{font-size:12.5px;color:var(--ink-2);letter-spacing:.05em}
+  .p .size{font-size:13.5px;color:var(--ink-2)}
+  .p .price{margin-top:auto;padding-top:9px;font-size:14px;color:var(--green-dk);font-weight:600;border-top:1px solid var(--paper-2)}
+  .p .pre{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:var(--paper-2);
+    color:var(--ink-2);padding:3px 8px;border-radius:999px;align-self:flex-start}
+
+  footer{margin-top:56px;background:var(--ink);color:#A7A49C;font-size:14px;padding:34px}
+  footer .fin{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
+  footer a{color:#E8E6E0}
+  footer h4{margin:0 0 10px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#86C2B0}
+  .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.13);margin-top:24px;padding-top:15px;font-size:13px;opacity:.78}
+
+  @media (max-width:1000px){
+    .shell{grid-template-columns:1fr}
+    aside.rail{position:static;height:auto;padding:20px}
+    aside.rail .logo{max-width:240px}
+    .shows{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-bottom:20px}
+    .shows li{margin:0}
+    .head{grid-template-columns:1fr;gap:26px}
+    .pad,.cat{padding-left:20px;padding-right:20px}
+    .reg{margin-left:20px;margin-right:20px}
+    .bar .in{padding:12px 20px}
+    footer{padding:26px 20px}
+    footer .fin{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .r2{grid-template-columns:1fr}
+    .bar .btn{margin-left:0;width:100%;text-align:center}
+    .steps{margin-left:0;width:100%}
+  }
+</style>
+</head>
+<body>
+
+<div class="demonote">
+  <b>Design concept only — not affiliated with Zoove Art.</b> Built by Bello Tech Solutions from the live store at zooveart.com. The logo and every painting are hotlinked from that store and the SKUs, sizes, $750 minimum and gated pricing are as they appear there. <b>The three show names and dates below are [placeholder]</b> — the job post says “three January markets” without naming them, so nothing has been invented. Swap them for the real ones.
+</div>
+
+<div class="shell">
+
+  <aside class="rail">
+    <div class="logo">
+      <img src="https://cdn.shopify.com/s/files/1/0750/7211/0883/files/ZOOVEART-logo.png?v=1767330144"
+           alt="Zoove Art"
+           onerror="this.closest('.logo').innerHTML='<span style=&quot;font:700 20px/1.2 system-ui,sans-serif;color:#121214;letter-spacing:.08em&quot;>ZOOVE ART</span>'">
+    </div>
+
+    <p class="railLabel">Choose your show</p>
+    <ul class="shows" id="shows">
+      <li><button data-show="a" aria-pressed="true">[Show 1 — name to be supplied]<span class="when">[January 2027 · city]</span></button></li>
+      <li><button data-show="b" aria-pressed="false">[Show 2 — name to be supplied]<span class="when">[January 2027 · city]</span></button></li>
+      <li><button data-show="c" aria-pressed="false">[Show 3 — name to be supplied]<span class="when">[January 2027 · city]</span></button></li>
+    </ul>
+
+    <div class="railFact">
+      <strong>$750</strong>
+      Low order minimum — the same figure the live cart shows.
+      <p style="margin:14px 0 0">USA manufacturer of framed, hand-painted oil paintings, sold wholesale to retailers and designers.</p>
+      <p style="margin:12px 0 0">info@zooveart.com</p>
+    </div>
+  </aside>
+
+  <main>
+    <div class="bar"><div class="in">
+      <p><strong>Trade only.</strong> Every account is approved by a person at Zoove Art.</p>
+      <span class="sep">·</span>
+      <p>Wholesale prices stay hidden until approval.</p>
+      <a class="btn btn-green" href="#register">Register for this show</a>
+    </div></div>
+
+    <div class="pad">
+      <div class="head">
+        <div>
+          <h1>Trade registration —<br><span class="showname" id="h1show">[Show 1 — name to be supplied]</span></h1>
+          <p class="lede">Register before the doors open and your wholesale pricing is live the moment you walk the stand. Same catalogue, same $750 minimum, no waiting at the booth.</p>
+          <a class="btn btn-ink" href="#register">Start registration</a>
+          <a class="btn btn-line" href="#catalogue" style="margin-left:8px">See the collection</a>
+        </div>
+        <div class="facts">
+          <div><span class="k">Show</span><span class="v mono" id="f-show">[placeholder]</span></div>
+          <div><span class="k">Dates</span><span class="v mono" id="f-dates">[placeholder]</span></div>
+          <div><span class="k">Booth</span><span class="v mono" id="f-booth">[placeholder]</span></div>
+          <div><span class="k">Order minimum</span><span class="v">$750</span></div>
+          <div><span class="k">Approval</span><span class="v">Manual, by Zoove Art</span></div>
+          <div><span class="k">Prices shown</span><span class="v">After approval only</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ REGISTRATION ============ -->
+    <section class="reg" id="register">
+      <div class="regHead">
+        <div>
+          <h2>Trade buyer registration</h2>
+          <p>Takes about a minute. We approve by hand, usually same day.</p>
+        </div>
+        <div class="steps" aria-hidden="true">
+          <span class="on" id="s1">1 · Business</span>
+          <span id="s2">2 · Buying</span>
+          <span id="s3">3 · Confirm</span>
+        </div>
+      </div>
+
+      <div class="regBody">
+        <form id="regform" novalidate>
+          <fieldset id="fs1">
+            <legend>Step 1 — your business</legend>
+            <div class="rows">
+              <div class="r2">
+                <div><label for="biz">Business name</label><input id="biz" autocomplete="organization"></div>
+                <div><label for="who">Your name</label><input id="who" autocomplete="name"></div>
+              </div>
+              <div class="r2">
+                <div><label for="mail">Work email</label><input id="mail" type="email" autocomplete="email"></div>
+                <div><label for="tel">Phone</label><input id="tel" type="tel" autocomplete="tel"></div>
+              </div>
+              <div>
+                <label for="type">Type of business</label>
+                <select id="type">
+                  <option>Retailer — home décor or furniture</option>
+                  <option>Interior designer</option>
+                  <option>Hospitality / contract</option>
+                  <option>Gallery</option>
+                  <option>Staging</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div>
+                <label for="resale">Resale or tax ID</label>
+                <input id="resale" placeholder="Optional at this stage">
+                <p class="hint">Needed before the first wholesale order ships, not to register.</p>
+              </div>
+            </div>
+            <div class="nav"><button class="btn btn-ink" type="button" id="to2">Continue →</button></div>
+          </fieldset>
+
+          <fieldset id="fs2" hidden>
+            <legend>Step 2 — what you buy</legend>
+            <div class="rows">
+              <div class="r2">
+                <div>
+                  <label for="sizes">Sizes you stock most</label>
+                  <select id="sizes">
+                    <option>36x48</option><option selected>40x60</option>
+                    <option>48x72</option><option>60x60</option><option>60x80</option>
+                    <option>A mix</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="frames">Frame finish</label>
+                  <select id="frames">
+                    <option>Black frame</option><option>Gold frame</option>
+                    <option>Silver frame</option><option>A mix</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="themes">Themes</label>
+                <select id="themes">
+                  <option>Abstract</option><option>Landscape</option>
+                  <option>Floral</option><option>Across the range</option>
+                </select>
+              </div>
+              <div>
+                <label for="notes">Anything we should know</label>
+                <textarea id="notes" rows="3" placeholder="Store size, how many pieces you turn in a quarter, a custom size you keep asking for."></textarea>
+              </div>
+            </div>
+            <div class="nav">
+              <button class="btn btn-line" type="button" id="back1">← Back</button>
+              <button class="btn btn-ink" type="button" id="to3">Continue →</button>
+            </div>
+          </fieldset>
+
+          <fieldset id="fs3" hidden>
+            <legend>Step 3 — confirm</legend>
+            <div class="facts" id="summary" style="margin-bottom:18px"></div>
+            <label style="text-transform:none;letter-spacing:0;font-weight:400;font-size:15.5px;display:flex;gap:10px;align-items:flex-start">
+              <input type="checkbox" id="agree" style="width:auto;margin-top:4px">
+              <span>I am registering on behalf of a business and understand the $750 order minimum.</span>
+            </label>
+            <p class="err" id="err" hidden></p>
+            <div class="nav">
+              <button class="btn btn-line" type="button" id="back2">← Back</button>
+              <button class="btn btn-green" type="submit">Submit registration</button>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+
+      <div class="done" id="done" hidden>
+        <h3>Registration received</h3>
+        <p id="doneMsg" style="margin:0"></p>
+        <div class="pix" id="pix"></div>
+        <p class="hint" style="margin-top:14px">Demo only — nothing is sent, stored or tracked. The block above shows the shape of the event the live build would send to the Meta Pixel and Conversions API, so only a qualified trade lead counts as a conversion.</p>
+      </div>
+    </section>
+
+    <!-- ============ CATALOGUE ============ -->
+    <section class="cat" id="catalogue">
+      <h2>What is on the stand</h2>
+      <p class="sub">Every painting below is hotlinked live from zooveart.com, with its real title, SKU where the store lists one, and its real size. Prices stay hidden exactly as they do on the store — that gating is deliberate and is kept intact.</p>
+
+      <div class="tools" role="group" aria-label="Filter the collection">
+        <button data-f="all" aria-pressed="true">Everything</button>
+        <button data-f="4060" aria-pressed="false">40x60</button>
+        <button data-f="4872" aria-pressed="false">48x72</button>
+        <button data-f="3648" aria-pressed="false">36x48</button>
+        <button data-f="preorder" aria-pressed="false">Preorder</button>
+        <span class="count" id="count"></span>
+      </div>
+
+      <div class="pgrid" id="pgrid">
+        <!-- filled by script from verified data -->
+      </div>
+    </section>
+
+    <footer>
+      <div class="fin">
+        <div>
+          <p style="color:#fff;font-size:19px;margin:0 0 8px;letter-spacing:.06em">ZOOVE ART</p>
+          <p style="margin:0">Framed hand-painted oil paintings, made in the USA, sold wholesale to retailers and designers.</p>
+          <p style="margin:12px 0 0"><a href="mailto:info@zooveart.com">info@zooveart.com</a></p>
+        </div>
+        <div>
+          <h4>Trade</h4>
+          <p style="margin:0 0 7px"><a href="#register">Register for a show</a></p>
+          <p style="margin:0 0 7px"><a href="#catalogue">Collection</a></p>
+          <p style="margin:0">Catalogues</p>
+        </div>
+        <div>
+          <h4>Shop by</h4>
+          <p style="margin:0 0 7px">Size · 36x48 to 60x80</p>
+          <p style="margin:0 0 7px">Frame · black, gold, silver</p>
+          <p style="margin:0">Theme · abstract, landscape, floral</p>
+        </div>
+        <div class="fine">
+          Concept layout by Bello Tech Solutions, December 2026. Not affiliated with or endorsed by Zoove Art.
+          The live store's footer currently reads “Copyright © 2025 Zoove Art”.
+        </div>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  /* ---- verified product data, read from zooveart.com/products.json ---- */
+  var PRODUCTS=[
+    {t:"Moonlit", sku:"", size:"40x60", f:"4060", pre:false,
+     u:"https://cdn.shopify.com/s/files/1/0750/7211/0883/files/4060_Art_Abstract_Painting_Moonlit_2100_1454x_f47c6cd4-46b1-4e47-a80a-9ef509c4d638.png?v=1737652513"},
+    {t:"Crimson Pulse", sku:"", size:"36x48", f:"3648", pre:true,
+     u:"https://cdn.shopify.com/s/files/1/0750/7211/0883/files/3648_Art_Abstract_Painting_Crimson_Pulse_2100_1454x_e2d6b0ae-58b0-47d6-9a05-db24ab3b5b5f.png?v=1745786211"},
+    {t:"Nexus", sku:"", size:"48x72", f:"4872", pre:true,
+     u:"https://cdn.shopify.com/s/files/1/0750/7211/0883/files/4872_Art_Abstract_Painting_Nexus_2100_1454x_e7c6c001-4095-4ce9-93dc-2889796a1faf.jpg?v=1763482582"},
+    {t:"Gilded Motion", sku:"", size:"48x72", f:"4872", pre:true,
+     u:"https://cdn.shopify.com/s/files/1/0750/7211/0883/files/4872_Art_Abstract_Painting_Deco_Rhythm_2100_1454x_e8328ed8-56ba-4fac-8790-5903ee304b14.jpg?v=1763482491"},
+    {t:"Deco Rhythm", sku:"", size:"48x72", f:"4872", pre:true,
+     u:"https://cdn.shopify.com/s/files/1/0750/7211/0883/files/4872_Art_Abstract_Painting_Impasto_Circles_2100_1454x_955b1183-bff9-4ceb-93e7-381a668d46e7.jpg?v=1763482395"},
+    {t:"Interference Pattern", sku:"", size:"48x72", f:"4872", pre:true,
+     u:"https://cdn.shopify.com/s/files/1/0750/7211/0883/files/4872_Art_Abstract_Painting_Interference_Pattern_2100_1454x_87a9f310-7ef2-48ee-b96b-149cfc629c38.jpg?v=1763482273"},
+    {t:"Phantom", sku:"", size:"48x72", f:"4872", pre:true,
+     u:"https://cdn.shopify.com/s/files/1/0750/7211/0883/files/4872_Art_Abstract_Painting_Phantom_2100_1454x_8f48df6f-2337-48fe-b050-cac531812c36.jpg?v=1763482249"},
+    {t:"Silvered Dust", sku:"", size:"48x72", f:"4872", pre:true,
+     u:"https://cdn.shopify.com/s/files/1/0750/7211/0883/files/4872_Art_Abstract_Painting_Silvered_Dust_2100_1454x_f879a0d4-d8a5-4064-ae84-4ced380c1c04.jpg?v=1763482229"},
+    {t:"Rose Ash", sku:"", size:"48x72", f:"4872", pre:true,
+     u:"https://cdn.shopify.com/s/files/1/0750/7211/0883/files/4872_Art_Abstract_Painting_Rose_Ash_2100_1454x_03fe5127-9ed6-4d58-931a-63312d010492.png?v=1767408752"},
+    {t:"Earthy Vessel", sku:"", size:"48x72", f:"4872", pre:true,
+     u:"https://cdn.shopify.com/s/files/1/0750/7211/0883/files/4872_Art_Abstract_Painting_Earthy_Vessel_2100_1454x_a9d0bca6-59dc-44b6-b1d1-d01745b92d1e.png?v=1764445703"},
+    {t:"Teal Fracture", sku:"", size:"48x72", f:"4872", pre:true,
+     u:"https://cdn.shopify.com/s/files/1/0750/7211/0883/files/4872_Art_Abstract_Painting_Teal_Fracture_2100_1454x_8683e482-4145-4061-8433-27e794214168.png?v=1767408162"},
+    {t:"Graphite Loop", sku:"", size:"48x72", f:"4872", pre:true,
+     u:"https://cdn.shopify.com/s/files/1/0750/7211/0883/files/4872_Art_Abstract_Painting_Graphite_Loop_2100_1454x_9a40e482-2d99-4304-a4d4-96e871fb5c65.jpg?v=1763482598"}
+  ];
+
+  var grid=document.getElementById('pgrid'), count=document.getElementById('count');
+  PRODUCTS.forEach(function(p){
+    var el=document.createElement('article');
+    el.className='p';
+    el.dataset.f=p.f;
+    el.dataset.pre=p.pre?'1':'0';
+    var im=document.createElement('div'); im.className='im';
+    var img=document.createElement('img');
+    img.loading='lazy';
+    img.src=p.u;
+    img.alt=p.t+', framed hand-painted oil painting, '+p.size+' inches, by Zoove Art';
+    img.onerror=function(){ im.remove(); };
+    im.appendChild(img);
+    var meta=document.createElement('div'); meta.className='meta';
+    meta.innerHTML='<h3></h3>'+
+      (p.pre?'<span class="pre">Preorder</span>':'')+
+      '<p class="size"></p>'+
+      '<p class="price">Trade price shown after approval</p>';
+    meta.querySelector('h3').textContent=p.t;
+    meta.querySelector('.size').textContent=p.size+' in'+(p.sku?' · '+p.sku:'');
+    el.appendChild(im); el.appendChild(meta);
+    grid.appendChild(el);
+  });
+
+  var cards=[].slice.call(grid.children);
+  function tally(){
+    var n=cards.filter(function(c){return !c.hidden}).length;
+    count.textContent=n+' of '+cards.length+' shown';
+  }
+  tally();
+
+  document.querySelectorAll('.tools button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.tools button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+      var f=b.dataset.f;
+      cards.forEach(function(c){
+        c.hidden = !(f==='all' || (f==='preorder' ? c.dataset.pre==='1' : c.dataset.f===f));
+      });
+      tally();
+    });
+  });
+
+  /* ---- show switcher: this is the "changes by show" behaviour the post asks for ---- */
+  var SHOWS={
+    a:{name:'[Show 1 — name to be supplied]', dates:'[placeholder]', booth:'[placeholder]'},
+    b:{name:'[Show 2 — name to be supplied]', dates:'[placeholder]', booth:'[placeholder]'},
+    c:{name:'[Show 3 — name to be supplied]', dates:'[placeholder]', booth:'[placeholder]'}
+  };
+  var current='a';
+  function paint(k){
+    current=k;
+    var s=SHOWS[k];
+    document.getElementById('h1show').textContent=s.name;
+    document.getElementById('f-show').textContent=s.name;
+    document.getElementById('f-dates').textContent=s.dates;
+    document.getElementById('f-booth').textContent=s.booth;
+  }
+  document.querySelectorAll('#shows button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('#shows button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+      paint(b.dataset.show);
+    });
+  });
+  paint('a');
+
+  /* ---- multi-step registration ---- */
+  var fs=[document.getElementById('fs1'),document.getElementById('fs2'),document.getElementById('fs3')];
+  var pips=[document.getElementById('s1'),document.getElementById('s2'),document.getElementById('s3')];
+  var err=document.getElementById('err');
+  function step(i){
+    fs.forEach(function(f,j){f.hidden=j!==i});
+    pips.forEach(function(p,j){p.classList.toggle('on',j===i)});
+  }
+  function val(id){return document.getElementById(id).value.trim()}
+
+  document.getElementById('to2').addEventListener('click',function(){
+    var missing=[];
+    if(!val('biz')) missing.push('your business name');
+    if(!val('who')) missing.push('your name');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('mail'))) missing.push('a valid work email');
+    if(missing.length){
+      alert('Please add '+missing.join(', ')+'.');
+      return;
+    }
+    step(1);
+  });
+  document.getElementById('back1').addEventListener('click',function(){step(0)});
+  document.getElementById('to3').addEventListener('click',function(){
+    var s=SHOWS[current];
+    document.getElementById('summary').innerHTML=
+      row('Show',s.name)+row('Business',val('biz'))+row('Contact',val('who'))+
+      row('Email',val('mail'))+row('Type',document.getElementById('type').value)+
+      row('Sizes',document.getElementById('sizes').value)+
+      row('Frames',document.getElementById('frames').value)+
+      row('Themes',document.getElementById('themes').value);
+    step(2);
+  });
+  function row(k,v){
+    var d=document.createElement('div');
+    var a=document.createElement('span'); a.className='k'; a.textContent=k;
+    var b=document.createElement('span'); b.className='v'; b.textContent=v||'—';
+    d.appendChild(a); d.appendChild(b);
+    return d.outerHTML;
+  }
+  document.getElementById('back2').addEventListener('click',function(){step(1)});
+
+  document.getElementById('regform').addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!document.getElementById('agree').checked){
+      err.hidden=false;
+      err.textContent='Please confirm you are registering for a business.';
+      return;
+    }
+    err.hidden=true;
+    document.getElementById('regform').hidden=true;
+    document.querySelector('.steps').style.display='none';
+    var d=document.getElementById('done');
+    d.hidden=false;
+    document.getElementById('doneMsg').textContent=
+      'Thanks — '+val('biz')+' is registered for '+SHOWS[current].name+
+      '. Zoove Art approves every trade account by hand, so nothing is priced yet. You will get an email the moment the account is live, and your wholesale prices will be visible when you sign in.';
+    document.getElementById('pix').textContent=
+      "Meta CAPI → event: 'TradeRegistration'\n"+
+      "  show:            "+SHOWS[current].name+"\n"+
+      "  business_type:   "+document.getElementById('type').value+"\n"+
+      "  primary_size:    "+document.getElementById('sizes').value+"\n"+
+      "  qualified_lead:  pending manual approval\n"+
+      "  value:           withheld until approved (prices are gated)";
+    d.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+})();
+</script>
+</body>
+</html>

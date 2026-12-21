@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>American Pancreatic Association — research, membership and the annual meeting</title>
+<meta name="description" content="The American Pancreatic Association is a membership organization for physicians and researchers working on diseases of the exocrine pancreas. Join, attend the annual meeting, apply for grants.">
+<style>
+  :root{
+    --plum:#4F2749;        /* taken from the live site's link colour rgb(79,39,73) */
+    --plum-deep:#381834;
+    --plum-2:#5E254C;      /* live site rgb(94,37,76) */
+    --bone:#F6F2EC;
+    --paper:#FFFDFA;
+    --ink:#231E24;
+    --ink-soft:#5B525C;
+    --rule:#DFD6D2;
+    --accent:#C2772F;      /* warm ochre, picked to sit against the plum */
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    font-size:17px;line-height:1.6;
+  }
+  img{max-width:100%;display:block}
+  a{color:var(--plum)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+  /* ---------- masthead: rule-led, journal style, logo hard left ---------- */
+  .util{background:var(--plum-deep);color:#E8DCE6;font-size:13px;letter-spacing:.02em}
+  .util .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between;padding-top:7px;padding-bottom:7px;flex-wrap:wrap}
+  .util a{color:#E8DCE6;text-decoration:none;border-bottom:1px solid rgba(232,220,230,.35)}
+  .masthead{border-bottom:3px double var(--rule);background:var(--paper)}
+  .masthead .wrap{display:flex;align-items:center;gap:22px;padding-top:18px;padding-bottom:16px}
+  .masthead img{width:300px;height:auto}
+  .masthead .tag{
+    font-size:13px;line-height:1.35;color:var(--ink-soft);border-left:1px solid var(--rule);
+    padding-left:20px;max-width:330px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  .navbtn{margin-left:auto;display:none;background:none;border:1px solid var(--rule);
+    padding:9px 13px;border-radius:3px;font:inherit;font-size:15px;cursor:pointer;color:var(--ink)}
+
+  nav.main{border-bottom:1px solid var(--rule);background:var(--bone)}
+  nav.main ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+  nav.main a{display:block;padding:14px 16px;text-decoration:none;color:var(--plum-deep);font-weight:600}
+  nav.main a:hover,nav.main a:focus{background:var(--plum);color:#fff}
+  nav.main li:first-child a{padding-left:0}
+
+  /* ---------- hero: asymmetric, text-first, image is secondary ---------- */
+  .hero{padding:46px 0 10px}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}
+  h1{
+    font-size:clamp(30px,4.6vw,52px);line-height:1.07;margin:0 0 18px;
+    letter-spacing:-.015em;color:var(--plum-deep);font-weight:600;
+  }
+  h1 em{font-style:italic;color:var(--accent)}
+  .lede{font-size:19px;color:var(--ink-soft);margin:0 0 26px;max-width:46ch}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{
+    display:inline-block;text-decoration:none;font-family:system-ui,-apple-system,sans-serif;
+    font-size:15px;font-weight:600;letter-spacing:.03em;padding:13px 22px;border-radius:2px;
+  }
+  .btn-solid{background:var(--plum);color:#fff;border:1px solid var(--plum)}
+  .btn-solid:hover{background:var(--plum-deep)}
+  .btn-line{background:none;color:var(--plum);border:1px solid var(--plum)}
+  .btn-line:hover{background:var(--bone)}
+
+  .heroside figure{margin:0;border:1px solid var(--rule);background:var(--bone);padding:10px}
+  .heroside figcaption{font-family:system-ui,sans-serif;font-size:12px;color:var(--ink-soft);padding-top:8px;line-height:1.45}
+
+  /* ---------- the meeting banner: wide, dated, not a card ---------- */
+  .meeting{margin:40px 0 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--bone)}
+  .meeting .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;padding-top:22px;padding-bottom:22px}
+  .meeting .yr{font-size:46px;line-height:.9;color:var(--plum);letter-spacing:-.02em}
+  .meeting h2{margin:0;font-size:22px;font-weight:600;color:var(--plum-deep)}
+  .meeting p{margin:4px 0 0;font-family:system-ui,sans-serif;font-size:14px;color:var(--ink-soft)}
+
+  /* ---------- mission: pull-quote treatment ---------- */
+  .mission{padding:54px 0}
+  .mission .wrap{display:grid;grid-template-columns:200px 1fr;gap:40px}
+  .mission h2{
+    margin:0;font-family:system-ui,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);font-weight:700;padding-top:9px;
+  }
+  .mission p{margin:0 0 18px;font-size:19px;max-width:62ch}
+  .mission p:first-of-type{font-size:22px;line-height:1.5;color:var(--plum-deep)}
+
+  /* ---------- two unequal panels, not three identical cards ---------- */
+  .panels{padding:0 0 54px}
+  .panels .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:28px}
+  .panel{border:1px solid var(--rule);padding:28px}
+  .panel.dark{background:var(--plum-deep);color:#F0E6EE;border-color:var(--plum-deep)}
+  .panel.dark h3,.panel.dark a{color:#fff}
+  .panel h3{margin:0 0 10px;font-size:24px;color:var(--plum-deep);font-weight:600}
+  .panel p{margin:0 0 16px;font-size:16px;color:inherit;opacity:.92}
+  .panel ul{margin:0 0 18px;padding-left:20px;font-size:16px}
+  .panel li{margin-bottom:7px}
+
+  /* ---------- accordion (works) ---------- */
+  .faq{padding:0 0 60px}
+  .faq h2{font-size:28px;color:var(--plum-deep);margin:0 0 6px;font-weight:600}
+  .faq .hint{font-family:system-ui,sans-serif;font-size:14px;color:var(--ink-soft);margin:0 0 20px}
+  .acc{border-top:1px solid var(--rule)}
+  .acc button{
+    width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);
+    padding:18px 40px 18px 0;font:inherit;font-size:18px;color:var(--plum-deep);cursor:pointer;position:relative;
+  }
+  .acc button:hover{color:var(--accent)}
+  .acc button::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);
+    font-size:22px;color:var(--accent);font-family:system-ui,sans-serif}
+  .acc button[aria-expanded="true"]::after{content:"\2212"}
+  .acc .body{border-bottom:1px solid var(--rule);padding:0 0 20px;font-size:16px;color:var(--ink-soft);max-width:66ch}
+  .acc .body[hidden]{display:none}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--plum-deep);color:#D9C9D6;font-family:system-ui,sans-serif;font-size:14px;padding:34px 0}
+  footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px}
+  footer h4{margin:0 0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#C79FBE}
+  footer a{color:#F0E6EE}
+  footer img{width:200px;margin-bottom:12px}
+  .smallprint{border-top:1px solid rgba(255,255,255,.14);margin-top:26px;padding-top:16px;font-size:13px;opacity:.75}
+
+  /* ---------- demo note ---------- */
+  .demonote{background:#2B2430;color:#F3E9C9;font-family:system-ui,sans-serif;font-size:13.5px;line-height:1.5;padding:12px 0}
+  .demonote .wrap{display:flex;gap:10px;align-items:flex-start}
+  .demonote b{color:#F5C86B}
+
+  @media (max-width:900px){
+    .hero .wrap,.mission .wrap,.panels .wrap,footer .wrap{grid-template-columns:1fr;gap:28px}
+    .meeting .wrap{grid-template-columns:1fr;gap:12px}
+    .masthead .tag{display:none}
+    .masthead img{width:230px}
+    .navbtn{display:block}
+    nav.main ul{display:none;flex-direction:column}
+    nav.main ul.open{display:flex}
+    nav.main a{padding:13px 0;border-bottom:1px solid var(--rule)}
+  }
+</style>
+</head>
+<body>
+
+<div class="demonote"><div class="wrap">
+  <span>⚠</span>
+  <p style="margin:0"><b>Design concept only — not affiliated with the APA.</b> Built by Bello Tech Solutions from the live site at american-pancreatic-association.org. The logo and the two photographs are hotlinked from that site. All wording is either taken verbatim from the live site or marked <b>[placeholder]</b>. Member/meeting dates and figures are <b>not</b> shown because they were not verified.</p>
+</div></div>
+
+<div class="util"><div class="wrap">
+  <span>Questions? <a href="mailto:apa@apapancreas.org">apa@apapancreas.org</a></span>
+  <span><a href="#membership">Member profile login</a></span>
+</div></div>
+
+<header class="masthead"><div class="wrap">
+  <a href="#top"><img src="https://www.american-pancreatic-association.org/wp-content/uploads/2018/04/logo-apa.png"
+       alt="American Pancreatic Association logo"
+       onerror="this.closest('a').innerHTML='<span style=&quot;font:600 22px/1.1 Georgia,serif;color:#381834&quot;>American Pancreatic Association</span>'"></a>
+  <p class="tag">Fostering clinical and basic science research needed to cure diseases of the pancreas.</p>
+  <button class="navbtn" id="navbtn" aria-expanded="false" aria-controls="mainnav">Menu</button>
+</div></header>
+
+<nav class="main" aria-label="Main"><div class="wrap">
+  <ul id="mainnav">
+    <li><a href="#top">Home</a></li>
+    <li><a href="#mission">About</a></li>
+    <li><a href="#meeting">Annual Meeting</a></li>
+    <li><a href="membership.html">Membership</a></li>
+    <li><a href="#faq">AI Bootcamp</a></li>
+    <li><a href="#faq">Grants &amp; Awards</a></li>
+    <li><a href="#faq">Resources</a></li>
+    <li><a href="#give">Donations</a></li>
+  </ul>
+</div></nav>
+
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>A multidisciplinary society for <em>diseases of the pancreas</em></h1>
+    <p class="lede">The American Pancreatic Association is a membership organization for physicians and researchers interested in diseases of the exocrine pancreas. The annual meeting is the cornerstone of the organization.</p>
+    <div class="cta-row">
+      <a class="btn btn-solid" href="membership.html">Join the APA</a>
+      <a class="btn btn-line" href="#meeting">View the 2026 meeting programme</a>
+    </div>
+  </div>
+  <div class="heroside">
+    <figure>
+      <img src="https://www.american-pancreatic-association.org/wp-content/uploads/2024/01/Photo-Collage-2-1024x576.jpg"
+           alt="Delegates at an American Pancreatic Association annual meeting"
+           onerror="this.closest('figure').style.display='none'">
+      <figcaption>Image hotlinked from the live APA site (<code>Photo-Collage-2</code>). On the live homepage this file currently reports a rendered size of 0&nbsp;×&nbsp;0&nbsp;px and carries no alt text — both fixed here.</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section class="meeting" id="meeting"><div class="wrap">
+  <div class="yr">2026</div>
+  <div>
+    <h2>APA Annual Meeting Programme</h2>
+    <p>Dates, venue and session list are on the live site — <strong>[placeholder: not reproduced here, unverified]</strong>.</p>
+  </div>
+  <a class="btn btn-solid" href="#faq">View the full programme →</a>
+</div></section>
+
+<section class="mission" id="mission"><div class="wrap">
+  <h2>Mission</h2>
+  <div>
+    <p>To foster clinical and basic science research needed to cure diseases of the pancreas, and continue advancing the field of research.</p>
+    <p>Recognizing that progress in understanding, diagnosing, and treating pancreatic diseases requires multidisciplinary analysis, the APA is reaching out to broaden the participation from pancreas-related disciplines, which perhaps have been underrepresented in the past: endoscopy, radiology, and pathology, among others.</p>
+    <p style="font-family:system-ui,sans-serif;font-size:14px;color:var(--ink-soft)">Both paragraphs above are quoted verbatim from the live site. On the live homepage they are marked up as <code>&lt;h3&gt;</code> headings rather than body text, which is why the page has no <code>&lt;h1&gt;</code>.</p>
+  </div>
+</div></section>
+
+<section class="panels"><div class="wrap">
+  <div class="panel">
+    <h3>Membership</h3>
+    <p>For physicians and researchers working on diseases of the exocrine pancreas — clinicians, basic scientists, trainees and allied disciplines.</p>
+    <ul>
+      <li>Member categories and dues — <strong>[placeholder]</strong></li>
+      <li>Member profile login via MemberClicks</li>
+      <li>Abstract submission for the annual meeting</li>
+    </ul>
+    <a class="btn btn-line" href="membership.html">Membership information</a>
+  </div>
+  <div class="panel dark" id="give">
+    <h3>Be Part of the Breakthrough</h3>
+    <p>Your support helps fund young investigators, advance pancreatic research, and bring hope to patients and families. Every gift moves discovery forward.</p>
+    <a class="btn btn-solid" style="background:var(--accent);border-color:var(--accent)" href="#give">Donate now</a>
+  </div>
+</div></section>
+
+<section class="faq" id="faq"><div class="wrap">
+  <h2>Find what you came for</h2>
+  <p class="hint">The live site puts Annual Meeting, Membership, Grants &amp; Awards, Resources and Donations behind eight top-level dropdowns. Grouping them like this gets a visitor to the right page in one tap on a phone. Click a row to open it.</p>
+  <div class="acc" id="acc">
+    <button aria-expanded="true" aria-controls="a1">Annual Meeting</button>
+    <div class="body" id="a1">Registration and the call for abstracts both live under this heading on the current site. Specific dates and deadlines are <strong>[placeholder]</strong> — they were not verified for this concept.</div>
+
+    <button aria-expanded="false" aria-controls="a2">Grants &amp; Awards</button>
+    <div class="body" id="a2" hidden>The current site lists APAF grants for 2026 under Grants &amp; Awards. Eligibility, amounts and closing dates are <strong>[placeholder]</strong>.</div>
+
+    <button aria-expanded="false" aria-controls="a3">APA AI Bootcamp</button>
+    <div class="body" id="a3" hidden>A top-level item on the live navigation. Content <strong>[placeholder]</strong>.</div>
+
+    <button aria-expanded="false" aria-controls="a4">Donations</button>
+    <div class="body" id="a4" hidden>The live site routes both “Donate Now” buttons to <code>/elementor-11474/</code> — an auto-generated Elementor URL rather than something like <code>/donate/</code>. Worth changing: the URL is what people copy, share and remember.</div>
+
+    <button aria-expanded="false" aria-controls="a5">Resources</button>
+    <div class="body" id="a5" hidden>Includes the Letter From The President and the brief history PDF. Content <strong>[placeholder]</strong>.</div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div>
+    <img src="https://www.american-pancreatic-association.org/wp-content/uploads/2026/02/apa_logo_300.jpg"
+         alt="American Pancreatic Association"
+         onerror="this.style.display='none'">
+    <p style="margin:0">Email: <a href="mailto:apa@apapancreas.org">apa@apapancreas.org</a></p>
+  </div>
+  <div>
+    <h4>Society</h4>
+    <p style="margin:0 0 6px"><a href="#mission">About the APA</a></p>
+    <p style="margin:0 0 6px"><a href="membership.html">Membership</a></p>
+    <p style="margin:0"><a href="#meeting">Annual meeting</a></p>
+  </div>
+  <div>
+    <h4>Support</h4>
+    <p style="margin:0 0 6px"><a href="#give">Donate</a></p>
+    <p style="margin:0 0 6px"><a href="#faq">Grants &amp; awards</a></p>
+    <p style="margin:0"><a href="#faq">Resources</a></p>
+  </div>
+  <div class="smallprint" style="grid-column:1/-1">
+    Concept layout by Bello Tech Solutions, December 2026. Not affiliated with or endorsed by the American Pancreatic Association.
+    The live site footer currently reads “Copyright 2025”.
+  </div>
+</div></footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('navbtn'),nav=document.getElementById('mainnav');
+  btn.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  var acc=document.getElementById('acc');
+  acc.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b||!acc.contains(b))return;
+    var panel=document.getElementById(b.getAttribute('aria-controls'));
+    var open=b.getAttribute('aria-expanded')==='true';
+    b.setAttribute('aria-expanded',open?'false':'true');
+    panel.hidden=open;
+  });
+})();
+</script>
+</body>
+</html>

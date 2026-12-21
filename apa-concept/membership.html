@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membership — American Pancreatic Association concept</title>
+<meta name="description" content="Membership of the American Pancreatic Association for physicians, researchers and trainees working on diseases of the exocrine pancreas.">
+<style>
+  :root{--plum:#4F2749;--plum-deep:#381834;--bone:#F6F2EC;--paper:#FFFDFA;--ink:#231E24;
+    --ink-soft:#5B525C;--rule:#DFD6D2;--accent:#C2772F;--maxw:1180px}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:17px;line-height:1.6}
+  img{max-width:100%;display:block}
+  a{color:var(--plum)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  .demonote{background:#2B2430;color:#F3E9C9;font-family:system-ui,sans-serif;font-size:13.5px;padding:12px 0;line-height:1.5}
+  .demonote b{color:#F5C86B}
+  .masthead{border-bottom:3px double var(--rule)}
+  .masthead .wrap{display:flex;align-items:center;gap:22px;padding:18px 20px 16px}
+  .masthead img{width:280px}
+  .masthead .back{margin-left:auto;font-family:system-ui,sans-serif;font-size:14px}
+  h1{font-size:clamp(28px,4.4vw,46px);line-height:1.08;margin:0 0 14px;color:var(--plum-deep);font-weight:600;letter-spacing:-.015em}
+  .lede{font-size:19px;color:var(--ink-soft);max-width:52ch;margin:0 0 34px}
+  .page{padding:46px 0 60px}
+
+  /* switch: a real control, not decoration */
+  .switch{display:inline-flex;border:1px solid var(--plum);border-radius:2px;overflow:hidden;margin-bottom:26px}
+  .switch button{background:none;border:0;padding:11px 20px;font:inherit;font-family:system-ui,sans-serif;
+    font-size:15px;color:var(--plum);cursor:pointer}
+  .switch button[aria-pressed="true"]{background:var(--plum);color:#fff}
+
+  table{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:10px}
+  caption{text-align:left;font-family:system-ui,sans-serif;font-size:13px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--accent);font-weight:700;padding-bottom:12px}
+  th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{font-family:system-ui,sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+  td:last-child{text-align:right;white-space:nowrap;color:var(--plum-deep)}
+  tbody tr:hover{background:var(--bone)}
+  .ph{font-family:system-ui,sans-serif;font-size:13px;color:#8A4B12;background:#FBF0E2;
+    padding:2px 7px;border-radius:2px;white-space:nowrap}
+
+  .split{display:grid;grid-template-columns:1.3fr .7fr;gap:44px;margin-top:48px}
+  .aside{background:var(--bone);border:1px solid var(--rule);padding:24px}
+  .aside h3{margin:0 0 10px;font-size:20px;color:var(--plum-deep);font-weight:600}
+  .aside ol{margin:0;padding-left:20px;font-size:16px}
+  .aside li{margin-bottom:10px}
+  .btn{display:inline-block;text-decoration:none;font-family:system-ui,sans-serif;font-size:15px;
+    font-weight:600;padding:13px 22px;border-radius:2px;background:var(--plum);color:#fff;border:1px solid var(--plum)}
+  footer{background:var(--plum-deep);color:#D9C9D6;font-family:system-ui,sans-serif;font-size:13px;padding:26px 0}
+  @media (max-width:900px){
+    .split{grid-template-columns:1fr;gap:28px}
+    .masthead img{width:200px}
+    table,caption,tbody,tr,td,th{display:block}
+    thead{display:none}
+    tr{border:1px solid var(--rule);margin-bottom:14px;padding:6px 10px}
+    td{border:0;padding:7px 0;text-align:left!important}
+    td:first-child{font-weight:600;color:var(--plum-deep)}
+  }
+</style>
+</head>
+<body>
+
+<div class="demonote"><div class="wrap">
+  <b>Design concept only — not affiliated with the APA.</b> Dues figures and member categories below are <b>[placeholder]</b>: they were not verified and must be replaced with the APA's real figures before this page is used anywhere.
+</div></div>
+
+<header class="masthead"><div class="wrap">
+  <a href="index.html"><img src="https://www.american-pancreatic-association.org/wp-content/uploads/2018/04/logo-apa.png"
+     alt="American Pancreatic Association logo"
+     onerror="this.closest('a').innerHTML='<span style=&quot;font:600 20px/1.1 Georgia,serif;color:#381834&quot;>American Pancreatic Association</span>'"></a>
+  <a class="back" href="index.html">← Back to the homepage concept</a>
+</div></header>
+
+<main class="page"><div class="wrap">
+  <h1>Membership</h1>
+  <p class="lede">For physicians and researchers interested in diseases of the exocrine pancreas — and for the trainees who will carry the field forward.</p>
+
+  <div class="switch" role="group" aria-label="Billing period">
+    <button id="bAnnual" aria-pressed="true">Annual</button>
+    <button id="bThree" aria-pressed="false">Three-year</button>
+  </div>
+
+  <table>
+    <caption>Member categories</caption>
+    <thead><tr><th scope="col">Category</th><th scope="col">Who it is for</th><th scope="col">Dues</th></tr></thead>
+    <tbody>
+      <tr><td>Active</td><td>Physicians and scientists in practice or research</td><td><span class="ph" data-a="[placeholder]" data-t="[placeholder]">[placeholder]</span></td></tr>
+      <tr><td>Trainee</td><td>Residents, fellows and postdoctoral researchers</td><td><span class="ph" data-a="[placeholder]" data-t="[placeholder]">[placeholder]</span></td></tr>
+      <tr><td>Allied discipline</td><td>Endoscopy, radiology, pathology and related fields</td><td><span class="ph" data-a="[placeholder]" data-t="[placeholder]">[placeholder]</span></td></tr>
+      <tr><td>Emeritus</td><td>Long-standing members who have retired from practice</td><td><span class="ph" data-a="[placeholder]" data-t="[placeholder]">[placeholder]</span></td></tr>
+    </tbody>
+  </table>
+  <p style="font-family:system-ui,sans-serif;font-size:14px;color:var(--ink-soft);margin:0">
+    The four category names above are a reasonable structure for a society of this kind, not the APA's actual list. Replace both the names and the dues with the real ones.
+  </p>
+
+  <div class="split">
+    <div>
+      <h2 style="font-size:26px;color:var(--plum-deep);font-weight:600;margin:0 0 12px">What membership gives you</h2>
+      <p>The annual meeting is the cornerstone of the organization and allows the society to bring these groups together to discuss current topics in pancreatic diseases.</p>
+      <p>Beyond the meeting, the live site lists grants and awards through the APA Foundation, the AI Bootcamp, and a resources library including the Letter From The President. Specific member benefits are <span class="ph">[placeholder]</span>.</p>
+      <p style="margin-top:26px"><a class="btn" href="#apply">Start a membership application</a></p>
+    </div>
+    <aside class="aside" id="apply">
+      <h3>How joining works</h3>
+      <ol>
+        <li>Create or sign in to your member profile (MemberClicks on the live site).</li>
+        <li>Choose your category and pay your dues.</li>
+        <li>Submit an abstract for the next annual meeting.</li>
+      </ol>
+      <p style="font-family:system-ui,sans-serif;font-size:13px;color:var(--ink-soft);margin:14px 0 0">
+        Three steps, stated up front. On the live site the path from “Join APA” to a completed application is not described anywhere on the homepage.
+      </p>
+    </aside>
+  </div>
+</div></main>
+
+<footer><div class="wrap">
+  Concept layout by Bello Tech Solutions, December 2026. Not affiliated with or endorsed by the American Pancreatic Association.
+</div></footer>
+
+<script>
+(function(){
+  var a=document.getElementById('bAnnual'),t=document.getElementById('bThree');
+  function set(mode){
+    a.setAttribute('aria-pressed',mode==='a'?'true':'false');
+    t.setAttribute('aria-pressed',mode==='t'?'true':'false');
+    document.querySelectorAll('.ph[data-a]').forEach(function(el){
+      el.textContent = mode==='a' ? el.dataset.a : el.dataset.t;
+    });
+  }
+  a.addEventListener('click',function(){set('a')});
+  t.addEventListener('click',function(){set('t')});
+})();
+</script>
+</body>
+</html>

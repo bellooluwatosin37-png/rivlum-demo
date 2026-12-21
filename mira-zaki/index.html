@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mira Zaki — photography, creative direction and consulting, NYC and global</title>
+<meta name="description" content="Mira Zaki is a New York photographer working in portraits, food, travel, architecture and hospitality. Book a 60-minute virtual creative consultation, commission a shoot, or buy a framed print.">
+<style>
+  :root{
+    --ink:#171513;
+    --ink-2:#423B35;
+    --paper:#FAF7F2;
+    --paper-2:#F1EAE0;
+    --clay:#B4542F;     /* pulled from her own food work (kofta / falafel frames) */
+    --clay-deep:#8A3D20;
+    --rule:#DCD2C4;
+    --maxw:1280px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:17px;line-height:1.62}
+  img{max-width:100%;display:block}
+  a{color:var(--clay-deep)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .serif{font-family:"Hoefler Text","Iowan Old Style",Georgia,"Times New Roman",serif}
+
+  .demonote{background:var(--ink);color:#EADCC9;font-size:13.5px;line-height:1.5;padding:12px 0}
+  .demonote .wrap{display:flex;gap:10px}
+  .demonote b{color:#E5A777}
+
+  /* ---------- header: name left, nav right, thin rule, no centred hero ---------- */
+  header.site{position:sticky;top:0;z-index:30;background:rgba(250,247,242,.94);
+    backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--rule)}
+  header.site .wrap{display:flex;align-items:baseline;gap:28px;padding-top:16px;padding-bottom:14px}
+  .brand{font-size:19px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink);font-weight:600;white-space:nowrap}
+  .brand span{color:var(--clay)}
+  nav.site{margin-left:auto}
+  nav.site ul{list-style:none;display:flex;gap:26px;margin:0;padding:0;font-size:14.5px;letter-spacing:.04em}
+  nav.site a{text-decoration:none;color:var(--ink-2);padding-bottom:3px;border-bottom:1px solid transparent}
+  nav.site a:hover{color:var(--clay-deep);border-bottom-color:var(--clay)}
+  nav.site a.now{color:var(--ink);border-bottom-color:var(--ink)}
+  .burger{display:none;margin-left:auto;background:none;border:1px solid var(--rule);border-radius:999px;
+    padding:8px 16px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+
+  /* ---------- hero: full-bleed image left, type hanging off a vertical rule ---------- */
+  .hero{display:grid;grid-template-columns:1.05fr 1fr;min-height:min(78vh,660px);border-bottom:1px solid var(--rule)}
+  .hero figure{margin:0;position:relative;overflow:hidden;background:var(--paper-2)}
+  .hero figure img{width:100%;height:100%;object-fit:cover;min-height:300px}
+  .hero figcaption{position:absolute;left:0;bottom:0;background:rgba(23,21,19,.76);color:#F2E9DC;
+    font-size:12px;letter-spacing:.03em;padding:7px 12px}
+  .heroText{display:flex;flex-direction:column;justify-content:center;padding:56px 44px 56px 0}
+  .heroText .inner{border-left:2px solid var(--clay);padding-left:30px;max-width:30ch}
+  .kicker{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);margin:0 0 16px;font-weight:600}
+  h1{font-size:clamp(34px,4.4vw,62px);line-height:1.02;letter-spacing:-.02em;margin:0 0 20px;font-weight:400}
+  h1 i{font-style:italic;color:var(--clay-deep)}
+  .heroText p{color:var(--ink-2);margin:0 0 26px;font-size:17.5px}
+  .btn{display:inline-block;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:.02em;
+    padding:14px 24px;border-radius:999px}
+  .btn-solid{background:var(--ink);color:var(--paper);border:1px solid var(--ink)}
+  .btn-solid:hover{background:var(--clay-deep);border-color:var(--clay-deep)}
+  .btn-line{background:none;color:var(--ink);border:1px solid var(--ink)}
+  .btn-line:hover{background:var(--paper-2)}
+  .btnrow{display:flex;gap:12px;flex-wrap:wrap}
+
+  /* ---------- the offer, stated once, as a band ---------- */
+  .offer{background:var(--ink);color:var(--paper)}
+  .offer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center;
+    padding-top:30px;padding-bottom:30px}
+  .offer .price{font-size:46px;line-height:1;letter-spacing:-.02em;color:#fff}
+  .offer .price small{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--clay);margin-top:8px;font-family:ui-sans-serif,system-ui,sans-serif}
+  .offer h2{margin:0 0 6px;font-size:22px;font-weight:500;color:#fff}
+  .offer p{margin:0;color:#C9BFB2;font-size:15.5px;max-width:58ch}
+
+  /* ---------- gallery with working filter ---------- */
+  .gal{padding:66px 0 70px}
+  .gal .head{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:26px}
+  .gal h2{margin:0;font-size:clamp(26px,3vw,38px);font-weight:400;letter-spacing:-.01em}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+  .filters button{background:none;border:1px solid var(--rule);border-radius:999px;padding:8px 16px;
+    font:inherit;font-size:14px;color:var(--ink-2);cursor:pointer}
+  .filters button:hover{border-color:var(--ink)}
+  .filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+  .shot{margin:0;position:relative;overflow:hidden;background:var(--paper-2);grid-column:span 4}
+  .shot:nth-child(1){grid-column:span 7}
+  .shot:nth-child(2){grid-column:span 5}
+  .shot:nth-child(5){grid-column:span 5}
+  .shot:nth-child(6){grid-column:span 7}
+  .shot img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;transition:transform .5s ease}
+  .shot:hover img{transform:scale(1.035)}
+  .shot figcaption{position:absolute;inset:auto 0 0 0;padding:10px 12px;font-size:12.5px;color:#F2E9DC;
+    background:linear-gradient(transparent,rgba(23,21,19,.82));letter-spacing:.02em}
+  .shot[hidden]{display:none}
+  .galnote{font-size:14px;color:var(--ink-2);margin:20px 0 0;max-width:72ch}
+
+  /* ---------- three services, deliberately unequal ---------- */
+  .svc{background:var(--paper-2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:64px 0}
+  .svc h2{margin:0 0 8px;font-size:clamp(26px,3vw,38px);font-weight:400}
+  .svc .sub{margin:0 0 34px;color:var(--ink-2);max-width:58ch}
+  .svcgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+  .svccell{background:var(--paper);padding:30px 26px}
+  .svccell h3{margin:0 0 8px;font-size:22px;font-weight:500}
+  .svccell .num{font-size:12px;letter-spacing:.2em;color:var(--clay);font-weight:600;margin:0 0 14px}
+  .svccell p{margin:0 0 14px;font-size:16px;color:var(--ink-2)}
+  .svccell a{font-size:15px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--clay)}
+
+  /* ---------- enquiry form that actually works ---------- */
+  .enq{padding:66px 0 72px}
+  .enq .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+  .enq h2{margin:0 0 12px;font-size:clamp(26px,3vw,38px);font-weight:400}
+  .enq p.intro{margin:0 0 18px;color:var(--ink-2)}
+  form{display:grid;gap:16px}
+  label{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-bottom:7px;font-weight:600}
+  input,select,textarea{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid var(--rule);
+    background:#fff;border-radius:3px;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--clay);outline-offset:1px;border-color:var(--clay)}
+  textarea{min-height:120px;resize:vertical}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .err{color:var(--clay-deep);font-size:14px;margin:0}
+  .ok{background:#17351F;color:#DDF0E0;padding:16px 18px;border-radius:3px;font-size:15.5px}
+  .ok[hidden]{display:none}
+
+  footer.site{background:var(--ink);color:#C9BFB2;font-size:14.5px;padding:44px 0 30px}
+  footer.site .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+  footer.site a{color:#F2E9DC}
+  footer.site h4{margin:0 0 12px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--clay)}
+  .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);margin-top:28px;padding-top:16px;font-size:13px;opacity:.72}
+
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr}
+    .heroText{padding:40px 24px 48px}
+    .heroText .inner{max-width:none}
+    .offer .wrap{grid-template-columns:1fr;gap:16px}
+    .svcgrid{grid-template-columns:1fr}
+    .enq .wrap{grid-template-columns:1fr;gap:32px}
+    nav.site{display:none}
+    nav.site.open{display:block;position:absolute;left:0;right:0;top:100%;background:var(--paper);
+      border-bottom:1px solid var(--rule);padding:8px 24px 18px}
+    nav.site.open ul{flex-direction:column;gap:0}
+    nav.site.open a{display:block;padding:13px 0;border-bottom:1px solid var(--rule)}
+    .burger{display:block}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .shot,.shot:nth-child(n){grid-column:span 1}
+  }
+  @media (max-width:560px){
+    .grid{grid-template-columns:1fr}
+    .two{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="demonote"><div class="wrap">
+  <span>⚠</span>
+  <p style="margin:0"><b>Design concept only — not affiliated with Mira Zaki Photography.</b> Built by Bello Tech Solutions from the live site at mirazaki.com. Every photograph is hotlinked from that site. The $297 / 60-minute consultation and the TidyCal, MailerLite and Pixieset integrations are taken from the job post. Shoot rates, dates and testimonials are <b>not</b> shown anywhere because none were available to verify.</p>
+</div></div>
+
+<header class="site"><div class="wrap">
+  <a class="brand" href="#top">Mira Zaki<span>.</span></a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="site" id="nav" aria-label="Main">
+    <ul>
+      <li><a class="now" href="#top">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#enquire">Enquire</a></li>
+      <li><a href="#prints">Shop prints</a></li>
+    </ul>
+  </nav>
+</div></header>
+
+<section class="hero" id="top">
+  <figure>
+    <img src="https://images.squarespace-cdn.com/content/v1/64493acab9d871623dfe320a/1682533210123-0IHWIO1W5TWIP1XENQUG/Mira-Zaki-Kofta.jpg?format=1500w"
+         alt="Close-up of grilled kofta, shot by Mira Zaki"
+         onerror="this.closest('figure').style.background='#2A2420';this.style.display='none'">
+    <figcaption>From the Food gallery — hotlinked from mirazaki.com</figcaption>
+  </figure>
+  <div class="heroText"><div class="inner">
+    <p class="kicker">Photography · Creative direction</p>
+    <h1 class="serif">Twenty years behind the camera, now <i>in the room with you</i></h1>
+    <p>Portraits, food, travel, architecture and hospitality — shot in New York and on location. And, new this year, consulting for the people making the pictures.</p>
+    <div class="btnrow">
+      <a class="btn btn-solid" href="#consult">Book a consultation — $297</a>
+      <a class="btn btn-line" href="#work">See the work</a>
+    </div>
+  </div></div>
+</section>
+
+<section class="offer" id="consult"><div class="wrap">
+  <div class="price">$297<small>60 minutes · virtual</small></div>
+  <div>
+    <h2 class="serif">Creative consultation</h2>
+    <p>One hour, one to one, on whatever is actually in the way — your portfolio edit, your rate card, the pitch you keep rewriting, or the shoot you are about to walk into. Booked through TidyCal; you pick the slot and pay at the same time.</p>
+  </div>
+  <a class="btn" style="background:var(--clay);color:#fff;border:1px solid var(--clay)" href="#enquire">Check availability</a>
+</div></section>
+
+<section class="gal" id="work"><div class="wrap">
+  <div class="head">
+    <h2 class="serif">Selected work</h2>
+    <div class="filters" role="group" aria-label="Filter by category">
+      <button data-f="all" aria-pressed="true">All</button>
+      <button data-f="portraits" aria-pressed="false">Portraits</button>
+      <button data-f="food" aria-pressed="false">Food</button>
+      <button data-f="travel" aria-pressed="false">Travel</button>
+      <button data-f="arch" aria-pressed="false">Architecture + Interiors</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid">
+    <figure class="shot" data-cat="portraits">
+      <img loading="lazy" src="https://images.squarespace-cdn.com/content/v1/64493acab9d871623dfe320a/1682557881970-VWVDYRLR1GXQSZ5L4LDZ/jenn-roc-smile-tree.jpg?format=1000w"
+        alt="Two people laughing together beneath a tree, natural light portrait"
+        onerror="this.closest('figure').remove()">
+      <figcaption>Portraits — on location, New York</figcaption>
+    </figure>
+    <figure class="shot" data-cat="travel">
+      <img loading="lazy" src="https://images.squarespace-cdn.com/content/v1/64493acab9d871623dfe320a/6294623f-14f2-4186-acca-1c52466f5373/degraves_street-Australia.jpg?format=1000w"
+        alt="Degraves Street, Melbourne — laneway cafés and awnings"
+        onerror="this.closest('figure').remove()">
+      <figcaption>Travel — Degraves Street, Melbourne</figcaption>
+    </figure>
+    <figure class="shot" data-cat="food">
+      <img loading="lazy" src="https://images.squarespace-cdn.com/content/v1/64493acab9d871623dfe320a/1682533420723-YODG793W7555UPYY38VI/MiraZaki_Falafel_close_up.jpg?format=1000w"
+        alt="Falafel photographed close up, crisp crust in detail"
+        onerror="this.closest('figure').remove()">
+      <figcaption>Food — falafel, Egyptian food project</figcaption>
+    </figure>
+    <figure class="shot" data-cat="portraits">
+      <img loading="lazy" src="https://images.squarespace-cdn.com/content/v1/64493acab9d871623dfe320a/1682559639790-HTM0JR79M7VMRMFXXDH1/Kate-Browne272.jpg?format=1000w"
+        alt="Studio portrait of the artist Kate Browne"
+        onerror="this.closest('figure').remove()">
+      <figcaption>Portraits — Kate Browne</figcaption>
+    </figure>
+    <figure class="shot" data-cat="arch">
+      <img loading="lazy" src="https://images.squarespace-cdn.com/content/v1/64493acab9d871623dfe320a/1682537498572-JBMTD50U8SGGGBZ5VDHY/NYC-010.JPG?format=1000w"
+        alt="New York City architecture, looking up a building facade"
+        onerror="this.closest('figure').remove()">
+      <figcaption>Architecture + Interiors — New York</figcaption>
+    </figure>
+    <figure class="shot" data-cat="food">
+      <img loading="lazy" src="https://images.squarespace-cdn.com/content/v1/64493acab9d871623dfe320a/e2d09537-55f7-4e6a-924e-57c339c77b2c/Macarons-tray.jpg?format=1000w"
+        alt="Tray of pastel macarons arranged in rows"
+        onerror="this.closest('figure').remove()">
+      <figcaption>Food — macarons</figcaption>
+    </figure>
+    <figure class="shot" data-cat="portraits">
+      <img loading="lazy" src="https://images.squarespace-cdn.com/content/v1/64493acab9d871623dfe320a/39f3b134-049d-4570-883c-6561b29833a4/Laughing-couple.jpg?format=1000w"
+        alt="A couple laughing, candid portrait outdoors"
+        onerror="this.closest('figure').remove()">
+      <figcaption>Portraits — candid</figcaption>
+    </figure>
+    <figure class="shot" data-cat="arch">
+      <img loading="lazy" src="https://images.squarespace-cdn.com/content/v1/64493acab9d871623dfe320a/1682537388038-EBBKNUNUAD0MXJMSUASR/IMG_9512+%282%29.JPG?format=1000w"
+        alt="Interior space photographed with available light"
+        onerror="this.closest('figure').remove()">
+      <figcaption>Architecture + Interiors</figcaption>
+    </figure>
+    <figure class="shot" data-cat="arch">
+      <img loading="lazy" src="https://images.squarespace-cdn.com/content/v1/64493acab9d871623dfe320a/1682537457446-PMC34EZKO3A38T0H9WJH/IMG_9449+%282%29.JPG?format=1000w"
+        alt="Architectural detail, geometry and shadow"
+        onerror="this.closest('figure').remove()">
+      <figcaption>Architecture + Interiors</figcaption>
+    </figure>
+  </div>
+
+  <p class="galnote">Every alt description above was written for this concept. On the live site the same nine photographs carry their filenames as alt text — <code>IMG_9512 (2).JPG</code>, <code>NYC-010.JPG</code>, <code>2.jpg</code> — which is what a screen reader reads aloud and what Google indexes.</p>
+</div></section>
+
+<section class="svc"><div class="wrap">
+  <h2 class="serif">Three ways to work together</h2>
+  <p class="sub">Services first, galleries second — the reverse of how the site is ordered today.</p>
+  <div class="svcgrid">
+    <div class="svccell">
+      <p class="num">01</p>
+      <h3 class="serif">Creative consultation</h3>
+      <p>Sixty minutes, virtual, $297. Booked and paid through TidyCal. Bring a portfolio, a pitch or a problem.</p>
+      <a href="#enquire">Book a slot</a>
+    </div>
+    <div class="svccell">
+      <p class="num">02</p>
+      <h3 class="serif">Commissioned photography</h3>
+      <p>Portraits, food, hospitality, architecture and editorial, in New York and on location.</p>
+      <p style="font-size:13.5px;color:var(--clay-deep);margin:0 0 14px">Categories and day rates still being finalised — <strong>[placeholder]</strong>, left editable.</p>
+      <a href="#enquire">Request a quote</a>
+    </div>
+    <div class="svccell">
+      <p class="num">03</p>
+      <h3 class="serif">Fine art prints</h3>
+      <p>Framed prints from the Fine Art + Gallery collection, fulfilled through Pixieset.</p>
+      <a id="prints" href="#enquire">Shop prints</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="enq" id="enquire"><div class="wrap">
+  <div id="about">
+    <h2 class="serif">Enquire</h2>
+    <p class="intro">Tell me what you are making and when. I answer every message myself.</p>
+    <figure style="margin:0 0 18px">
+      <img src="https://images.squarespace-cdn.com/content/v1/64493acab9d871623dfe320a/05c76e8d-32a8-41f8-a8a1-1c1927fb931c/me-shooting-egyptian-food-project.jpg?format=800w"
+        alt="Mira Zaki photographing the Egyptian food project on location"
+        onerror="this.closest('figure').remove()">
+      <figcaption style="font-size:12.5px;color:var(--ink-2);padding-top:8px">On the Egyptian food project — hotlinked from the About page</figcaption>
+    </figure>
+    <p style="font-size:15.5px;color:var(--ink-2);margin:0">
+      Direct: <a href="mailto:mira@mirazaki.com">mira@mirazaki.com</a><br>
+      Instagram: <a href="https://www.instagram.com/mirazakiphoto/">@mirazakiphoto</a>
+    </p>
+  </div>
+
+  <div>
+    <form id="form" novalidate>
+      <div class="two">
+        <div><label for="nm">Your name</label><input id="nm" name="nm" autocomplete="name"></div>
+        <div><label for="em">Email</label><input id="em" name="em" type="email" autocomplete="email"></div>
+      </div>
+      <div>
+        <label for="kind">What do you need?</label>
+        <select id="kind" name="kind">
+          <option>A 60-minute creative consultation ($297)</option>
+          <option>A commissioned shoot</option>
+          <option>Framed prints</option>
+          <option>Stock licensing</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div><label for="msg">A little detail</label><textarea id="msg" name="msg" placeholder="What you are making, roughly when, and where."></textarea></div>
+      <div>
+        <label style="text-transform:none;letter-spacing:0;font-weight:400;font-size:15px;display:flex;gap:10px;align-items:flex-start">
+          <input type="checkbox" id="nl" style="width:auto;margin-top:4px">
+          <span>Send me the free guide and the occasional newsletter (MailerLite)</span>
+        </label>
+      </div>
+      <p class="err" id="err" hidden></p>
+      <button class="btn btn-solid" type="submit" style="justify-self:start;cursor:pointer;font-family:inherit">Send enquiry</button>
+      <p style="font-size:13px;color:var(--ink-2);margin:0">Demo form — nothing is sent anywhere and nothing is stored.</p>
+    </form>
+    <div class="ok" id="ok" hidden></div>
+  </div>
+</div></section>
+
+<footer class="site"><div class="wrap">
+  <div>
+    <p class="serif" style="font-size:22px;color:#fff;margin:0 0 10px">Mira Zaki Photography</p>
+    <p style="margin:0">New York + global.</p>
+  </div>
+  <div>
+    <h4>Services</h4>
+    <p style="margin:0 0 7px"><a href="#consult">Creative consultation</a></p>
+    <p style="margin:0 0 7px"><a href="#enquire">Commissions</a></p>
+    <p style="margin:0"><a href="#prints">Prints</a></p>
+  </div>
+  <div>
+    <h4>Galleries</h4>
+    <p style="margin:0 0 7px"><a href="#work">Portraits · Food · Travel</a></p>
+    <p style="margin:0 0 7px"><a href="#work">Architecture + Interiors</a></p>
+    <p style="margin:0"><a href="#work">Hotels + Hospitality</a></p>
+  </div>
+  <div class="fine">
+    Concept layout by Bello Tech Solutions, December 2026. Not affiliated with or endorsed by Mira Zaki Photography.
+    On the live site the Hotels + Hospitality gallery sits at the URL <code>/new-page-5</code> and currently loads with no images on it.
+  </div>
+</div></footer>
+
+<script>
+(function(){
+  /* mobile nav */
+  var b=document.getElementById('burger'),n=document.getElementById('nav');
+  b.addEventListener('click',function(){
+    var open=n.classList.toggle('open');
+    b.setAttribute('aria-expanded',open?'true':'false');
+  });
+
+  /* if every hotlinked photograph fails, say so rather than showing an empty grid */
+  window.addEventListener('load',function(){
+    setTimeout(function(){
+      var g=document.getElementById('grid');
+      if(g && g.children.length===0){
+        var n=document.createElement('p');
+        n.style.cssText='grid-column:1/-1;margin:0;padding:26px;border:1px dashed var(--rule);color:var(--ink-2);font-size:15.5px';
+        n.textContent='The photographs on this concept are hotlinked live from mirazaki.com and are not loading right now — most often a network or hotlink-protection issue, not a problem with the layout. The captions and alt descriptions below each frame are the part being proposed.';
+        g.appendChild(n);
+      }
+    },2500);
+  });
+
+  /* gallery filter */
+  var filters=document.querySelectorAll('.filters button');
+  var shots=[].slice.call(document.querySelectorAll('.shot'));
+  filters.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      filters.forEach(function(x){x.setAttribute('aria-pressed','false')});
+      btn.setAttribute('aria-pressed','true');
+      var f=btn.dataset.f;
+      shots.forEach(function(s){
+        s.hidden = !(f==='all' || s.dataset.cat===f);
+      });
+    });
+  });
+
+  /* enquiry form */
+  var form=document.getElementById('form'),err=document.getElementById('err'),ok=document.getElementById('ok');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var nm=document.getElementById('nm').value.trim();
+    var em=document.getElementById('em').value.trim();
+    var kind=document.getElementById('kind').value;
+    var problems=[];
+    if(!nm) problems.push('your name');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) problems.push('a valid email address');
+    if(problems.length){
+      err.hidden=false;
+      err.textContent='Please add '+problems.join(' and ')+'.';
+      return;
+    }
+    err.hidden=true;
+    form.hidden=true;
+    ok.hidden=false;
+    ok.textContent='Thanks '+nm+' — noted: “'+kind+'”. In the live build this would create the TidyCal booking or land in the inbox, and tick you into MailerLite if you asked for the guide.';
+    ok.focus&&ok.focus();
+  });
+})();
+</script>
+</body>
+</html>

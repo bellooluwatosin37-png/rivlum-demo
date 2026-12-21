@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herbapeutic cart &amp; shipping-rate concept — what accurate USPS rates look like at checkout</title>
+<meta name="description" content="A working demonstration of weight-based USPS shipping rates, a free-shipping threshold at $80 and a transparent rate breakdown at checkout, built on Herbapeutic's real products and prices.">
+<style>
+  :root{
+    --lime:#5ECC04;        /* live site button green rgb(94,204,4) */
+    --lime-dk:#49A103;
+    --amber:#FFA500;       /* live site accent orange rgb(255,165,0) */
+    --ink:#121212;         /* live site body colour rgb(18,18,18) */
+    --ink-2:#4A4747;
+    --mist:#F4F6F1;
+    --card:#FFFFFF;
+    --line:#E2E6DC;
+    --warn:#B4381A;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--mist);color:var(--ink);
+    font-family:ui-rounded,"SF Pro Rounded",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:16.5px;line-height:1.6}
+  img{max-width:100%;display:block}
+  a{color:var(--lime-dk)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+
+  .demonote{background:var(--ink);color:#E9F3DE;font-size:13.5px;line-height:1.55;padding:13px 0}
+  .demonote b{color:#A9E86B}
+  .demonote .wrap{display:flex;gap:10px}
+
+  /* ---------- promo strip, as the live store runs one ---------- */
+  .promo{background:var(--lime);color:#06230B;font-weight:700;font-size:14px;text-align:center;padding:9px 16px;letter-spacing:.01em}
+  .promo span{opacity:.82;font-weight:600}
+
+  header.shop{background:var(--card);border-bottom:1px solid var(--line)}
+  header.shop .wrap{display:flex;align-items:center;gap:22px;padding-top:14px;padding-bottom:14px}
+  header.shop img{width:168px}
+  header.shop nav{margin-left:auto;display:flex;gap:20px;font-size:14px;font-weight:600}
+  header.shop nav a{text-decoration:none;color:var(--ink-2)}
+  header.shop nav a:hover{color:var(--lime-dk)}
+  @media (max-width:760px){header.shop nav{display:none}}
+
+  .intro{padding:40px 0 8px}
+  h1{font-size:clamp(26px,3.5vw,40px);line-height:1.1;margin:0 0 14px;font-weight:800;letter-spacing:-.02em;max-width:19ch}
+  h1 em{font-style:normal;color:var(--lime-dk)}
+  .intro p{margin:0 0 6px;color:var(--ink-2);max-width:62ch;font-size:17.5px}
+
+  /* ---------- the layout: basket left, rate engine right, sticky ---------- */
+  .cols{display:grid;grid-template-columns:1.25fr .9fr;gap:26px;padding:28px 0 60px;align-items:start}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .card h2{margin:0 0 4px;font-size:21px;font-weight:800;letter-spacing:-.01em}
+  .card .cap{margin:0 0 18px;font-size:14px;color:var(--ink-2)}
+
+  /* line items */
+  .line{display:grid;grid-template-columns:78px 1fr auto;gap:16px;align-items:center;
+    padding:16px 0;border-bottom:1px solid var(--line)}
+  .line:last-of-type{border-bottom:0}
+  .line .thumb{width:78px;height:78px;border-radius:14px;overflow:hidden;background:var(--mist);flex:none}
+  .line .thumb img{width:100%;height:100%;object-fit:contain}
+  .line h3{margin:0 0 3px;font-size:16.5px;font-weight:700;line-height:1.3}
+  .line .sub{margin:0;font-size:13.5px;color:var(--ink-2)}
+  .line .oos{display:inline-block;margin-top:5px;font-size:11.5px;font-weight:700;letter-spacing:.06em;
+    text-transform:uppercase;background:#FBEAE5;color:var(--warn);padding:3px 9px;border-radius:999px}
+  .qty{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .qty button{width:34px;height:34px;border:0;background:var(--mist);font:inherit;font-size:18px;font-weight:700;
+    cursor:pointer;color:var(--ink);line-height:1}
+  .qty button:hover{background:#E7EDE0}
+  .qty button:disabled{opacity:.35;cursor:not-allowed}
+  .qty output{min-width:34px;text-align:center;font-weight:700;font-size:16px}
+  .line .money{text-align:right;font-weight:700;white-space:nowrap;min-width:72px}
+  .line .right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+
+  /* free shipping meter */
+  .meter{margin-top:20px;background:var(--mist);border-radius:14px;padding:16px 18px}
+  .meter p{margin:0 0 10px;font-size:14.5px;font-weight:600}
+  .meter .track{height:12px;background:#DFE6D6;border-radius:999px;overflow:hidden}
+  .meter .fill{height:100%;background:linear-gradient(90deg,var(--lime),var(--amber));width:0;transition:width .35s ease}
+  .meter .got{color:var(--lime-dk)}
+
+  /* rate engine */
+  .engine label{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
+    font-weight:700;color:var(--ink-2);margin-bottom:6px}
+  .engine input,.engine select{width:100%;font:inherit;font-size:16px;padding:12px 13px;
+    border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+  .engine input:focus,.engine select:focus{outline:2px solid var(--lime);outline-offset:1px;border-color:var(--lime)}
+  .engine .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+  .rates{margin-top:18px;display:grid;gap:10px}
+  .rate{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;
+    border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;cursor:pointer}
+  .rate:hover{border-color:var(--lime)}
+  .rate input{width:auto;margin:0}
+  .rate.sel{border-color:var(--lime);background:#F3FBEC}
+  .rate h4{margin:0;font-size:15.5px;font-weight:700}
+  .rate p{margin:1px 0 0;font-size:13px;color:var(--ink-2)}
+  .rate .amt{font-weight:800;white-space:nowrap}
+  .rate .amt.free{color:var(--lime-dk)}
+
+  .totals{margin-top:20px;border-top:2px dashed var(--line);padding-top:16px;display:grid;gap:9px}
+  .totals div{display:flex;justify-content:space-between;gap:12px;font-size:15.5px}
+  .totals .big{font-size:21px;font-weight:800;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+  .totals .disc{color:var(--lime-dk);font-weight:600}
+
+  .codebox{display:flex;gap:8px;margin-top:16px}
+  .codebox input{flex:1}
+  .codebox button{border:0;background:var(--ink);color:#fff;font:inherit;font-weight:700;font-size:15px;
+    padding:12px 18px;border-radius:12px;cursor:pointer}
+  .codebox button:hover{background:#000}
+  .codemsg{margin:8px 0 0;font-size:13.5px;min-height:19px}
+  .codemsg.good{color:var(--lime-dk)}
+  .codemsg.bad{color:var(--warn)}
+
+  .pay{display:block;width:100%;margin-top:18px;border:0;background:var(--lime);color:#06230B;
+    font:inherit;font-weight:800;font-size:17px;padding:16px;border-radius:999px;cursor:pointer;letter-spacing:.01em}
+  .pay:hover{background:var(--lime-dk);color:#fff}
+
+  .why{background:var(--ink);color:#DCE8D0;border-radius:18px;padding:22px;margin-top:26px}
+  .why h3{margin:0 0 12px;font-size:18px;color:#fff;font-weight:800}
+  .why ul{margin:0;padding-left:20px}
+  .why li{margin-bottom:9px;font-size:15px}
+  .why code{background:rgba(255,255,255,.1);padding:2px 6px;border-radius:5px;font-size:.9em}
+  .why .ph{color:var(--amber);font-weight:700}
+
+  footer{background:var(--ink);color:#9FAE93;font-size:13.5px;padding:30px 0}
+  footer a{color:#DCE8D0}
+
+  @media (max-width:980px){
+    .cols{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){
+    .line{grid-template-columns:60px 1fr;row-gap:10px}
+    .line .thumb{width:60px;height:60px}
+    .line .right{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;width:100%}
+    .engine .two{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="demonote"><div class="wrap">
+  <span>⚠</span>
+  <p style="margin:0"><b>Design concept only — not affiliated with Herbapeutic.</b> Built by Bello Tech Solutions. Product names, prices, the $80 free-shipping threshold, the two promo codes and the logo are all taken from the live store at herbapeutic.com and the images are hotlinked from it.
+  <b>Two things to check before this is used:</b> (1) the store was matched to the Upwork post from the client's own past contract titles, which name “Nutrigain &amp; Herbapeutic” — please confirm it is the right store; (2) every <b>USPS rate and package weight below is [placeholder]</b>, because the real weights, dimensions and negotiated rates are only visible inside the Shopify and ShippingEasy accounts. The <em>mechanism</em> is real; the numbers are not.</p>
+</div></div>
+
+<div class="promo">🌿 A LITTLE HERBAL MAGIC THIS CHRISTMAS &nbsp;·&nbsp; 16% OFF — MERRYMETABOLISM16 &nbsp;<span>|</span>&nbsp; B2G1 @50% — CHRISTMASCRAVINGS</div>
+
+<header class="shop"><div class="wrap">
+  <img src="https://herbapeutic.com/cdn/shop/files/Herbal_Therapy.png?v=1736833624&width=300"
+       alt="Herbapeutic"
+       onerror="this.outerHTML='<span style=&quot;font:800 22px/1.2 system-ui,sans-serif;color:#121212&quot;>Herbapeutic</span>'">
+  <nav>
+    <a href="#cart">Shop all</a><a href="#cart">Reviews</a><a href="#cart">Ingredients</a><a href="#why">Clinical study</a>
+  </nav>
+</div></header>
+
+<section class="intro"><div class="wrap">
+  <h1>Shipping that <em>matches the parcel</em> — at checkout, not after it</h1>
+  <p>Below is a live, working cart. Change the quantities and the shipping options recalculate from parcel weight, the way Shopify will once the USPS rates and package data are set up correctly.</p>
+  <p style="font-size:15px">Right now the brief says customers are shown the wrong number. This is what “right” looks like from their side of the screen.</p>
+</div></section>
+
+<div class="wrap"><div class="cols">
+
+  <!-- ============ CART ============ -->
+  <div>
+    <div class="card" id="cart">
+      <h2>Your basket</h2>
+      <p class="cap">Real products and real prices from herbapeutic.com.</p>
+
+      <div class="line" data-sku="gummies" data-price="17.99" data-oz="6.4">
+        <div class="thumb">
+          <img src="https://cdn.shopify.com/s/files/1/0666/5211/1022/files/1-pp.png?v=1738064409"
+               alt="Herbapeutic Weight Gain Gummies jar"
+               onerror="this.closest('.thumb').style.display='none'">
+        </div>
+        <div>
+          <h3>Herbapeutic Weight Gain Gummies</h3>
+          <p class="sub">$17.99 · <span class="mono">[placeholder: 6.4 oz shipping weight]</span></p>
+        </div>
+        <div class="right">
+          <div class="qty">
+            <button type="button" data-step="-1" aria-label="Reduce gummies quantity">−</button>
+            <output aria-live="polite">2</output>
+            <button type="button" data-step="1" aria-label="Increase gummies quantity">+</button>
+          </div>
+          <div class="money">$35.98</div>
+        </div>
+      </div>
+
+      <div class="line" data-sku="ebook" data-price="14.99" data-oz="0">
+        <div class="thumb">
+          <img src="https://cdn.shopify.com/s/files/1/0666/5211/1022/files/E-book-1_a149eae2-783b-4e5f-bc33-9f2f344d6994.jpg?v=1738065397"
+               alt="Herbapeutic Weight Gain Guide e-book cover"
+               onerror="this.closest('.thumb').style.display='none'">
+        </div>
+        <div>
+          <h3>Herbapeutic Weight Gain Guide</h3>
+          <p class="sub">$14.99 · digital download, 0 oz — <strong>never charge shipping on this line</strong></p>
+        </div>
+        <div class="right">
+          <div class="qty">
+            <button type="button" data-step="-1" aria-label="Reduce guide quantity">−</button>
+            <output aria-live="polite">1</output>
+            <button type="button" data-step="1" aria-label="Increase guide quantity">+</button>
+          </div>
+          <div class="money">$14.99</div>
+        </div>
+      </div>
+
+      <div class="line" data-sku="syrup" data-price="19.99" data-oz="12.0" data-sold-out="1">
+        <div class="thumb">
+          <img src="https://cdn.shopify.com/s/files/1/0666/5211/1022/files/Syrup_Box_Mockup_WB_2.png?v=1740978398"
+               alt="Herbapeutic Weight Gain Syrup box"
+               onerror="this.closest('.thumb').style.display='none'">
+        </div>
+        <div>
+          <h3>Herbapeutic Weight Gain Syrup</h3>
+          <p class="sub">$19.99 · <span class="mono">[placeholder: 12 oz shipping weight]</span></p>
+          <span class="oos">Unavailable on the live store</span>
+        </div>
+        <div class="right">
+          <div class="qty">
+            <button type="button" data-step="-1" disabled aria-label="Reduce syrup quantity">−</button>
+            <output aria-live="polite">0</output>
+            <button type="button" data-step="1" disabled aria-label="Increase syrup quantity">+</button>
+          </div>
+          <div class="money">$0.00</div>
+        </div>
+      </div>
+
+      <div class="meter">
+        <p id="meterMsg">—</p>
+        <div class="track"><div class="fill" id="meterFill"></div></div>
+      </div>
+    </div>
+
+    <div class="why" id="why">
+      <h3>Why a customer currently sees the wrong number</h3>
+      <ul>
+        <li><strong>The digital guide carries weight.</strong> If the e-book is not flagged as a digital product with a 0&nbsp;oz shipping weight, Shopify adds it to the parcel and USPS quotes for a heavier box than you are actually posting. In this cart that line is excluded — notice the parcel weight does not move when you change its quantity.</li>
+        <li><strong>Weights and dimensions are guesses.</strong> Carrier-calculated rates are only as good as the per-variant weight and the box size. If a jar is stored at its product weight rather than its packed weight, every quote is short.</li>
+        <li><strong>Two systems, two answers.</strong> Shopify quotes at checkout; ShippingEasy buys the label afterwards. If they are not reading the same package profile, the customer is quoted one figure and you pay another.</li>
+        <li><strong>The $80 threshold does the rest.</strong> Free shipping above $80 against a $17.99 hero product means most baskets sit just under it. Making the gap explicit — as the bar above does — is usually worth more than the postage itself.</li>
+        <li class="ph">Every weight on this page is marked [placeholder]. The first job is reading the real ones out of the admin, not guessing them.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ RATE ENGINE ============ -->
+  <div class="card engine">
+    <h2>Shipping</h2>
+    <p class="cap">Rates recalculate from the parcel weight as you change the basket.</p>
+
+    <div class="two">
+      <div>
+        <label for="zip">ZIP code</label>
+        <input id="zip" inputmode="numeric" maxlength="5" value="33101" placeholder="5 digits">
+      </div>
+      <div>
+        <label for="zone">USPS zone</label>
+        <select id="zone">
+          <option value="1">Zone 1–2 (local)</option>
+          <option value="2" selected>Zone 3–4</option>
+          <option value="3">Zone 5–6</option>
+          <option value="4">Zone 7–8 (far)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="totals" style="border-top:0;padding-top:0;margin-top:0">
+      <div><span>Billable parcel weight</span><strong id="wt">—</strong></div>
+      <div><span>Of which digital (not shipped)</span><strong id="wtDigital">—</strong></div>
+    </div>
+
+    <div class="rates" id="rates" role="radiogroup" aria-label="Shipping method"></div>
+
+    <div class="codebox">
+      <input id="code" placeholder="Discount code" aria-label="Discount code">
+      <button type="button" id="apply">Apply</button>
+    </div>
+    <p class="codemsg" id="codemsg" aria-live="polite"></p>
+
+    <div class="totals">
+      <div><span>Subtotal</span><strong id="sub">—</strong></div>
+      <div class="disc" id="discRow" hidden><span id="discLabel">Discount</span><strong id="disc">—</strong></div>
+      <div><span>Shipping</span><strong id="ship">—</strong></div>
+      <div><span>Estimated tax</span><strong class="mono">[placeholder]</strong></div>
+      <div class="big"><span>Total</span><strong id="total">—</strong></div>
+    </div>
+
+    <button class="pay" type="button" id="payBtn">Continue to payment</button>
+    <p style="font-size:13px;color:var(--ink-2);margin:12px 0 0;text-align:center">Demo only — no payment is taken and nothing is stored.</p>
+  </div>
+
+</div></div>
+
+<footer><div class="wrap">
+  Concept layout by Bello Tech Solutions, December 2026. Not affiliated with or endorsed by Herbapeutic.
+  The live store's page title is currently just “Herbapeutic” and it carries no meta description — both are quick wins alongside the shipping work.
+</div></footer>
+
+<script>
+(function(){
+  var FREE_AT = 80;              /* verified: "FREE SHIPPING ON ORDERS ABOVE $80" */
+  var lines = [].slice.call(document.querySelectorAll('.line'));
+  var zoneSel = document.getElementById('zone');
+  var ratesEl = document.getElementById('rates');
+  var chosen = 'ground';
+  var discount = null;
+
+  /* [placeholder] rate card. Base price per service, plus a per-pound and per-zone step.
+     Replace every number here with the store's real USPS rates. */
+  var SERVICES = [
+    {id:'ground', name:'USPS Ground Advantage', eta:'2–5 business days', base:5.25, perLb:0.95},
+    {id:'priority', name:'USPS Priority Mail',  eta:'1–3 business days', base:9.40, perLb:1.55},
+    {id:'express', name:'USPS Priority Express',eta:'1–2 business days', base:28.95, perLb:2.10}
+  ];
+  var ZONE_STEP = {1:0, 2:1.10, 3:2.40, 4:3.80};
+  var BOX_OZ = 2.5;              /* [placeholder] packaging tare */
+
+  function money(n){ return '$' + n.toFixed(2); }
+
+  function read(){
+    var subtotal=0, shipOz=0, digitalOz=0, anyPhysical=false;
+    lines.forEach(function(l){
+      var q = parseInt(l.querySelector('output').textContent,10)||0;
+      var price = parseFloat(l.dataset.price);
+      var oz = parseFloat(l.dataset.oz);
+      subtotal += q*price;
+      if(oz>0){ shipOz += q*oz; if(q>0) anyPhysical=true; }
+      l.querySelector('.money').textContent = money(q*price);
+    });
+    return {subtotal:subtotal, shipOz:shipOz, digitalOz:digitalOz, anyPhysical:anyPhysical};
+  }
+
+  function render(){
+    var s = read();
+    var totalOz = s.anyPhysical ? s.shipOz + BOX_OZ : 0;
+    var lbs = totalOz/16;
+
+    document.getElementById('wt').textContent = s.anyPhysical
+      ? totalOz.toFixed(1)+' oz (' + lbs.toFixed(2) + ' lb, incl. [placeholder] ' + BOX_OZ + ' oz packaging)'
+      : 'Nothing to ship';
+    document.getElementById('wtDigital').textContent = '0 oz — digital lines excluded';
+
+    /* free shipping meter */
+    var gap = FREE_AT - s.subtotal;
+    var fill = Math.max(0, Math.min(100, (s.subtotal/FREE_AT)*100));
+    document.getElementById('meterFill').style.width = fill+'%';
+    var m = document.getElementById('meterMsg');
+    if(gap > 0){
+      m.className=''; m.textContent = 'Add ' + money(gap) + ' to get free shipping (free above $' + FREE_AT + ').';
+    } else {
+      m.className='got'; m.textContent = '✓ Free shipping unlocked.';
+    }
+
+    /* rates */
+    var freeQualified = s.subtotal >= FREE_AT;
+    ratesEl.innerHTML = '';
+    if(!s.anyPhysical){
+      var none=document.createElement('p');
+      none.style.cssText='margin:0;font-size:15px;color:#4A4747';
+      none.textContent='This basket is digital only — no shipping step should appear at all.';
+      ratesEl.appendChild(none);
+      setTotals(s, 0, 'digital only');
+      return;
+    }
+
+    var zs = ZONE_STEP[zoneSel.value];
+    var computed = SERVICES.map(function(sv){
+      var cost = sv.base + (lbs * sv.perLb) + zs;
+      if(freeQualified && sv.id==='ground') cost = 0;
+      return {id:sv.id, name:sv.name, eta:sv.eta, cost:cost};
+    });
+
+    if(!computed.some(function(c){return c.id===chosen})) chosen='ground';
+
+    computed.forEach(function(c){
+      var lab=document.createElement('label');
+      lab.className='rate'+(c.id===chosen?' sel':'');
+      var r=document.createElement('input');
+      r.type='radio'; r.name='svc'; r.value=c.id; r.checked=c.id===chosen;
+      r.addEventListener('change',function(){ chosen=c.id; render(); });
+      var mid=document.createElement('div');
+      var h=document.createElement('h4'); h.textContent=c.name;
+      var p=document.createElement('p'); p.textContent=c.eta + ' · rate is [placeholder]';
+      mid.appendChild(h); mid.appendChild(p);
+      var amt=document.createElement('div');
+      amt.className='amt'+(c.cost===0?' free':'');
+      amt.textContent = c.cost===0 ? 'Free' : money(c.cost);
+      lab.appendChild(r); lab.appendChild(mid); lab.appendChild(amt);
+      ratesEl.appendChild(lab);
+    });
+
+    var pick = computed.filter(function(c){return c.id===chosen})[0];
+    setTotals(s, pick.cost, null);
+  }
+
+  function setTotals(s, shipCost, note){
+    document.getElementById('sub').textContent = money(s.subtotal);
+
+    var dRow=document.getElementById('discRow');
+    var dAmt=0;
+    if(discount==='MERRYMETABOLISM16'){
+      dAmt = s.subtotal*0.16;
+      document.getElementById('discLabel').textContent='MERRYMETABOLISM16 — 16% off';
+      dRow.hidden=false;
+      document.getElementById('disc').textContent='−'+money(dAmt);
+    } else if(discount==='CHRISTMASCRAVINGS'){
+      /* buy two, get one at 50% off — applied to the cheapest qualifying physical unit */
+      var units=[];
+      lines.forEach(function(l){
+        if(parseFloat(l.dataset.oz)<=0) return;
+        var q=parseInt(l.querySelector('output').textContent,10)||0;
+        for(var i=0;i<q;i++) units.push(parseFloat(l.dataset.price));
+      });
+      if(units.length>=3){
+        units.sort(function(a,b){return a-b});
+        dAmt = units[0]*0.5;
+        document.getElementById('discLabel').textContent='CHRISTMASCRAVINGS — buy 2, 3rd at 50%';
+        dRow.hidden=false;
+        document.getElementById('disc').textContent='−'+money(dAmt);
+      } else {
+        dRow.hidden=true;
+      }
+    } else {
+      dRow.hidden=true;
+    }
+
+    document.getElementById('ship').textContent =
+      note ? note : (shipCost===0 ? 'Free' : money(shipCost));
+    document.getElementById('total').textContent = money(Math.max(0, s.subtotal - dAmt + shipCost));
+  }
+
+  /* quantity buttons */
+  lines.forEach(function(l){
+    l.querySelectorAll('.qty button').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(b.disabled) return;
+        var out=l.querySelector('output');
+        var v=parseInt(out.textContent,10)||0;
+        v = Math.max(0, Math.min(20, v + parseInt(b.dataset.step,10)));
+        out.textContent=v;
+        render();
+      });
+    });
+  });
+
+  zoneSel.addEventListener('change', render);
+
+  document.getElementById('zip').addEventListener('input', function(e){
+    e.target.value = e.target.value.replace(/\D/g,'').slice(0,5);
+  });
+
+  document.getElementById('apply').addEventListener('click', function(){
+    var v=document.getElementById('code').value.trim().toUpperCase();
+    var msg=document.getElementById('codemsg');
+    if(v==='MERRYMETABOLISM16' || v==='CHRISTMASCRAVINGS'){
+      discount=v; msg.className='codemsg good'; msg.textContent='Code applied.';
+    } else if(!v){
+      discount=null; msg.className='codemsg'; msg.textContent='';
+    } else {
+      discount=null; msg.className='codemsg bad';
+      msg.textContent='Not a code on the live store. Try MERRYMETABOLISM16 or CHRISTMASCRAVINGS.';
+    }
+    render();
+  });
+
+  document.getElementById('payBtn').addEventListener('click', function(){
+    alert('Demo only — no payment is taken.\n\nIn the live store this is the point where the rate shown above must equal the label ShippingEasy buys. That match is the whole job.');
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

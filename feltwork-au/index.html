@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handmade wool felt — cat caves, kids' toys and home pieces | Shopify store concept</title>
+<meta name="description" content="Store structure concept for a new Australian Shopify store selling handmade wool felt: cat caves and pet beds, felt toys for kids, and felt home pieces. Three collections, variant handling, care and kid-safety information.">
+<style>
+  :root{
+    --wool:#F2EADC;
+    --wool-2:#E6DAC6;
+    --cream:#FBF7F0;
+    --moss:#5E6B45;
+    --moss-dk:#434D31;
+    --clay:#C0714E;
+    --ink:#332E28;
+    --ink-2:#635B50;
+    --line:#DED0B8;
+    --flag:#8A4B12;
+    --flagbg:#FBF0E2;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--cream);color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:16.5px;line-height:1.65}
+  img{max-width:100%;display:block}
+  a{color:var(--moss-dk)}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+  .serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+  .ph{display:inline-block;font-size:12.5px;font-weight:700;color:var(--flag);background:var(--flagbg);
+    padding:2px 8px;border-radius:999px;letter-spacing:.02em}
+
+  .demonote{background:var(--ink);color:#F0E7D6;font-size:13.5px;line-height:1.55;padding:13px 0}
+  .demonote b{color:#E9B98F}
+  .demonote .wrap{display:flex;gap:10px}
+
+  /* ---------- header: wordmark centred-left with a felt-stitch rule ---------- */
+  header.s{background:var(--wool);border-bottom:2px dashed var(--line)}
+  header.s .wrap{display:flex;align-items:center;gap:24px;padding-top:20px;padding-bottom:18px;flex-wrap:wrap}
+  .mark{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+  .mark .blob{width:38px;height:38px;flex:none}
+  .mark b{font-size:20px;letter-spacing:.02em;font-weight:700;line-height:1.1}
+  .mark small{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);font-weight:600}
+  header.s nav{margin-left:auto;display:flex;gap:22px;font-size:15px;font-weight:600;flex-wrap:wrap}
+  header.s nav a{text-decoration:none;color:var(--ink-2)}
+  header.s nav a:hover{color:var(--clay)}
+  .gst{font-size:13px;color:var(--ink-2);background:var(--cream);border:1px solid var(--line);
+    border-radius:999px;padding:6px 14px;white-space:nowrap}
+
+  /* ---------- opening band: story left, three stacked collection strips right ---------- */
+  .top{background:var(--wool);padding:14px 0 54px}
+  .top .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  h1{font-size:clamp(30px,4.2vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 18px;font-weight:400}
+  h1 em{font-style:italic;color:var(--clay)}
+  .top p{margin:0 0 14px;color:var(--ink-2);font-size:18px;max-width:46ch}
+  .btn{display:inline-block;text-decoration:none;font:inherit;font-size:15.5px;font-weight:700;
+    padding:14px 24px;border-radius:999px;cursor:pointer;border:2px solid transparent}
+  .btn-moss{background:var(--moss);color:#fff;border-color:var(--moss)}
+  .btn-moss:hover{background:var(--moss-dk);border-color:var(--moss-dk)}
+  .btn-line{background:none;color:var(--ink);border-color:var(--ink)}
+  .btn-line:hover{background:var(--wool-2)}
+  .btnrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+
+  .strips{display:grid;gap:12px}
+  .strip{display:grid;grid-template-columns:116px 1fr auto;gap:18px;align-items:center;
+    background:var(--cream);border:1.5px solid var(--line);border-radius:20px;padding:14px 18px 14px 14px;
+    text-decoration:none;color:var(--ink)}
+  .strip:hover{border-color:var(--moss);background:#fff}
+  .strip .swatch{height:84px;border-radius:14px;position:relative;overflow:hidden}
+  .strip h3{margin:0 0 2px;font-size:19px;font-weight:700}
+  .strip p{margin:0;font-size:14px;color:var(--ink-2)}
+  .strip .go{font-size:22px;color:var(--moss)}
+
+  /* felt texture, drawn not photographed */
+  .felt{background-repeat:repeat;background-size:14px 14px}
+
+  /* ---------- catalogue ---------- */
+  .cat{padding:58px 0 20px}
+  .cat h2{margin:0 0 6px;font-size:clamp(25px,3vw,36px);font-weight:400;letter-spacing:-.01em}
+  .cat .sub{margin:0 0 10px;color:var(--ink-2);max-width:64ch}
+  .flagbar{background:var(--flagbg);border:1px solid #EAD6B6;border-radius:14px;padding:14px 18px;
+    font-size:14.5px;color:#6E3C0E;margin:16px 0 26px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .tabs button{background:var(--cream);border:1.5px solid var(--line);border-radius:999px;padding:10px 18px;
+    font:inherit;font-size:15px;font-weight:600;color:var(--ink-2);cursor:pointer}
+  .tabs button:hover{border-color:var(--moss)}
+  .tabs button[aria-pressed="true"]{background:var(--moss);color:#fff;border-color:var(--moss)}
+
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:20px}
+  .card{background:var(--cream);border:1.5px solid var(--line);border-radius:20px;overflow:hidden;
+    display:flex;flex-direction:column}
+  .card[hidden]{display:none}
+  .card .pic{aspect-ratio:1/1;position:relative}
+  .card .pic .tag{position:absolute;left:10px;top:10px;background:rgba(51,46,40,.86);color:#F6EEE0;
+    font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;padding:4px 9px;border-radius:999px}
+  .card .body{padding:15px 16px 17px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .card h3{margin:0;font-size:17px;font-weight:700;line-height:1.3}
+  .card .vars{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+  .card .dot{width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(0,0,0,.14);cursor:pointer;padding:0}
+  .card .dot[aria-pressed="true"]{outline:2px solid var(--moss);outline-offset:2px}
+  .card .sizes{font-size:13.5px;color:var(--ink-2)}
+  .card .cost{margin-top:auto;padding-top:9px;border-top:1px dashed var(--line);font-size:14px}
+
+  /* ---------- product template ---------- */
+  .tpl{background:var(--wool);border-top:2px dashed var(--line);border-bottom:2px dashed var(--line);
+    margin-top:54px;padding:56px 0}
+  .tpl h2{margin:0 0 6px;font-size:clamp(25px,3vw,36px);font-weight:400}
+  .tpl .sub{margin:0 0 30px;color:var(--ink-2);max-width:64ch}
+  .pdp{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start;
+    background:var(--cream);border:1.5px solid var(--line);border-radius:24px;padding:26px}
+  .pdp .main{aspect-ratio:1/1;border-radius:18px;position:relative;overflow:hidden}
+  .pdp .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+  .pdp .thumbs div{aspect-ratio:1/1;border-radius:12px}
+  .pdp h3{margin:0 0 6px;font-size:28px;font-weight:400;letter-spacing:-.01em}
+  .pdp .price{font-size:21px;font-weight:700;margin:0 0 4px}
+  .pdp .gstline{font-size:13.5px;color:var(--ink-2);margin:0 0 20px}
+  .pickrow{margin-bottom:18px}
+  .pickrow .lbl{font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;
+    color:var(--ink-2);margin:0 0 9px}
+  .pickrow .opts{display:flex;gap:9px;flex-wrap:wrap}
+  .opt{background:var(--cream);border:1.5px solid var(--line);border-radius:12px;padding:10px 16px;
+    font:inherit;font-size:15px;font-weight:600;cursor:pointer;color:var(--ink)}
+  .opt:hover{border-color:var(--moss)}
+  .opt[aria-pressed="true"]{background:var(--moss);color:#fff;border-color:var(--moss)}
+  .cols{display:flex;gap:10px;flex-wrap:wrap}
+  .col{width:40px;height:40px;border-radius:50%;border:2px solid rgba(0,0,0,.12);cursor:pointer;padding:0}
+  .col[aria-pressed="true"]{outline:2.5px solid var(--moss);outline-offset:3px}
+  .addrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:22px 0 4px}
+  .added{font-size:14.5px;color:var(--moss-dk);font-weight:600;min-height:21px;margin:0}
+
+  .infoblocks{margin-top:26px;display:grid;gap:10px}
+  .ib{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--cream)}
+  .ib button{width:100%;text-align:left;background:none;border:0;padding:15px 17px;font:inherit;
+    font-size:16px;font-weight:700;cursor:pointer;color:var(--ink);display:flex;justify-content:space-between;gap:12px}
+  .ib button::after{content:"+";color:var(--clay);font-size:20px;line-height:1}
+  .ib button[aria-expanded="true"]::after{content:"\2212"}
+  .ib .c{padding:0 17px 16px;font-size:15px;color:var(--ink-2)}
+  .ib .c[hidden]{display:none}
+  .ib.safety{border-color:#C8A06E;background:#FDF7EE}
+
+  /* ---------- plan ---------- */
+  .plan{padding:56px 0 20px}
+  .plan h2{margin:0 0 8px;font-size:clamp(25px,3vw,36px);font-weight:400}
+  .plan .sub{margin:0 0 28px;color:var(--ink-2);max-width:62ch}
+  .ms{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:var(--line);
+    border:1.5px solid var(--line);border-radius:20px;overflow:hidden}
+  .ms div{background:var(--cream);padding:24px 22px}
+  .ms .n{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--clay);font-weight:700;margin:0 0 10px}
+  .ms h3{margin:0 0 8px;font-size:19px;font-weight:700}
+  .ms ul{margin:0;padding-left:19px;font-size:15px;color:var(--ink-2)}
+  .ms li{margin-bottom:6px}
+
+  footer.s{margin-top:56px;background:var(--ink);color:#C4B8A6;font-size:14.5px;padding:38px 0 28px}
+  footer.s .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+  footer.s a{color:#F0E7D6}
+  footer.s h4{margin:0 0 11px;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#D79A6C}
+  .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.13);margin-top:26px;padding-top:16px;
+    font-size:13px;opacity:.8}
+
+  @media (max-width:940px){
+    .top .wrap,.pdp,.plan .ms{grid-template-columns:1fr}
+    .top .wrap{gap:32px}
+    .ms{border-radius:20px}
+    footer.s .wrap{grid-template-columns:1fr}
+    header.s nav{order:3;width:100%;margin-left:0}
+    .gst{order:2}
+  }
+  @media (max-width:520px){
+    .strip{grid-template-columns:76px 1fr;row-gap:6px}
+    .strip .go{display:none}
+    .pdp .thumbs{grid-template-columns:repeat(3,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="feltA" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#C9D0AE"/>
+      <circle cx="3" cy="4" r="1.1" fill="#B9C29B" opacity=".9"/>
+      <circle cx="11" cy="9" r="1.3" fill="#D6DCBE" opacity=".9"/>
+      <circle cx="6" cy="13" r="1" fill="#AEB98E" opacity=".8"/>
+      <circle cx="14" cy="2" r=".9" fill="#DCE1C7" opacity=".8"/>
+    </pattern>
+    <pattern id="feltB" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#E7C0A4"/>
+      <circle cx="4" cy="3" r="1.2" fill="#DDAF8E" opacity=".9"/>
+      <circle cx="12" cy="8" r="1.1" fill="#F0D0BA" opacity=".9"/>
+      <circle cx="7" cy="14" r="1.3" fill="#D5A383" opacity=".8"/>
+    </pattern>
+    <pattern id="feltC" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#D9D2C4"/>
+      <circle cx="5" cy="5" r="1.2" fill="#CAC1B0" opacity=".9"/>
+      <circle cx="13" cy="11" r="1.1" fill="#E6E0D4" opacity=".9"/>
+      <circle cx="2" cy="12" r="1" fill="#BFB5A2" opacity=".8"/>
+    </pattern>
+  </defs>
+</svg>
+
+<div class="demonote"><div class="wrap">
+  <span>⚠</span>
+  <p style="margin:0"><b>Structure concept only — the brand has not been named and no assets were supplied.</b> Built by Bello Tech Solutions from the Upwork brief alone.
+  <b>Everything visual here is a placeholder:</b> there are no photographs on this page at all — the coloured panels are drawn in SVG so that nothing can be mistaken for a real product shot. Product names, prices, sizes and colour names are <b>[placeholder]</b>. What this page does show is the real structure: three collections, variant handling, and the size / care / kid-safety blocks the brief asks for. Hand over the logo, brand colours and photos and the same layout fills with the real thing.</p>
+</div></div>
+
+<header class="s"><div class="wrap">
+  <a class="mark" href="#top">
+    <svg class="blob" viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M20 3c8 0 15 6 15 14 0 9-7 18-15 18S5 26 5 17C5 9 12 3 20 3z" fill="#C9D0AE" stroke="#5E6B45" stroke-width="2"/>
+      <path d="M13 16c2-3 5-3 7 0M22 16c2-3 5-3 5 0" stroke="#5E6B45" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+    <b>[Brand name]<small>Handmade wool felt · Australia</small></b>
+  </a>
+  <span class="gst">Prices in AUD, GST included</span>
+  <nav>
+    <a href="#cats">Cats</a><a href="#kids">Kids</a><a href="#home">Home</a>
+    <a href="#pdp">Product page</a><a href="#plan">Build plan</a>
+  </nav>
+</div></header>
+
+<section class="top" id="top"><div class="wrap">
+  <div>
+    <h1 class="serif">Wool, pressed by hand. <em>Not pressed out of a factory.</em></h1>
+    <p>A homepage has one job on a store like this: say, in the first screen, that a person made the thing. Everything after that is navigation.</p>
+    <p style="font-size:15.5px">So the story sits on the left and the three collections sit on the right — reachable in one tap on a phone, which is where most of this traffic will arrive.</p>
+    <div class="btnrow">
+      <a class="btn btn-moss" href="#cats">Shop the collections</a>
+      <a class="btn btn-line" href="#plan">See the build plan</a>
+    </div>
+  </div>
+
+  <div class="strips">
+    <a class="strip" href="#cats" id="cats">
+      <div class="swatch" style="fill:url(#feltA)"><svg width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" fill="url(#feltA)"/></svg></div>
+      <div>
+        <h3>Cats</h3>
+        <p>Cat caves and pet beds. Colour and size variants.</p>
+        <span class="ph">Photo placeholder</span>
+      </div>
+      <span class="go" aria-hidden="true">›</span>
+    </a>
+    <a class="strip" href="#kids" id="kids">
+      <div class="swatch"><svg width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" fill="url(#feltB)"/></svg></div>
+      <div>
+        <h3>Kids</h3>
+        <p>Felt toys. Every product page carries kid-safety information.</p>
+        <span class="ph">Photo placeholder</span>
+      </div>
+      <span class="go" aria-hidden="true">›</span>
+    </a>
+    <a class="strip" href="#home" id="home">
+      <div class="swatch"><svg width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" fill="url(#feltC)"/></svg></div>
+      <div>
+        <h3>Home</h3>
+        <p>Baskets, coasters and decorations.</p>
+        <span class="ph">Photo placeholder</span>
+      </div>
+      <span class="go" aria-hidden="true">›</span>
+    </a>
+  </div>
+</div></section>
+
+<section class="cat"><div class="wrap">
+  <h2 class="serif">Collection view</h2>
+  <p class="sub">Up to 25 products across the three collections, each with colour and size variants. Filtering works — try the tabs.</p>
+  <div class="flagbar">
+    <strong>Read this before looking at the grid.</strong> The six tiles below use the brief's own category words — cat cave, pet bed, felt toy, basket, coasters, decoration — because no product list was supplied. Titles, prices, sizes and colour names are all <strong>[placeholder]</strong>, and no price is shown anywhere on this page, because inventing one would be worse than leaving it blank.
+  </div>
+
+  <div class="tabs" role="group" aria-label="Filter by collection">
+    <button data-f="all" aria-pressed="true">All</button>
+    <button data-f="cats" aria-pressed="false">Cats</button>
+    <button data-f="kids" aria-pressed="false">Kids</button>
+    <button data-f="home" aria-pressed="false">Home</button>
+  </div>
+
+  <div class="pgrid" id="pgrid"></div>
+</div></section>
+
+<section class="tpl" id="pdp"><div class="wrap">
+  <h2 class="serif">Product page template</h2>
+  <p class="sub">The brief asks for size, care instructions and kid-safety information to be clear on the product page. This is where they go — above the fold on desktop, and in the first scroll on a phone, not buried in a tab nobody opens.</p>
+
+  <div class="pdp">
+    <div>
+      <div class="main" id="mainPic">
+        <svg width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" fill="url(#feltA)"/></svg>
+        <span class="tag" style="position:absolute;left:12px;top:12px;background:rgba(51,46,40,.86);color:#F6EEE0;font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;padding:4px 10px;border-radius:999px">Photo placeholder</span>
+      </div>
+      <div class="thumbs" aria-hidden="true">
+        <div><svg width="100%" height="100%"><rect width="100%" height="100%" fill="url(#feltA)"/></svg></div>
+        <div><svg width="100%" height="100%"><rect width="100%" height="100%" fill="url(#feltB)"/></svg></div>
+        <div><svg width="100%" height="100%"><rect width="100%" height="100%" fill="url(#feltC)"/></svg></div>
+        <div><svg width="100%" height="100%"><rect width="100%" height="100%" fill="url(#feltA)"/></svg></div>
+      </div>
+      <p style="font-size:13px;color:var(--ink-2);margin:10px 0 0">Four images per product, consistent crop. Supply them at a square ratio and the grid stays even without anyone cropping by hand later.</p>
+    </div>
+
+    <div>
+      <h3 class="serif">Cat cave <span class="ph">name placeholder</span></h3>
+      <p class="price"><span class="ph">$ placeholder</span></p>
+      <p class="gstline">AUD, GST included · Australia-wide shipping zones set up at launch</p>
+
+      <div class="pickrow">
+        <p class="lbl">Colour <span style="text-transform:none;letter-spacing:0;font-weight:600" class="ph">names placeholder</span></p>
+        <div class="cols" role="group" aria-label="Colour">
+          <button class="col" data-pat="feltA" data-name="[Colour 1]" aria-pressed="true" aria-label="Colour 1" style="background:#C9D0AE"></button>
+          <button class="col" data-pat="feltB" data-name="[Colour 2]" aria-pressed="false" aria-label="Colour 2" style="background:#E7C0A4"></button>
+          <button class="col" data-pat="feltC" data-name="[Colour 3]" aria-pressed="false" aria-label="Colour 3" style="background:#D9D2C4"></button>
+        </div>
+      </div>
+
+      <div class="pickrow">
+        <p class="lbl">Size</p>
+        <div class="opts" role="group" aria-label="Size">
+          <button class="opt" data-size="Small" aria-pressed="false">Small</button>
+          <button class="opt" data-size="Medium" aria-pressed="true">Medium</button>
+          <button class="opt" data-size="Large" aria-pressed="false">Large</button>
+        </div>
+        <p style="font-size:13.5px;color:var(--ink-2);margin:10px 0 0">Measurements go here in cm — <span class="ph">placeholder</span>. For a cat cave the question the buyer actually has is “will my cat fit”, so the cm figure belongs next to the size button, not in a chart further down.</p>
+      </div>
+
+      <div class="addrow">
+        <button class="btn btn-moss" id="add" type="button">Add to basket</button>
+        <span style="font-size:14px;color:var(--ink-2)" id="sel"></span>
+      </div>
+      <p class="added" id="added" aria-live="polite"></p>
+
+      <div class="infoblocks">
+        <div class="ib">
+          <button aria-expanded="true" aria-controls="ib1">Size &amp; fit</button>
+          <div class="c" id="ib1">Measurements in cm for each variant, plus the weight for shipping. <span class="ph">placeholder</span></div>
+        </div>
+        <div class="ib">
+          <button aria-expanded="false" aria-controls="ib2">Care instructions</button>
+          <div class="c" id="ib2" hidden>Wool felt care — how to spot clean, what not to do, how to reshape. Written once and reused across every product so it never drifts. <span class="ph">placeholder</span></div>
+        </div>
+        <div class="ib safety">
+          <button aria-expanded="false" aria-controls="ib3">Kid-safety information</button>
+          <div class="c" id="ib3" hidden>Age suitability, small-parts statement and any applicable Australian safety standard. The brief names this explicitly, so it gets its own block with its own border rather than a line in the description. <span class="ph">placeholder — wording must come from you, not from me</span></div>
+        </div>
+        <div class="ib">
+          <button aria-expanded="false" aria-controls="ib4">Shipping &amp; returns</button>
+          <div class="c" id="ib4" hidden>Australian shipping zones, GST handling and the returns window. <span class="ph">placeholder</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="plan" id="plan"><div class="wrap">
+  <h2 class="serif">How I would split the work</h2>
+  <p class="sub">Three milestones, so you can see something working before the second payment and the whole thing is not one lump at the end.</p>
+  <div class="ms">
+    <div>
+      <p class="n">Milestone 1</p>
+      <h3>Theme, structure, one finished product</h3>
+      <ul>
+        <li>Theme set up and customised to your logo, colours and type</li>
+        <li>Home, three collections, about, contact, FAQ and policy pages built</li>
+        <li>One product published end to end — variants, images, SEO title and description — for you to approve before the other 24</li>
+      </ul>
+    </div>
+    <div>
+      <p class="n">Milestone 2</p>
+      <h3>The catalogue</h3>
+      <ul>
+        <li>Up to 25 products with colour and size variants</li>
+        <li>Size, care and kid-safety blocks on every product page</li>
+        <li>Navigation, menus, footer and search</li>
+        <li>Payments, Australian shipping zones and GST</li>
+      </ul>
+    </div>
+    <div>
+      <p class="n">Milestone 3</p>
+      <h3>Launch checks and handover</h3>
+      <ul>
+        <li>Mobile layout checked on real phone sizes</li>
+        <li>Images compressed, unused apps removed, speed check</li>
+        <li>GA4 and Meta pixel connected and firing</li>
+        <li>Loom walkthrough: adding a product, editing a page</li>
+      </ul>
+    </div>
+  </div>
+  <p style="font-size:14.5px;color:var(--ink-2);margin:22px 0 0;max-width:68ch">
+    Theme recommendation and pricing are in the proposal, not on this page — they belong in a conversation, not in a mock-up.
+  </p>
+</div></section>
+
+<footer class="s"><div class="wrap">
+  <div>
+    <p class="serif" style="font-size:21px;color:#fff;margin:0 0 8px">[Brand name] — handmade wool felt</p>
+    <p style="margin:0">Cat caves and pet beds · felt toys for kids · baskets, coasters and decorations.</p>
+  </div>
+  <div>
+    <h4>Shop</h4>
+    <p style="margin:0 0 7px"><a href="#cats">Cats</a></p>
+    <p style="margin:0 0 7px"><a href="#kids">Kids</a></p>
+    <p style="margin:0"><a href="#home">Home</a></p>
+  </div>
+  <div>
+    <h4>Help</h4>
+    <p style="margin:0 0 7px">Shipping &amp; GST</p>
+    <p style="margin:0 0 7px">Care instructions</p>
+    <p style="margin:0">Returns</p>
+  </div>
+  <div class="fine">
+    Structure concept by Bello Tech Solutions, December 2026. Not affiliated with any existing brand.
+    No client assets were available, so no photographs appear anywhere on this page — every panel is drawn in SVG and labelled as a placeholder.
+  </div>
+</div></footer>
+
+<script>
+(function(){
+  var ITEMS=[
+    {t:'Cat cave',    c:'cats', pat:'feltA', sizes:'S · M · L'},
+    {t:'Pet bed',     c:'cats', pat:'feltC', sizes:'M · L'},
+    {t:'Felt toy',    c:'kids', pat:'feltB', sizes:'One size'},
+    {t:'Basket',      c:'home', pat:'feltC', sizes:'S · M'},
+    {t:'Coasters',    c:'home', pat:'feltA', sizes:'Set of 4 · Set of 6'},
+    {t:'Decoration',  c:'home', pat:'feltB', sizes:'One size'}
+  ];
+  var grid=document.getElementById('pgrid');
+
+  ITEMS.forEach(function(it){
+    var card=document.createElement('article');
+    card.className='card';
+    card.dataset.c=it.c;
+
+    var pic=document.createElement('div');
+    pic.className='pic';
+    pic.innerHTML='<svg width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" fill="url(#'+it.pat+')"/></svg>'+
+                  '<span class="tag">Photo placeholder</span>';
+
+    var body=document.createElement('div');
+    body.className='body';
+    var h=document.createElement('h3');
+    h.textContent=it.t+' ';
+    var ph=document.createElement('span'); ph.className='ph'; ph.textContent='name placeholder';
+    h.appendChild(ph);
+
+    var vars=document.createElement('div');
+    vars.className='vars';
+    [['#C9D0AE','feltA'],['#E7C0A4','feltB'],['#D9D2C4','feltC']].forEach(function(pair,i){
+      var d=document.createElement('button');
+      d.className='dot'; d.type='button';
+      d.style.background=pair[0];
+      d.setAttribute('aria-pressed', i===0?'true':'false');
+      d.setAttribute('aria-label','Colour option '+(i+1));
+      d.addEventListener('click',function(){
+        vars.querySelectorAll('.dot').forEach(function(x){x.setAttribute('aria-pressed','false')});
+        d.setAttribute('aria-pressed','true');
+        pic.querySelector('rect').setAttribute('fill','url(#'+pair[1]+')');
+      });
+      vars.appendChild(d);
+    });
+
+    var sz=document.createElement('p'); sz.className='sizes'; sz.textContent=it.sizes;
+    var cost=document.createElement('p'); cost.className='cost';
+    cost.innerHTML='<span class="ph">$ placeholder</span> · AUD, GST incl.';
+
+    body.appendChild(h); body.appendChild(vars); body.appendChild(sz); body.appendChild(cost);
+    card.appendChild(pic); card.appendChild(body);
+    grid.appendChild(card);
+  });
+
+  var cards=[].slice.call(grid.children);
+  document.querySelectorAll('.tabs button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+      var f=b.dataset.f;
+      cards.forEach(function(c){ c.hidden = !(f==='all' || c.dataset.c===f); });
+    });
+  });
+
+  /* PDP variant picking */
+  var colour='[Colour 1]', size='Medium';
+  var rect=document.querySelector('#mainPic rect');
+  var sel=document.getElementById('sel');
+  function showSel(){ sel.textContent=colour+' · '+size; }
+  showSel();
+
+  document.querySelectorAll('.col').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.col').forEach(function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+      colour=b.dataset.name;
+      rect.setAttribute('fill','url(#'+b.dataset.pat+')');
+      document.getElementById('added').textContent='';
+      showSel();
+    });
+  });
+  document.querySelectorAll('.opt').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.opt').forEach(function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+      size=b.dataset.size;
+      document.getElementById('added').textContent='';
+      showSel();
+    });
+  });
+  document.getElementById('add').addEventListener('click',function(){
+    document.getElementById('added').textContent='✓ Added — '+colour+', '+size+'. (Demo only, nothing is stored.)';
+  });
+
+  /* info blocks */
+  document.querySelectorAll('.ib button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var c=document.getElementById(b.getAttribute('aria-controls'));
+      var open=b.getAttribute('aria-expanded')==='true';
+      b.setAttribute('aria-expanded',open?'false':'true');
+      c.hidden=open;
+    });
+  });
+})();
+</script>
+</body>
+</html>
