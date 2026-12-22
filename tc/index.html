@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Booking concept for TotalClean and Maintenance</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#eef4f4;color:#0c2b30;line-height:1.5}
+.note{background:#0c2b30;color:#fff;font-size:13px;padding:8px 20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(16px,4vw,48px);background:#056a78}
+header img{height:44px;max-width:56vw}
+header a{color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
+.hero{min-height:340px;display:flex;align-items:flex-end;padding:40px clamp(16px,4vw,48px);background:linear-gradient(90deg,rgba(4,52,60,.9),rgba(4,52,60,.25)),#056a78 url(https://totalcleanandmaintenance.com/wp-content/uploads/2025/12/Rectangle-1@2x-scaled.webp) center/cover;color:#fff}
+h1{font-size:clamp(34px,5.4vw,64px);line-height:1.04;letter-spacing:-.03em;font-weight:800;max-width:15ch}
+.hero p{margin-top:12px;max-width:48ch;font-size:17px}
+.wrap{max-width:1180px;margin:0 auto;padding:32px clamp(16px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:36px;align-items:start}
+h2{font-size:21px;font-weight:800;margin:30px 0 12px}
+h2:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{font:600 15px Inter,sans-serif;color:#0c2b30;background:#fff;border:1.5px solid #a9c5c8;padding:12px 16px;border-radius:999px;cursor:pointer}
+.chips button[aria-pressed=true]{background:#056a78;border-color:#056a78;color:#fff}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+input,select{width:100%;font:16px Inter,sans-serif;padding:13px;border:1.5px solid #a9c5c8;border-radius:8px;background:#fff;color:#0c2b30}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+aside{position:sticky;top:20px;background:#fff;border-top:8px solid #f5a623;padding:24px;box-shadow:0 18px 40px -24px rgba(6,60,70,.5)}
+aside h3{font-size:22px;font-weight:800}
+dl{margin:14px 0}
+dl div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px dashed #c6d8da}
+dt{color:#4d6b70}
+dd{font-weight:600;text-align:right;overflow-wrap:anywhere}
+.go{display:block;text-align:center;background:#f5a623;color:#2b1c00;font-weight:800;text-decoration:none;padding:15px;border-radius:8px}
+.call{display:block;text-align:center;margin-top:12px;color:#056a78;font-weight:600}
+.small{font-size:13px;color:#4d6b70;margin-top:12px}
+footer{padding:26px clamp(16px,4vw,48px);background:#0c2b30;color:#cfe0e2;font-size:14px}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}aside{position:static}.two{grid-template-columns:1fr}.hero{min-height:300px}}
+</style></head><body>
+<div class="note">Concept made for TotalClean and Maintenance by Bello Tech Solutions. This is not the official website.</div>
+<header><img src="https://totalcleanandmaintenance.com/wp-content/uploads/2025/12/Logo.svg" alt="TotalClean and Maintenance"><a href="tel:+13139035630">(313) 903-5630</a></header>
+<div class="hero"><div><h1>Book your clean in under a minute</h1><p>Metro Detroit homes and businesses. Licensed, insured and locally owned. $10 off your first clean.</p></div></div>
+<main class="wrap">
+<form id="f" onsubmit="return false">
+<h2>What needs cleaning?</h2>
+<div class="chips" id="svc"><button type="button" aria-pressed="true">Standard cleaning</button><button type="button" aria-pressed="false">Move-out or move-in</button><button type="button" aria-pressed="false">Floor stripping and waxing</button></div>
+<h2>Add extras</h2>
+<div class="chips" id="ex"><button type="button" aria-pressed="false">Inside oven</button><button type="button" aria-pressed="false">Inside fridge</button><button type="button" aria-pressed="false">Baseboards</button><button type="button" aria-pressed="false">Interior windows</button><button type="button" aria-pressed="false">Interior cabinets</button><button type="button" aria-pressed="false">Trash removal</button></div>
+<h2>Where and when?</h2>
+<div class="two"><div><label for="city">City</label><select id="city"><option value="">Choose your city</option></select></div><div><label for="date">Preferred date</label><input type="date" id="date"></div></div>
+<h2>How do we reach you?</h2>
+<div class="two"><div><label for="nm">Your name</label><input id="nm" autocomplete="name"></div><div><label for="ph">Phone</label><input id="ph" type="tel" autocomplete="tel"></div></div>
+</form>
+<aside><h3>Your request</h3><dl id="sum" aria-live="polite"></dl><a class="go" id="go" href="#">Send my request</a><a class="call" href="tel:+13139035630">Or call us now</a><p class="small">Demo: the button opens your email app with the details filled in. The live version would send them to your booking system, such as Jobber.</p></aside>
+</main>
+<footer>3421 Grindley Park St, Dearborn, MI 48124. Services, cities and offer are taken from totalcleanandmaintenance.com.</footer>
+<script>
+(()=>{const G={"Western and Downriver":"Dearborn,Dearborn Heights,Inkster,Allen Park,Taylor,Melvindale,Lincoln Park,Ecorse,River Rouge,Wyandotte,Southgate,Riverview,Trenton,Grosse Ile,Gibraltar,Rockwood,Woodhaven,Flat Rock,South Rockwood,Carlton","West toward Ann Arbor":"Romulus,Wayne,Garden City,Westland,Belleville,Ypsilanti,Ann Arbor,Canton,Plymouth,Livonia","North and northwest suburbs":"Farmington Hills,Farmington,Novi,Wixom,Walled Lake,West Bloomfield,Bloomfield,Beverly Hills,Birmingham,Troy,Royal Oak,Oak Park,Ferndale,Madison Heights,Warren,Sterling Heights,Bloomfield Hills"};
+const $=i=>document.getElementById(i);
+for(const k in G){const o=document.createElement('optgroup');o.label=k;G[k].split(',').forEach(c=>o.append(new Option(c,c)));$('city').append(o)}
+const on=i=>[...$(i).querySelectorAll('[aria-pressed=true]')].map(b=>b.textContent);
+function draw(){const r=[["Service",on('svc')[0]],["Extras",on('ex').join(', ')||"None"],["City",$('city').value||"Not chosen yet"],["Date",$('date').value||"Flexible"],["Name",$('nm').value||"Not added yet"],["Phone",$('ph').value||"Not added yet"]];
+$('sum').textContent='';r.forEach(([k,v])=>{const d=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k;b.textContent=v;d.append(a,b);$('sum').append(d)});
+$('go').href='mailto:contact@totalcleanandmaintenance.com?subject='+encodeURIComponent('Cleaning request: '+r[0][1])+'&body='+encodeURIComponent(r.map(x=>x.join(': ')).join('\n'));}
+document.addEventListener('click',e=>{const b=e.target.closest('.chips button');if(!b)return;if(b.parentElement.id==='svc')b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));else b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');draw()});
+$('f').addEventListener('input',draw);draw();})();
+</script></body></html>
