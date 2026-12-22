@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Antonio Concierge for business | Concept</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--green:#10392c;--night:#0b0a08;--paper:#fff;--stone:#efece5;--line:#d9d4c9;--mute:#6b675e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:300 17px/1.65 Jost,sans-serif;color:#171614;background:var(--paper)}
+h1,h2,h3{font-family:"Bodoni Moda",serif;font-weight:400;line-height:1.12;letter-spacing:-.005em}
+a{color:inherit}
+.note{background:var(--stone);font-size:13px;text-align:center;padding:8px 16px;color:#4d4a43}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 40px;border-bottom:1px solid var(--line);gap:16px}
+header img{height:34px;display:block}
+header a.go{font-size:15px;text-underline-offset:6px;text-decoration:underline;white-space:nowrap}
+.hero{position:relative;background:var(--night) url("https://antonioconcierge.com/cdn/shop/files/ac-proxy-paris-night-car.png?width=2000") 62% 50%/cover no-repeat;min-height:min(78vh,640px);display:flex;align-items:flex-end;color:#fff}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.35) 55%,rgba(0,0,0,0))}
+.hero div{position:relative;padding:56px 40px;max-width:640px}
+h1{font-size:clamp(36px,5.2vw,62px)}
+.hero p{margin:20px 0 28px;max-width:46ch;color:#e9e5db}
+.btn{display:inline-block;background:#fff;color:var(--night);border:1px solid #fff;padding:14px 28px;font:400 16px Jost,sans-serif;text-decoration:none;cursor:pointer}
+.btn.dark{background:var(--green);border-color:var(--green);color:#fff}
+.btn.line{background:none;border-color:var(--green);color:var(--green)}
+section{padding:88px 0}
+h2{font-size:clamp(28px,3.3vw,40px);max-width:20ch}
+.who{display:grid;grid-template-columns:1fr 1.35fr;gap:64px}
+.who figure img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;margin-top:32px}
+.rows>div{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:24px 0;border-top:1px solid var(--line)}
+.rows>div:last-child{border-bottom:1px solid var(--line)}
+.rows h3{font-size:22px}
+.rows p{color:var(--mute)}
+.terms{background:var(--green);color:#fff}
+.terms h2{margin-bottom:40px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;counter-reset:s}
+.steps div{border-top:1px solid rgba(255,255,255,.35);padding-top:20px}
+.steps h3{font-size:23px;margin-bottom:8px}
+.steps p{color:#d3ded8}
+.fine{margin-top:36px;color:#d3ded8;font-size:15px}
+#brief{background:var(--stone)}
+.desk{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;margin-top:40px;align-items:start}
+form{display:grid;gap:26px}
+fieldset{border:0}
+legend,label>span{display:block;font-weight:400;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0}
+.chips i{display:block;font-style:normal;border:1px solid #c6c0b2;background:#fff;padding:9px 16px;font-size:15px}
+.chips input:checked+i{background:var(--green);border-color:var(--green);color:#fff}
+.chips input:focus-visible+i{outline:2px solid var(--green);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+input[type=text],input[type=email],select,textarea{width:100%;border:1px solid #c6c0b2;background:#fff;padding:13px 14px;font:300 16px Jost,sans-serif;color:inherit;border-radius:0}
+.sheet{background:#fff;padding:32px;position:sticky;top:20px}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.tabs button{background:none;border:0;padding:0 0 12px;font:400 15px Jost,sans-serif;color:var(--mute);cursor:pointer;border-bottom:2px solid transparent}
+.tabs button[aria-selected=true]{color:var(--green);border-color:var(--green)}
+.sheet h3{font-size:24px;margin-bottom:4px}
+dl{display:grid;grid-template-columns:130px 1fr;gap:10px 16px;margin:20px 0;font-size:15px}
+dt{color:var(--mute)}
+dd{overflow-wrap:anywhere}
+.flag{border-left:4px solid var(--green);background:#eef3f0;padding:14px 16px;font-size:15px}
+.flag b{display:block;font:500 17px Jost,sans-serif}
+.err{color:#8a1f11;font-size:15px}
+.sheet .btn{margin-top:16px;width:100%}
+.ok{font-size:14px;color:var(--green);margin-top:10px;min-height:20px}
+footer{background:var(--night);color:#bdb8ad;padding:40px 0;font-size:14px}
+@media(max-width:880px){.wrap{padding:0 22px}header{padding:14px 22px}header img{height:24px}.hero div{padding:40px 22px}.hero:before{background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.2))}section{padding:56px 0}.who,.desk,.steps{grid-template-columns:1fr;gap:28px}.rows>div{grid-template-columns:1fr;gap:6px}.two{grid-template-columns:1fr}.sheet{position:static;padding:22px}dl{grid-template-columns:105px 1fr}}
+</style>
+</head>
+<body>
+<div class="note">Concept made for Antonio Concierge by Bello Tech Solutions. This is not the official website.</div>
+<header>
+<img src="https://antonioconcierge.com/cdn/shop/files/ac-key-logo-horizontal.png?crop=region&crop_height=380&crop_left=95&crop_top=170&crop_width=1995&width=600" alt="Antonio Concierge">
+<a class="go" href="#brief">Open a business brief</a>
+</header>
+
+<div class="hero"><div>
+<h1>When your client asks for the piece that is sold out</h1>
+<p>A private sourcing desk for boutiques, stylists, hotel concierges and private offices. You keep the client. We do the searching and the shopping.</p>
+<a class="btn" href="#brief">Tell us what you need</a>
+</div></div>
+
+<section><div class="wrap who">
+<figure>
+<h2>Who sends us a business brief</h2>
+<img src="https://antonioconcierge.com/cdn/shop/files/ac-hermes-bags-visitekaartje.png?width=1100" alt="Hermès bags beside an Antonio Concierge card">
+</figure>
+<div class="rows">
+<div><h3>Boutiques and resellers</h3><p>A customer wants a model or size you do not stock. Send the reference, condition and target price.</p></div>
+<div><h3>Personal stylists</h3><p>You are building a wardrobe or an event look and need several pieces to arrive on time.</p></div>
+<div><h3>Hotel concierges</h3><p>A guest wants something during the stay, or delivered home after it.</p></div>
+<div><h3>Private and family offices</h3><p>Watches, bags and gifts for principals, handled quietly by one contact.</p></div>
+</div>
+</div></section>
+
+<section class="terms"><div class="wrap">
+<h2>You approve before anything is bought</h2>
+<div class="steps">
+<div><h3>Send the brief</h3><p>Brand, model, specification, condition, budget and the date you need it by.</p></div>
+<div><h3>We search</h3><p>Through our network and on our shopping trips, with personal updates by email or WhatsApp.</p></div>
+<div><h3>You decide</h3><p>You see the confirmed price, condition and details. Nothing is purchased without your approval.</p></div>
+</div>
+<p class="fine">Fees are paid upfront. If the agreed item is not delivered, the success fee is refunded. Trip requests open 14 days before each trip.</p>
+</div></section>
+
+<section id="brief"><div class="wrap">
+<h2>Open a business brief</h2>
+<div class="desk">
+<form id="f" novalidate>
+<fieldset><legend>Your business</legend><div class="chips" data-n="type">
+<label><input type="radio" name="type" value="Boutique or reseller"><i>Boutique or reseller</i></label>
+<label><input type="radio" name="type" value="Personal stylist"><i>Personal stylist</i></label>
+<label><input type="radio" name="type" value="Hotel concierge"><i>Hotel concierge</i></label>
+<label><input type="radio" name="type" value="Private office"><i>Private office</i></label>
+</div></fieldset>
+<fieldset><legend>What you usually need</legend><div class="chips">
+<label><input type="checkbox" name="cat" value="Watches"><i>Watches</i></label>
+<label><input type="checkbox" name="cat" value="Handbags"><i>Handbags</i></label>
+<label><input type="checkbox" name="cat" value="Clothing"><i>Clothing</i></label>
+<label><input type="checkbox" name="cat" value="Footwear"><i>Footwear</i></label>
+<label><input type="checkbox" name="cat" value="Jewellery"><i>Jewellery</i></label>
+</div></fieldset>
+<div class="two">
+<label><span>Pieces per month</span><select name="vol"><option value="">Choose</option><option value="1">1 to 2</option><option value="2">3 to 10</option><option value="3">More than 10</option></select></label>
+<label><span>Typical value per piece</span><select name="val"><option value="">Choose</option><option value="1">Under €1,500</option><option value="2">€1,500 to €7,500</option><option value="3">Over €7,500</option></select></label>
+</div>
+<div class="two">
+<label><span>First piece needed</span><select name="when"><option value="">Choose</option><option value="3">Within 2 weeks</option><option value="2">Within 2 months</option><option value="1">Just exploring</option></select></label>
+<label><span>Delivery country</span><input type="text" name="country" autocomplete="country-name"></label>
+</div>
+<label><span>The first piece you are looking for</span><textarea name="piece" rows="3" placeholder="Brand, model, size, condition"></textarea></label>
+<div class="two">
+<label><span>Company name</span><input type="text" name="company" autocomplete="organization"></label>
+<label><span>Work email</span><input type="email" name="email" autocomplete="email"></label>
+</div>
+<div><button class="btn dark" type="submit">Prepare my brief</button> <p class="err" id="err" role="alert"></p></div>
+</form>
+
+<div class="sheet" id="sheet">
+<div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-v="client">What your client sees</button><button type="button" role="tab" aria-selected="false" data-v="team">What your team sees</button></div>
+<div id="out"></div>
+</div>
+</div>
+</div></section>
+
+<footer><div class="wrap">Concept page. Nothing you type here is sent or stored. Business types, volume bands and lead ratings are suggestions for Antonio Concierge to confirm.</div></footer>
+
+<script>
+const f=document.getElementById('f'),out=document.getElementById('out');let view='client',ready=false;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function data(){const d=new FormData(f),g=n=>(d.get(n)||'').trim(),t=n=>{const s=f.elements[n];return s.value?s.options[s.selectedIndex].text:''};
+return{type:g('type'),cats:d.getAll('cat').join(', '),vol:g('vol'),val:g('val'),when:g('when'),volT:t('vol'),valT:t('val'),whenT:t('when'),country:g('country'),piece:g('piece'),company:g('company'),email:g('email')}}
+function rate(d){if(!d.vol||!d.val||!d.when)return['Not rated yet','Volume, value and timing are needed before this lead can be rated.'];
+const s=+d.vol+ +d.val+ +d.when;
+if(s>=7)return['Priority lead','Reply the same day with a named contact and offer a short call.'];
+if(s>=5)return['Good lead','Reply within one working day and confirm the first piece.'];
+return['Keep warm','Send trip dates and new arrivals. Follow up in a month.']}
+function row(k,v){return'<dt>'+k+'</dt><dd>'+(v?esc(v):'<span style="color:#aaa49a">not yet</span>')+'</dd>'}
+function text(d){return['Business brief for Antonio Concierge','Company: '+d.company,'Type: '+d.type,'Categories: '+d.cats,'Pieces per month: '+d.volT,'Typical value: '+d.valT,'Needed: '+d.whenT,'Delivery: '+d.country,'First piece: '+d.piece,'Email: '+d.email].join('\n')}
+function draw(){const d=data();let h='<h3>'+esc(d.company||'Your business brief')+'</h3><dl>'+row('Business',d.type)+row('Categories',d.cats)+row('Per month',d.volT)+row('Value',d.valT)+row('Needed',d.whenT)+row('Deliver to',d.country)+row('First piece',d.piece)+'</dl>';
+if(view==='team'){const r=rate(d);h+='<div class="flag"><b>'+r[0]+'</b>'+r[1]+'</div>'}
+else h+='<div class="flag">'+(ready?'<b>Brief ready</b>We will confirm what we can source and what it costs before you commit to any purchase.':'Fill in the form and your brief builds here as you type.')+'</div>';
+if(ready)h+='<button type="button" class="btn line" id="copy">Copy this brief</button><p class="ok" id="ok" role="status"></p>';
+out.innerHTML=h;const c=document.getElementById('copy');if(c)c.onclick=()=>{const m=document.getElementById('ok');(navigator.clipboard?navigator.clipboard.writeText(text(data())):Promise.reject()).then(()=>m.textContent='Copied.',()=>m.textContent='Copying is blocked in this browser.')}}
+f.addEventListener('input',()=>{ready=false;document.getElementById('err').textContent='';draw()});
+f.addEventListener('submit',e=>{e.preventDefault();const d=data(),m=[];if(!d.type)m.push('your business type');if(!d.cats)m.push('at least one category');if(!d.piece)m.push('the first piece');if(!d.company)m.push('company name');if(!/^\S+@\S+\.\S+$/.test(d.email))m.push('a work email');
+document.getElementById('err').textContent=m.length?'Please add '+m.join(', ')+'.':'';ready=!m.length;draw();if(ready&&innerWidth<881)document.getElementById('sheet').scrollIntoView()});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));draw()});
+draw();
+</script>
+</body>
+</html>
