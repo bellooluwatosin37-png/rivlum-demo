@@ -16,17 +16,18 @@ p+p{margin-top:.9em}
 .lede{font-size:1.2rem;color:var(--mute);max-width:52ch}
 
 .demo{position:fixed;right:14px;bottom:8px;z-index:60;background:rgba(19,15,16,.9);color:#fff;font-size:.72rem;padding:7px 12px;max-width:calc(100% - 24px)}
-header{position:fixed;inset:0 0 auto 0;z-index:40;color:#fff;transition:background .35s,color .35s,box-shadow .35s}
-header .wrap{display:flex;align-items:center;gap:28px;min-height:86px}
-.logo{background:#fff;align-self:flex-start;padding:22px 18px 16px;transition:padding .35s}
-.logo img{width:178px;height:40px;object-fit:contain}
+header{position:fixed;inset:0 0 auto 0;z-index:40;background:#fff;color:var(--ink);transition:box-shadow .35s}
+header .wrap{display:flex;align-items:center;gap:30px;min-height:88px;transition:min-height .35s var(--ease)}
+.logo{display:block;flex:none;line-height:0}
+.logo img{width:212px;height:48px;object-fit:contain;object-position:left;transition:width .35s,height .35s}
 nav{margin-left:auto;display:flex;gap:28px;font-weight:600;font-size:.97rem}
 nav a{text-decoration:none;padding:8px 0;background:linear-gradient(currentColor,currentColor) left bottom/0 2px no-repeat;transition:background-size .35s var(--ease)}
 nav a:hover,nav a[aria-current]{background-size:100% 2px}
 .call{font-weight:800;text-decoration:none;white-space:nowrap;background:var(--red);color:#fff;padding:11px 20px}
-.burger{display:none;margin-left:auto;background:#fff;color:var(--ink);border:0;font:700 .95rem Archivo;padding:10px 16px}
-header.solid{background:#fff;color:var(--ink);box-shadow:0 8px 30px rgba(30,5,8,.1)}
-header.solid .logo{padding-block:20px}
+.burger{display:none;margin-left:auto;background:var(--ink);color:#fff;border:0;font:700 .95rem Archivo;padding:10px 16px}
+header.solid{box-shadow:0 8px 30px rgba(30,5,8,.14)}
+header.solid .wrap{min-height:72px}
+header.solid .logo img{width:186px;height:42px}
 
 .btn{position:relative;display:inline-block;overflow:hidden;isolation:isolate;background:var(--red);color:#fff;text-decoration:none;font:700 1.02rem Archivo,sans-serif;padding:17px 30px;border:2px solid var(--red);cursor:pointer;transition:color .35s,border-color .35s}
 .btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease);z-index:-1}
@@ -209,7 +210,7 @@ section.s{padding:120px 0}
 
 .foot{background:var(--ox);color:#ecdfe0;padding:80px 0 80px;font-size:.93rem}
 .foot .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px}
-.foot .logo{display:inline-block;padding:14px 16px;margin-bottom:18px}
+.foot .logo{display:inline-block;background:#fff;padding:16px 18px;margin-bottom:20px}
 .foot h4{color:#fff;margin-bottom:14px;font-size:1.05rem}
 .foot ul{list-style:none}
 .foot li{margin-bottom:8px}
@@ -224,7 +225,7 @@ section.s{padding:120px 0}
 @media(max-width:1000px){
  .hero .wrap,.calc,.person,.story,.chapter,.split,.guides{grid-template-columns:1fr}
  .burger{display:block}
- header .wrap{flex-wrap:wrap;gap:0 12px}
+ header .wrap,header.solid .wrap{flex-wrap:wrap;gap:0 12px;min-height:74px}
  nav{display:none;width:100%;flex-direction:column;gap:2px;padding:14px 20px 20px;background:#fff;color:var(--ink)}
  nav.open{display:flex}
  header .call{display:none}
@@ -233,7 +234,7 @@ section.s{padding:120px 0}
  .panels a p{max-height:140px;opacity:1;margin-top:8px}
  .panels a.open h3{font-size:2.1rem}
  .panels h3{font-size:2.1rem}
- .stage{top:76px;height:36vh;min-height:240px;z-index:2}
+ .stage{top:74px;height:36vh;min-height:240px;z-index:2}
  .step{min-height:52vh}
  .chapter{gap:34px}.chapter:nth-child(even) .pic{order:0}
  .pic{height:380px}
@@ -245,7 +246,7 @@ section.s{padding:120px 0}
  .calc .in,.calc .out,.hero .calc .in,.hero .calc .out,.form{padding:24px 20px}
  .facts{grid-template-columns:1fr 1fr}
  .tabs button{flex:1 1 45%;padding:14px 10px}
- .logo img{width:140px}
+ .logo img,header.solid .logo img{width:172px;height:39px}
  .dots{gap:10px}.dots button{width:auto;flex:1}
  .cta{padding:110px 0}
  .person figure img{height:420px}
