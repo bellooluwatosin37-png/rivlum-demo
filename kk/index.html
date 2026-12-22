@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>A booking page concept for Katrin I. Kutlucinar</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#f8f5f0;--slate:#37454e;--sage:#84977d;--mist:#e7ebe3;--mustard:#b9821f;--ink:#222b30}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--ink);font:17px/1.65 Karla,system-ui,sans-serif}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.08}
+h2{font-size:clamp(32px,4.4vw,50px);margin-bottom:16px}
+h3{font-size:28px;margin-bottom:8px}
+a{color:inherit}
+.note{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:8px 16px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0}
+header img{height:88px;width:auto;mix-blend-mode:multiply}
+nav{display:flex;gap:26px;font-size:15px}
+nav a{text-decoration:none;border-bottom:1px solid transparent}nav a:hover{border-color:var(--slate)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:end;padding-top:20px}
+.hero>div{padding-bottom:64px}
+.hero h1{font-size:clamp(42px,6.2vw,76px);letter-spacing:-.01em;margin-bottom:22px}
+.hero p{max-width:52ch}
+.who{margin-top:18px;font-weight:700}
+.btn{display:inline-block;background:var(--slate);color:#fff;border:0;padding:14px 24px;font:700 16px Karla,sans-serif;text-decoration:none;border-radius:2px;cursor:pointer}
+.btn.line{background:transparent;color:var(--slate);box-shadow:inset 0 0 0 1.5px var(--slate)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.photo{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border-radius:220px 220px 0 0;background:var(--mist)}
+.strip{background:var(--mist)}
+section{padding:84px 0}
+.lead{max-width:60ch;margin-bottom:36px}
+.guide{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.choices{border-top:1px solid #b9c2b3}
+.choices button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #b9c2b3;padding:20px 8px 20px 34px;font:500 19px Karla,sans-serif;color:var(--ink);cursor:pointer;position:relative}
+.choices button:before{content:"";position:absolute;left:6px;top:27px;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--slate)}
+.choices button[aria-pressed=true]{font-weight:700}
+.choices button[aria-pressed=true]:before{background:var(--mustard);border-color:var(--mustard)}
+.answer{background:#fff;border-top:4px solid var(--mustard);padding:32px;min-height:320px}
+.opt{padding:18px 0;border-bottom:1px solid #e3e0d9}
+.opt b{font:600 25px/1.2 'Cormorant Garamond',serif;display:block}
+.meta{display:flex;gap:22px;margin:6px 0;font-weight:700;color:var(--slate)}
+.small{font-size:14.5px;color:#55636b}
+.ins{background:var(--slate);color:#fff}
+.plans{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0}
+.plans button{background:transparent;color:#fff;border:1px solid #8d9aa1;padding:11px 18px;font:500 16px Karla,sans-serif;border-radius:30px;cursor:pointer}
+.plans button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+#cover{font:600 28px/1.3 'Cormorant Garamond',serif;max-width:34ch;min-height:76px}
+.treat{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+.treat>div{border-top:1px solid #c9c4b9;padding:24px 0 30px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+ul{list-style:none}li{padding:11px 0;border-bottom:1px solid #d8d3c8}
+.end{background:var(--mist);text-align:center}
+.end p{max-width:52ch;margin:0 auto}.end .row{justify-content:center}
+footer{padding:28px 0;font-size:14px;color:#55636b}
+button:focus-visible,a:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+@media(max-width:820px){.hero,.guide,.treat,.about{grid-template-columns:1fr;gap:28px}.treat{gap:0}nav{display:none}header{justify-content:center}.hero>div{padding-bottom:0}.photo{max-width:420px;margin:0 auto}section{padding:56px 0}.answer{padding:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div class="note">Concept made for Katrin I. Kutlucinar by Bello Tech Solutions. This is not the official website.</div>
+<div class="wrap">
+<header><img src="https://static.wixstatic.com/media/6cf347_34062b50a2d64e65b433c2176a9d4a44~mv2.png" alt="Katrín I. Kutluçinar, MA, LCPC, LPC"><nav><a href="#start">Where to start</a><a href="#insurance">Insurance</a><a href="#help">What I treat</a><a href="#about">About</a></nav></header>
+<div class="hero"><div>
+<h1>The science matters. So does the person behind the diagnosis.</h1>
+<p>Research-informed psychotherapy for adolescents and adults living with bipolar disorder, psychotic disorders, borderline personality disorder and trauma.</p>
+<p class="who">Katrin I. Kutlucinar, MA, LCPC, LPC. Telehealth, based in Lanham, Maryland.</p>
+<div class="row"><a class="btn" href="#start">Find the right first appointment</a><a class="btn line" href="#insurance">Check your insurance</a></div>
+</div>
+<img class="photo" src="https://static.wixstatic.com/media/7963be_4bdd7510ab0847a7976c3813e427663b~mv2.jpg" alt="Katrin Kutlucinar smiling at her desk"></div>
+</div>
+<section class="strip" id="start"><div class="wrap">
+<h2>Where would you like to start?</h2>
+<p class="lead">You don't need to know the name of what you're going through. Pick the sentence closest to you.</p>
+<div class="guide">
+<div class="choices" role="group" aria-label="What brings you here">
+<button aria-pressed="true" data-k="therapy">I'd like to start therapy.</button>
+<button aria-pressed="false" data-k="check">I wonder whether this could be bipolar disorder.</button>
+<button aria-pressed="false" data-k="second">I have a diagnosis and want a second opinion.</button>
+<button aria-pressed="false" data-k="family">I'm worried about someone in my family.</button>
+<button aria-pressed="false" data-k="unclear">I've had different diagnoses and nothing fits.</button>
+</div>
+<div class="answer" aria-live="polite" id="answer"></div>
+</div></div></section>
+<section class="ins" id="insurance"><div class="wrap">
+<h2>Will my insurance work?</h2>
+<p>Choose your plan.</p>
+<div class="plans" id="plans" role="group" aria-label="Insurance plans"></div>
+<p id="cover" aria-live="polite">Maryland Medicaid and Medicare are among the plans accepted.</p>
+<p>Sliding-scale options are also offered. Please confirm your own cover, especially for diagnostic evaluations, before booking.</p>
+</div></section>
+<section id="help"><div class="wrap">
+<h2>What I treat, and how</h2>
+<div class="treat">
+<div><h3>Bipolar and mood disorders</h3><p>Family-Focused Therapy and Interpersonal and Social Rhythm Therapy.</p></div>
+<div><h3>Schizophrenia and schizoaffective disorder</h3><p>Cognitive Behavioral Therapy for Psychosis, to meet symptoms with more understanding and stability.</p></div>
+<div><h3>Borderline personality disorder</h3><p>Dialectical Behavior Therapy: skills for emotions, relationships and distress.</p></div>
+<div><h3>Trauma and PTSD</h3><p>EMDR and Trauma-Focused Cognitive Behavioral Therapy.</p></div>
+<div><h3>Anxiety and depression</h3><p>Acceptance and Commitment Therapy and Cognitive Behavioral Therapy.</p></div>
+</div></div></section>
+<section id="about" style="padding-top:0"><div class="wrap about">
+<div><h2>A therapist who also does the research</h2><p>I integrate current research into my work while keeping therapy compassionate and collaborative. Sessions can be challenging, comfortable, and at times humorous.</p></div>
+<ul><li>Licensed psychotherapist with You First Health Systems</li><li>Research associate with Dr. Robert M. Post, Bipolar Collaborative Network</li><li>Master of Arts in Clinical Mental Health Counseling</li><li>Trainings and consultations for clinicians on diagnosing bipolar disorder</li></ul>
+</div></section>
+<section class="end"><div class="wrap">
+<h2>You don't have to face this by yourself</h2>
+<p>Start with a short consultation, or send a message first. Messages are answered within two business days.</p>
+<div class="row"><a class="btn" href="https://www.kutlucinar.com/book-online" target="_blank" rel="noopener">Book on the current booking page</a><a class="btn line" href="https://www.kutlucinar.com/contact" target="_blank" rel="noopener">Send a message</a></div>
+</div></section>
+<div class="wrap"><footer>Concept only. Names, services, prices and plans are taken from kutlucinar.com on 22 December 2026. Which appointment fits which sentence is a suggestion for you to correct. This page collects no information.</footer></div>
+<script>
+const S={c:['Consultation for Psychotherapy','15 minutes',''],b:['Basic Diagnostic Evaluation','1 hr 30 min','$500'],f:['Comprehensive Bipolar Diagnostic Evaluation','4 hours','$1,000'],s:['Bipolar Disorder Second Opinion Consultation','2 hours','$900'],m:['Family Consultation Regarding Possible Bipolar Disorder','2 hours','$500'],p:['Diagnostic Clarification Package','6 hours','$1,600']};
+const A={therapy:['Start small. A first conversation is enough.',['c']],check:['Two ways to get a careful look. Not sure which? Ask in a short consultation.',['b','f']],second:['A focused review of the diagnosis you already have.',['s']],family:['A conversation for relatives, about what you are noticing.',['m']],unclear:['A longer piece of work to make the picture clearer.',['p']]};
+const ans=document.getElementById('answer');
+function show(k){const[t,l]=A[k];ans.innerHTML='<p>'+t+'</p>'+l.map(i=>{const[n,d,pr]=S[i];return '<div class="opt"><b>'+n+'</b><div class="meta"><span>'+d+'</span>'+(pr?'<span>'+pr+'</span>':'')+'</div></div>'}).join('')+'<div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.kutlucinar.com/book-online">Book this</a></div><p class="small" style="margin-top:16px">If you are in crisis or in danger, call or text 988 in the US, or call 911.</p>'}
+document.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{document.querySelectorAll('[data-k]').forEach(y=>y.setAttribute('aria-pressed',y===x));show(x.dataset.k)});
+show('therapy');
+const P=['Maryland Medicaid','Maryland Medicare','Aetna','CareFirst BCBS','Tricare','Optum','Cigna','Kaiser','Carelon','UnitedHealthcare','Another plan'];
+const box=document.getElementById('plans'),cv=document.getElementById('cover');
+P.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed','false');b.onclick=()=>{[...box.children].forEach(y=>y.setAttribute('aria-pressed',y===b));cv.textContent=n==='Another plan'?'Your plan is not on the list. Ask about the sliding scale.':n+' is on the accepted list. Confirm your cover in a short consultation.'};box.appendChild(b)});
+</script></body></html>
