@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Course finder concept for RW Skill Education</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:#fff;color:#1b1b1b;line-height:1.5;padding-bottom:110px}
+.note{background:#1b1b1b;color:#fff;font-size:13px;padding:8px 20px}
+header,main,footer{max-width:1120px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;height:76px}
+header img{height:44px;max-width:200px;object-fit:contain}
+header a{color:#8f0500;font-weight:700;text-decoration:none;font-size:15px}
+.hero{background:#fdba13;border-radius:4px 40px 4px 4px;padding:44px 40px;margin-top:4px}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.08;letter-spacing:-.02em;font-weight:800;max-width:17ch}
+.hero p{margin-top:14px;max-width:54ch;font-size:17px}
+fieldset{border:0;margin-top:34px}
+legend{font-weight:800;font-size:20px;margin-bottom:12px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{font:inherit;font-weight:700;font-size:15px;background:#fff;border:2px solid #1b1b1b;border-radius:8px;padding:11px 16px;cursor:pointer;color:#1b1b1b}
+.opts button[aria-pressed=true]{background:#8f0500;border-color:#8f0500;color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid #2457d6;outline-offset:2px}
+.count{margin:36px 0 6px;font-weight:800;font-size:22px}
+.scale{color:#58595b;font-size:14px;margin-bottom:8px}
+ul{list-style:none;border-top:2px solid #1b1b1b}
+li button{display:grid;grid-template-columns:minmax(0,300px) 1fr 92px;gap:16px;align-items:center;width:100%;text-align:left;font:inherit;background:none;border:0;border-bottom:1px solid #e4e1d8;padding:15px 8px;cursor:pointer;color:inherit}
+li button[aria-pressed=true]{background:#fff4d2}
+.name{font-weight:700}
+.track{height:14px;background:#f1efe8;border-radius:2px;overflow:hidden}
+.bar{display:block;height:100%;background:#8f0500}
+.len{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.empty{padding:22px 8px;border-bottom:1px solid #e4e1d8}
+footer{margin-top:48px;color:#58595b;font-size:14px;padding-bottom:20px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:3px solid #fdba13;padding:12px 20px}
+.dock>div{max-width:1080px;margin:0 auto;display:flex;gap:14px;align-items:center;justify-content:space-between}
+.dock b{display:block;font-size:16px}
+.dock span{font-size:14px;color:#58595b}
+.dock a{background:#1f7a3f;color:#fff;font-weight:800;text-decoration:none;border-radius:8px;padding:13px 18px;white-space:nowrap}
+.dock a.alt{background:none;color:#8f0500;padding:0;font-size:14px}
+@media(max-width:700px){.hero{padding:28px 18px;border-radius:4px 28px 4px 4px}li button{grid-template-columns:1fr auto;row-gap:8px}.track{grid-column:1/-1;grid-row:2}.len{grid-column:2;grid-row:1}.dock>div{flex-direction:column;align-items:stretch;gap:8px}.dock a{text-align:center}.dock a.alt{display:none}body{padding-bottom:150px}}
+</style></head><body>
+<div class="note">Concept made for RW Skill Education by Bello Tech Solutions. This is not the official website.</div>
+<header><img src="https://www.rwskill.edu.in/wp-content/uploads/2025/11/rnw-logo.webp" alt="Red &amp; White Skill Education"><a href="tel:+917878444333">+91 78784 44333</a></header>
+<main>
+<div class="hero"><h1>Find your course in two taps</h1><p>Pick what you enjoy and how long you can study. See the courses that fit, then ask about one on WhatsApp with its name already written for you.</p></div>
+<fieldset><legend>What would you like to do?</legend><div class="opts" id="g">
+<button data-v="all" aria-pressed="true">Show everything</button><button data-v="code">Build websites and apps</button><button data-v="ai">Work with AI, data or security</button><button data-v="design">Design</button><button data-v="video">Video and animation</button><button data-v="biz">Business, accounts and basics</button></div></fieldset>
+<fieldset><legend>How long can you study?</legend><div class="opts" id="t">
+<button data-v="99" aria-pressed="true">Any length</button><button data-v="3">Up to 3 months</button><button data-v="8">Up to 8 months</button><button data-v="14">Up to 14 months</button></div></fieldset>
+<p class="count" id="count" aria-live="polite"></p><p class="scale">Red bar shows course length. A full bar is 24 months.</p>
+<ul id="list"></ul>
+</main>
+<footer>Course names, lengths and page links are taken from rwskill.edu.in. Please confirm current details with the institute.</footer>
+<div class="dock"><div><p><b id="pick">Tap a course to choose it</b><span id="sub">Or ask us which one suits you.</span></p><a class="alt" id="page" href="https://www.rwskill.edu.in/" target="_blank" rel="noopener">Visit the website</a><a id="wa" target="_blank" rel="noopener">Ask on WhatsApp</a></div></div>
+<script>
+const C=[{"n": "Full Stack Development", "m": 14, "g": "code", "u": "https://www.rwskill.edu.in/full-stack-development-course/"}, {"n": "Web Front-End Development", "m": 8, "g": "code", "u": "https://www.rwskill.edu.in/master-front-end-developing/"}, {"n": "Web Back-End Development", "m": 8, "g": "code", "u": "https://www.rwskill.edu.in/web-development-course-surat/"}, {"n": "Software Development Foundation", "m": 6, "g": "code", "u": "https://www.rwskill.edu.in/software-development-foundation-surat/"}, {"n": "Python", "m": 12, "g": "code", "u": "https://www.rwskill.edu.in/python-training-surat/"}, {"n": "Node.js", "m": 4, "g": "code", "u": "https://www.rwskill.edu.in/node-js-training-surat/"}, {"n": "React JS", "m": 4, "g": "code", "u": "https://www.rwskill.edu.in/react-js-training-surat/"}, {"n": "C and C++", "m": 3, "g": "code", "u": "https://www.rwskill.edu.in/c-c-programming-training-surat/"}, {"n": "AI/ML & Data Science", "m": 16, "g": "ai", "u": "https://www.rwskill.edu.in/data-science-artificial-intelligence-course-surat/"}, {"n": "CareerX - AI", "m": 16, "g": "ai", "u": "https://www.rwskill.edu.in/careerx-ai-surat/"}, {"n": "Data Analysis", "m": 6, "g": "ai", "u": "https://www.rwskill.edu.in/data-analytics-course-surat/"}, {"n": "Cyber Security", "m": 6, "g": "ai", "u": "https://www.rwskill.edu.in/cyber-security-course-surat/"}, {"n": "UI/UX & Graphic Design", "m": 14, "g": "design", "u": "https://www.rwskill.edu.in/ui-ux-graphic-design-courses-surat/"}, {"n": "UI/UX Design", "m": 5, "g": "design", "u": "https://www.rwskill.edu.in/ui-ux-design-course-surat/"}, {"n": "Graphic Design", "m": 5, "g": "design", "u": "https://www.rwskill.edu.in/graphic-design-course-surat/"}, {"n": "Photoshop", "m": 1.5, "g": "design", "u": "https://www.rwskill.edu.in/adobe-photoshop-training-course-surat/"}, {"n": "CorelDraw", "m": 1.5, "g": "design", "u": "https://www.rwskill.edu.in/corel-draw-training-course-surat/"}, {"n": "Animation & VFX", "m": 24, "g": "video", "u": "https://www.rwskill.edu.in/2-year-animation/"}, {"n": "Video Editing & 3D Animation", "m": 14, "g": "video", "u": "https://www.rwskill.edu.in/video-editing-3d-animation-surat/"}, {"n": "Graphic Design & Video Editing", "m": 14, "g": "video", "u": "https://www.rwskill.edu.in/graphic-design-video-editing-surat/"}, {"n": "Video Editing", "m": 5, "g": "video", "u": "https://www.rwskill.edu.in/video-editing-training/"}, {"n": "Business Administration & Commerce", "m": 12, "g": "biz", "u": "https://www.rwskill.edu.in/business-administration-commerce-surat/"}, {"n": "Accounting & Taxation", "m": 6, "g": "biz", "u": "https://www.rwskill.edu.in/diploma-practical-accounting-taxation/"}, {"n": "Digital Marketing", "m": 3, "g": "biz", "u": "https://www.rwskill.edu.in/digital-marketing-training-surat/"}, {"n": "Entrepreneurship Bootcamp", "m": 0.25, "g": "biz", "u": "https://www.rwskill.edu.in/entrepreneurship-bootcamp/"}, {"n": "CCC (computer basics)", "m": 2, "g": "biz", "u": "https://www.rwskill.edu.in/ccc-course-surat/"}];let g="all",t=99,sel=null;
+const L=m=>m<1?"7 days":m+(m==1?" month":" months");
+const $=id=>document.getElementById(id);
+function dock(){const c=sel;$("pick").textContent=c?c.n:"Tap a course to choose it";$("sub").textContent=c?L(c.m)+". Fees and batch dates on request.":"Or ask us which one suits you.";
+$("wa").href="https://wa.me/917878444333?text="+encodeURIComponent(c?"Hi, please send me the fees and next batch date for "+c.n+" ("+L(c.m)+").":"Hi, please help me choose a course.");
+$("page").href=c?c.u:"https://www.rwskill.edu.in/";$("page").textContent=c?"See course page":"Visit the website";}
+function draw(){const r=C.filter(c=>(g=="all"||c.g==g)&&c.m<=t).sort((a,b)=>a.m-b.m);
+if(sel&&!r.includes(sel))sel=null;
+$("count").textContent=r.length+(r.length==1?" course fits":" courses fit");
+$("list").innerHTML=r.length?r.map(c=>`<li><button data-i="${C.indexOf(c)}" aria-pressed="${c===sel}"><span class="name">${c.n.replace(/&/g,"&amp;")}</span><span class="track"><span class="bar" style="width:${Math.max(2,c.m/24*100)}%"></span></span><span class="len">${L(c.m)}</span></button></li>`).join(""):'<li class="empty">No course in this group is that short. Try a longer study time.</li>';dock();}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+if(b.dataset.i){sel=C[b.dataset.i];draw();return}
+const box=b.parentElement;box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+if(box.id=="g")g=b.dataset.v;else t=+b.dataset.v;draw();});
+draw();
+</script></body></html>
