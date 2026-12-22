@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BBD Education — school opening and management specialists | Redesign concept</title>
+<meta name="description" content="Redesign concept for bbdeducation.com. Over 30 schools opened in 14 years across the GCC, North Africa and Asia. Built with BBD's own copy, case studies and photography.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1b2432; --slate:#334155; --slate-2:#475569;
+  --orange:#f0820e; --orange-dk:#c96806; --blue:#046bd2;
+  --paper:#f7f5f1; --paper-2:#efebe4; --line:#d9d2c7; --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Poppins,system-ui,sans-serif;font-weight:300;color:var(--ink);
+  background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4,.mono{font-family:Montserrat,system-ui,sans-serif;font-weight:600;line-height:1.15;letter-spacing:-.015em}
+a{color:inherit}
+img{display:block;max-width:100%}
+
+/* ---------- demo banner ---------- */
+.demo-flag{
+  background:var(--ink);color:#f3f0ea;font-size:.74rem;letter-spacing:.06em;
+  text-transform:uppercase;padding:.6rem 1.1rem;text-align:center;
+  font-family:Montserrat,sans-serif;font-weight:500;
+}
+.demo-flag b{color:var(--orange);font-weight:700}
+
+/* ---------- shell: asymmetric rail + column ---------- */
+.shell{display:grid;grid-template-columns:1fr;max-width:1600px;margin:0 auto}
+@media(min-width:1000px){
+  .shell{grid-template-columns:19rem minmax(0,1fr)}
+}
+
+/* ---------- left rail ---------- */
+.rail{
+  background:var(--ink);color:#e8e4dc;padding:1.6rem 1.4rem 2rem;
+  display:flex;flex-direction:column;gap:1.4rem;
+}
+@media(min-width:1000px){
+  .rail{position:sticky;top:0;height:100vh;overflow-y:auto;padding:2.2rem 1.8rem}
+}
+.rail .mark{background:var(--white);padding:.85rem 1rem;display:inline-block;width:max-content;border-radius:2px}
+.rail .mark img{width:160px;height:auto}
+.rail-tag{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);font-family:Montserrat,sans-serif;font-weight:600}
+
+.figures{display:grid;gap:.1rem;border-top:1px solid #333d4d;padding-top:1.1rem}
+.fig{display:flex;align-items:baseline;gap:.7rem;padding:.42rem 0;border-bottom:1px solid #2a3342}
+.fig b{font-family:Montserrat,sans-serif;font-size:1.45rem;font-weight:700;color:var(--white);min-width:3.1rem}
+.fig span{font-size:.78rem;color:#9aa4b4;line-height:1.35}
+
+.rail nav{display:grid;gap:.1rem;margin-top:auto}
+.rail nav a{
+  display:block;padding:.5rem .1rem;font-size:.86rem;text-decoration:none;color:#cbd3df;
+  border-bottom:1px solid #262f3d;transition:color .18s,padding-left .18s;
+}
+.rail nav a:hover,.rail nav a:focus-visible{color:var(--orange);padding-left:.45rem}
+.rail .reach{font-size:.8rem;color:#9aa4b4;line-height:1.7}
+.rail .reach a{color:#e8e4dc;text-decoration:none;border-bottom:1px solid var(--orange)}
+
+/* ---------- main column ---------- */
+main{min-width:0;background:var(--paper)}
+.band{padding:3rem 1.4rem}
+@media(min-width:760px){.band{padding:4.5rem 3rem}}
+@media(min-width:1280px){.band{padding:5.5rem 4.5rem}}
+
+/* hero: text over a wide plate, offset — not centred */
+.hero{position:relative;background:var(--white);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.3fr .7fr;align-items:stretch}}
+@media(min-width:1400px){.hero-grid{grid-template-columns:1.15fr .85fr}}
+.hero-copy{padding:3rem 1.4rem}
+@media(min-width:760px){.hero-copy{padding:4.5rem 3rem}}
+@media(min-width:1280px){.hero-copy{padding:5.5rem 4.5rem}}
+.kicker{
+  font-family:Montserrat,sans-serif;font-weight:600;font-size:.74rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--orange-dk);margin-bottom:1.1rem;
+  display:flex;align-items:center;gap:.6rem;
+}
+.kicker::before{content:"";width:2rem;height:2px;background:var(--orange);display:block}
+.hero h1{font-size:clamp(2rem,4.4vw,3.2rem);max-width:16ch}
+.hero h1 em{font-style:normal;color:var(--orange-dk);display:block}
+.hero .lede{margin-top:1.4rem;font-size:1.03rem;max-width:46ch;color:var(--slate-2)}
+.hero .one-word{
+  margin-top:1.6rem;font-family:Montserrat,sans-serif;font-weight:700;
+  font-size:1rem;letter-spacing:.02em;color:var(--ink);
+  border-left:3px solid var(--orange);padding-left:.9rem;
+}
+.cta-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.9rem}
+.btn{
+  font-family:Montserrat,sans-serif;font-weight:600;font-size:.84rem;letter-spacing:.05em;
+  text-transform:uppercase;padding:.85rem 1.5rem;text-decoration:none;border:2px solid var(--ink);
+  transition:.18s;cursor:pointer;background:none;
+}
+.btn-solid{background:var(--ink);color:var(--white)}
+.btn-solid:hover{background:var(--orange);border-color:var(--orange)}
+.btn-line:hover{background:var(--ink);color:var(--white)}
+.hero-plate{position:relative;min-height:16rem;background:var(--paper-2)}
+.hero-plate img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.plate-note{
+  position:absolute;left:0;bottom:0;background:var(--ink);color:#e8e4dc;
+  font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:.5rem .8rem;
+  font-family:Montserrat,sans-serif;font-weight:500;
+}
+
+/* section heads */
+.sec-head{display:flex;align-items:baseline;gap:1rem;margin-bottom:2rem;flex-wrap:wrap}
+.sec-head .num{font-family:Montserrat,sans-serif;font-weight:700;color:var(--orange);font-size:.8rem;letter-spacing:.1em}
+.sec-head h2{font-size:clamp(1.5rem,3.2vw,2.1rem)}
+.sec-head p{flex-basis:100%;color:var(--slate-2);max-width:60ch;margin-top:.3rem}
+
+/* services: interactive filter + ledger rows (not cards) */
+.filters{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.6rem}
+.chip{
+  font-family:Montserrat,sans-serif;font-weight:600;font-size:.76rem;letter-spacing:.04em;
+  padding:.46rem .9rem;border:1px solid var(--line);background:var(--white);
+  cursor:pointer;color:var(--slate);transition:.15s;
+}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.chip:hover{border-color:var(--ink)}
+.ledger{border-top:2px solid var(--ink)}
+.row{
+  display:grid;grid-template-columns:2.6rem 1fr;gap:.4rem 1rem;align-items:start;
+  padding:1.05rem .2rem;border-bottom:1px solid var(--line);
+}
+@media(min-width:760px){.row{grid-template-columns:3rem 15rem 1fr;align-items:baseline}}
+.row .idx{font-family:Montserrat,sans-serif;font-weight:700;font-size:.78rem;color:var(--orange);padding-top:.2rem}
+.row h3{font-size:1rem;font-weight:600}
+.row p{font-size:.9rem;color:var(--slate-2);grid-column:2/-1}
+@media(min-width:760px){.row p{grid-column:3/4}}
+.row[hidden]{display:none}
+.count{font-size:.82rem;color:var(--slate-2);margin-top:.9rem;font-family:Montserrat,sans-serif;font-weight:500}
+
+/* case index: numbered list, image reveals on the side */
+.cases{background:var(--ink);color:#e8e4dc}
+.cases .sec-head h2{color:var(--white)}
+.cases .sec-head p{color:#9aa4b4}
+.case-wrap{display:grid;grid-template-columns:1fr;gap:1.6rem}
+@media(min-width:1000px){.case-wrap{grid-template-columns:1fr 20rem;gap:3rem;align-items:start}}
+.case-list{border-top:1px solid #333d4d}
+.case{
+  display:grid;grid-template-columns:2.4rem 1fr;gap:.3rem .9rem;
+  padding:1.1rem .2rem;border-bottom:1px solid #2a3342;cursor:pointer;
+  background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;
+  color:inherit;font:inherit;transition:background .18s;
+}
+.case:hover,.case:focus-visible,.case[aria-current="true"]{background:#222b39}
+.case[aria-current="true"]{box-shadow:inset 3px 0 0 var(--orange)}
+.case .idx{font-family:Montserrat,sans-serif;font-weight:700;font-size:.76rem;color:var(--orange)}
+.case h3{font-size:1rem;color:var(--white);font-weight:600}
+.case .where{font-size:.78rem;color:#9aa4b4;grid-column:2/3;margin-top:.15rem}
+.case-view{position:sticky;top:2rem}
+.case-view figure{background:#222b39;border:1px solid #333d4d}
+.case-view img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#2a3342}
+.case-view figcaption{padding:.9rem 1rem;font-size:.86rem;color:#cbd3df;line-height:1.55}
+.case-view .cv-title{font-family:Montserrat,sans-serif;font-weight:600;color:var(--white);display:block;margin-bottom:.35rem;font-size:.92rem}
+
+/* proof strip */
+.proof{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.proof ul{list-style:none;display:grid;grid-template-columns:1fr;gap:.1rem}
+@media(min-width:760px){.proof ul{grid-template-columns:repeat(2,1fr);gap:0 2.5rem}}
+.proof li{padding:.72rem 0;border-bottom:1px solid var(--line);font-size:.92rem;display:flex;gap:.7rem;align-items:baseline}
+.proof li::before{content:"";width:.42rem;height:.42rem;background:var(--orange);flex:none;transform:translateY(-.12rem)}
+
+/* enquiry form */
+.enq-grid{display:grid;grid-template-columns:1fr;gap:2rem}
+@media(min-width:900px){.enq-grid{grid-template-columns:1fr 1fr;gap:3.5rem}}
+form{display:grid;gap:.9rem}
+label{font-family:Montserrat,sans-serif;font-weight:600;font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;color:var(--slate)}
+input,select,textarea{
+  font-family:Poppins,sans-serif;font-size:.95rem;padding:.75rem .85rem;border:1px solid var(--line);
+  background:var(--white);color:var(--ink);width:100%;
+}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--orange);outline-offset:-1px;border-color:var(--orange)}
+.field{display:grid;gap:.35rem}
+.form-note{font-size:.82rem;color:var(--slate-2)}
+.sent{background:#0f2e18;color:#d7f0dd;padding:.9rem 1rem;font-size:.9rem;border-left:3px solid #3f9e5a}
+[hidden]{display:none !important}
+
+/* footer */
+footer{background:var(--ink);color:#9aa4b4;padding:2.2rem 1.4rem;font-size:.84rem}
+@media(min-width:760px){footer{padding:2.6rem 3rem}}
+footer a{color:#e8e4dc}
+.flag-inline{
+  background:#3a2a10;border-left:3px solid var(--orange);color:#f5e6cf;
+  padding:.75rem 1rem;font-size:.82rem;margin-top:1.4rem;
+}
+</style>
+</head>
+<body>
+
+<p class="demo-flag"><b>Concept only</b> &nbsp;·&nbsp; Redesign direction for bbdeducation.com, prepared by Bello Tech Solutions &nbsp;·&nbsp; BBD's own logo, copy, case studies and photography are pulled live from bbdeducation.com</p>
+
+<div class="shell">
+
+  <!-- ============ LEFT RAIL ============ -->
+  <aside class="rail">
+    <div>
+      <span class="mark"><img src="https://bbdeducation.com/wp-content/uploads/2023/08/bbd-hlogo.png" alt="BBD Education" width="160" onerror="this.closest('.mark').innerHTML='<strong style=&quot;font-family:Montserrat,sans-serif;color:#1b2432;font-size:1.2rem&quot;>BBD Education</strong>'"></span>
+    </div>
+    <p class="rail-tag">Specialists in International Education</p>
+
+    <div class="figures">
+      <div class="fig"><b>30+</b><span>schools opened</span></div>
+      <div class="fig"><b>14</b><span>years in the sector</span></div>
+      <div class="fig"><b>15+</b><span>countries worked in</span></div>
+    </div>
+
+    <nav aria-label="Primary">
+      <a href="#expertise">Our expertise</a>
+      <a href="#services">What we do</a>
+      <a href="#projects">Case studies</a>
+      <a href="#team">Who we are</a>
+      <a href="case-study.html">Inner page template</a>
+      <a href="#enquiry">Get in touch</a>
+    </nav>
+
+    <p class="reach">
+      <a href="mailto:solutions@bbd.ae">solutions@bbd.ae</a><br>
+      +971 4 425 7319
+    </p>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Opening schools since 2012</p>
+          <h1>We open schools<em>and we make them work.</em></h1>
+          <p class="lede">At BBD Education, we have a proven track record of getting serious results within the international education sector. We have collaborated with investors, schools, real estate developers and regulators in over 15 countries.</p>
+          <p class="one-word">It all comes down to one word: Expertise.</p>
+          <div class="cta-row">
+            <a class="btn btn-solid" href="#projects">See the case studies</a>
+            <a class="btn btn-line" href="#enquiry">Talk to us</a>
+          </div>
+        </div>
+        <div class="hero-plate">
+          <img src="https://bbdeducation.com/wp-content/uploads/2023/08/homepage1.jpg" alt="A classroom at an international school opened by BBD Education" onerror="this.style.display='none'">
+          <span class="plate-note">GCC · North Africa · Asia</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERTISE -->
+    <section class="band" id="expertise">
+      <div class="sec-head">
+        <span class="num">01</span>
+        <h2>Why schools call us first</h2>
+        <p>BBD Education is a specialist company that has opened over 30 schools in the last 14 years in the GCC, North Africa and Asia. Our goal is to help schools thrive by providing a comprehensive range of services tailored to the unique needs of international education.</p>
+      </div>
+      <div class="proof">
+        <div class="band" style="padding-top:1.6rem;padding-bottom:1.6rem">
+          <ul>
+            <li>Worked with investors, schools, real estate developers and regulators</li>
+            <li>Opening projects managed end to end over 24-month programmes</li>
+            <li>Advised a government ministry on a public–private partnership programme</li>
+            <li>Due diligence on school assets for private equity groups</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES: working filter -->
+    <section class="band" id="services" style="padding-top:0">
+      <div class="sec-head">
+        <span class="num">02</span>
+        <h2>What we do</h2>
+        <p>Filter by where you are in the journey. Every service below is already listed on bbdeducation.com — this concept just makes them findable in one step instead of a nine-item dropdown.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter services by stage">
+        <button class="chip" data-stage="all" aria-pressed="true">All services</button>
+        <button class="chip" data-stage="before" aria-pressed="false">Before you build</button>
+        <button class="chip" data-stage="open" aria-pressed="false">Opening</button>
+        <button class="chip" data-stage="run" aria-pressed="false">Running the school</button>
+      </div>
+
+      <div class="ledger" id="ledger">
+        <div class="row" data-stage="before"><span class="idx">01</span><h3>School Feasibility</h3><p>Whether the school works as a business before anyone commits capital.</p></div>
+        <div class="row" data-stage="before"><span class="idx">02</span><h3>Investment Advisory</h3><p>Advice for investors and private equity groups evaluating school assets.</p></div>
+        <div class="row" data-stage="before"><span class="idx">03</span><h3>School Design</h3><p>Designing the building and the campus around how the school will actually teach.</p></div>
+        <div class="row" data-stage="open"><span class="idx">04</span><h3>School Start-Up</h3><p>The full opening project, managed to the first day of term.</p></div>
+        <div class="row" data-stage="open"><span class="idx">05</span><h3>School Licensing</h3><p>Getting and keeping the licences the regulator requires.</p></div>
+        <div class="row" data-stage="open"><span class="idx">06</span><h3>Teacher Recruitment</h3><p>Building the teaching body before the doors open.</p></div>
+        <div class="row" data-stage="open"><span class="idx">07</span><h3>Executive Search</h3><p>Principals and senior leadership placed into new and existing schools.</p></div>
+        <div class="row" data-stage="run"><span class="idx">08</span><h3>School Management</h3><p>Running the school day to day on the owner's behalf.</p></div>
+        <div class="row" data-stage="run"><span class="idx">09</span><h3>School Turnaround</h3><p>Taking an underperforming school and bringing it back.</p></div>
+        <div class="row" data-stage="run"><span class="idx">10</span><h3>Inspection Preparation</h3><p>Getting a school ready for the inspectorate.</p></div>
+        <div class="row" data-stage="run"><span class="idx">11</span><h3>Online Curriculum</h3><p>Curriculum delivered online alongside the classroom.</p></div>
+        <div class="row" data-stage="run"><span class="idx">12</span><h3>Teacher Training</h3><p>Developing teaching staff once the school is running.</p></div>
+      </div>
+      <p class="count" id="count"></p>
+    </section>
+
+    <!-- CASE STUDIES: interactive index -->
+    <section class="band cases" id="projects">
+      <div class="sec-head">
+        <span class="num">03</span>
+        <h2>Seven projects, seven countries</h2>
+        <p>Select a project to see it. On the current site these seven case studies are repeated three times in the page markup — here each one appears once, and the picture changes with your choice.</p>
+      </div>
+
+      <div class="case-wrap">
+        <div class="case-list" id="caseList">
+          <button class="case" aria-current="true" data-img="https://bbdeducation.com/wp-content/uploads/2023/08/LLFPM_homepage.png" data-copy="Lycée Libanais Francophone Privé Muhaisnah was one of the oldest French-speaking schools in Dubai.">
+            <span class="idx">01</span><h3>Lycée Libanais Francophone Privé</h3><span class="where">Dubai, United Arab Emirates</span>
+          </button>
+          <button class="case" data-img="https://bbdeducation.com/wp-content/uploads/2023/08/ASCS-e1692612032746.jpeg" data-copy="BBD Education has worked with Al Salam Community School to design, and manage all aspects of the opening project over a 24-month period.">
+            <span class="idx">02</span><h3>Al Salam Community School</h3><span class="where">Dubai, United Arab Emirates</span>
+          </button>
+          <button class="case" data-img="https://bbdeducation.com/wp-content/uploads/2023/08/Lippo-homepage.png" data-copy="Lippo Group is one of Asia's largest and most diversified conglomerates, and Indonesia's largest services group, who also own a number of schools in Indonesia.">
+            <span class="idx">03</span><h3>Lippo Group</h3><span class="where">Jakarta, Indonesia</span>
+          </button>
+          <button class="case" data-img="https://bbdeducation.com/wp-content/uploads/2023/08/Adani-homepage.png" data-copy="BBD Education supported the Adani Group to set up their first international school in Ahmedabad, India. BBD supported with the design and marketing.">
+            <span class="idx">04</span><h3>The Adani International School</h3><span class="where">Ahmedabad, India</span>
+          </button>
+          <button class="case" data-img="https://bbdeducation.com/wp-content/uploads/2023/08/Muscat-homepage.png" data-copy="The Ministry of Finance, Oman sought advice for Phase 1 of its Public Private Partnership Programme.">
+            <span class="idx">05</span><h3>The Ministry of Finance</h3><span class="where">Muscat, Oman</span>
+          </button>
+          <button class="case" data-img="https://bbdeducation.com/wp-content/uploads/2023/08/Cairo-homepage.png" data-copy="BBD Education was appointed by a medium-sized private equity group from Africa to evaluate two school assets in Cairo, Egypt.">
+            <span class="idx">06</span><h3>Private Education Group</h3><span class="where">Cairo, Egypt</span>
+          </button>
+          <button class="case" data-img="https://bbdeducation.com/wp-content/uploads/2023/08/Dammam-homepage.png" data-copy="BBD supported the City Schools Group to open their first school in Dammam.">
+            <span class="idx">07</span><h3>The City School</h3><span class="where">Dammam, Saudi Arabia</span>
+          </button>
+        </div>
+
+        <div class="case-view">
+          <figure>
+            <img id="caseImg" src="https://bbdeducation.com/wp-content/uploads/2023/08/LLFPM_homepage.png" alt="Lycée Libanais Francophone Privé, Dubai" onerror="this.style.visibility='hidden'">
+            <figcaption>
+              <span class="cv-title" id="caseTitle">Lycée Libanais Francophone Privé</span>
+              <span id="caseCopy">Lycée Libanais Francophone Privé Muhaisnah was one of the oldest French-speaking schools in Dubai.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="band" id="team">
+      <div class="sec-head">
+        <span class="num">04</span>
+        <h2>Who we are</h2>
+        <p>Meet our expert team of dedicated professionals who are passionate about education.</p>
+      </div>
+      <div style="border:1px solid var(--line);background:var(--white)">
+        <img src="https://bbdeducation.com/wp-content/uploads/2023/08/homepage2.jpg" alt="The BBD Education team at work" style="width:100%;max-height:22rem;object-fit:cover" onerror="this.style.display='none'">
+        <div style="padding:1.4rem">
+          <p style="color:var(--slate-2);max-width:60ch">The current site sends you to a separate Team page to find out who BBD actually is. In this direction the people sit on the homepage, because for an advisory business the team <em>is</em> the product.</p>
+          <p class="flag-inline"><strong>Placeholder:</strong> individual team names, photographs and biographies are not reproduced here. BBD would supply those from the existing Our Team page.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENQUIRY -->
+    <section class="band" id="enquiry" style="background:var(--white);border-top:1px solid var(--line)">
+      <div class="enq-grid">
+        <div>
+          <div class="sec-head">
+            <span class="num">05</span>
+            <h2>Get in touch</h2>
+          </div>
+          <p style="color:var(--slate-2);max-width:48ch">The enquiry form on this concept asks one extra question — which stage you are at — so the first reply from BBD can already be the right one.</p>
+          <p style="margin-top:1.4rem;font-family:Montserrat,sans-serif;font-weight:600">
+            <a href="mailto:solutions@bbd.ae" style="color:var(--blue)">solutions@bbd.ae</a><br>
+            <span style="color:var(--slate)">+971 4 425 7319</span>
+          </p>
+          <p class="flag-inline"><strong>Unverified:</strong> the phone number and email above are read from the current bbdeducation.com footer. Confirm them before launch.</p>
+        </div>
+
+        <form id="enq" novalidate>
+          <div class="field">
+            <label for="n">Name</label>
+            <input id="n" name="n" type="text" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="e">Email</label>
+            <input id="e" name="e" type="email" required autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="org">Organisation</label>
+            <input id="org" name="org" type="text" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="st">Where are you?</label>
+            <select id="st" name="st">
+              <option value="">Please choose…</option>
+              <option>Considering a school — nothing built yet</option>
+              <option>Building, and preparing to open</option>
+              <option>Open, and it needs to work better</option>
+              <option>Investor or developer evaluating an asset</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="m">What do you need?</label>
+            <textarea id="m" name="m" rows="4"></textarea>
+          </div>
+          <button class="btn btn-solid" type="submit" style="justify-self:start">Send enquiry</button>
+          <p class="form-note" id="enqNote">This is a concept — nothing is sent anywhere, and nothing is stored.</p>
+          <p class="sent" id="enqSent" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <p><strong style="color:#e8e4dc;font-family:Montserrat,sans-serif">BBD Education</strong> — School Opening and Management Specialists</p>
+      <p style="margin-top:.5rem">Concept page built by Bello Tech Solutions for an Upwork proposal. Not affiliated with BBD Education. Logo, photography and copy remain the property of BBD Education and are loaded directly from bbdeducation.com for this demonstration.</p>
+      <p style="margin-top:.8rem"><a href="case-study.html">View the inner page template →</a></p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- services filter ---- */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var rows  = Array.prototype.slice.call(document.querySelectorAll('#ledger .row'));
+  var count = document.getElementById('count');
+
+  function applyFilter(stage){
+    var shown = 0;
+    rows.forEach(function(r){
+      var match = (stage === 'all' || r.getAttribute('data-stage') === stage);
+      r.hidden = !match;
+      if (match) shown++;
+    });
+    chips.forEach(function(c){
+      c.setAttribute('aria-pressed', String(c.getAttribute('data-stage') === stage));
+    });
+    count.textContent = shown + (shown === 1 ? ' service' : ' services') + ' shown';
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){ applyFilter(c.getAttribute('data-stage')); });
+  });
+  applyFilter('all');
+
+  /* ---- case study switcher ---- */
+  var cases = Array.prototype.slice.call(document.querySelectorAll('.case'));
+  var cImg = document.getElementById('caseImg');
+  var cTitle = document.getElementById('caseTitle');
+  var cCopy = document.getElementById('caseCopy');
+
+  cases.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      cases.forEach(function(b){ b.removeAttribute('aria-current'); });
+      btn.setAttribute('aria-current','true');
+      var t = btn.querySelector('h3').textContent;
+      cImg.style.visibility = 'visible';
+      cImg.src = btn.getAttribute('data-img');
+      cImg.alt = t;
+      cTitle.textContent = t;
+      cCopy.textContent = btn.getAttribute('data-copy');
+    });
+  });
+
+  /* ---- enquiry form ---- */
+  var form = document.getElementById('enq');
+  var sent = document.getElementById('enqSent');
+  var note = document.getElementById('enqNote');
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var name = document.getElementById('n').value.trim();
+    var mail = document.getElementById('e').value.trim();
+    if (!name || !mail || mail.indexOf('@') === -1){
+      sent.hidden = false;
+      sent.style.background = '#3a1010';
+      sent.style.color = '#f3d6d6';
+      sent.style.borderLeftColor = '#b14343';
+      sent.textContent = 'Please add a name and a valid email address.';
+      return;
+    }
+    sent.hidden = false;
+    sent.style.background = '';
+    sent.style.color = '';
+    sent.style.borderLeftColor = '';
+    sent.textContent = 'Thank you, ' + name + '. On the live site this would reach solutions@bbd.ae — on this concept nothing was sent.';
+    note.hidden = true;
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>
