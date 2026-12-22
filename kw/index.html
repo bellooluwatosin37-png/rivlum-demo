@@ -85,7 +85,7 @@ header .btn{padding:10px 16px;font-size:15px}
 .shield{width:clamp(74px,9vw,128px);aspect-ratio:1/1.08;background:#fff;color:var(--road);clip-path:polygon(0 8%,22% 0,50% 8%,78% 0,100% 8%,97% 45%,88% 72%,50% 100%,12% 72%,3% 45%);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:clamp(34px,4.6vw,68px);border-top:14px solid var(--red);padding-bottom:10px}
 .panel h3{font-size:clamp(28px,3.6vw,52px);margin-bottom:10px}
 .panel p{max-width:36em;color:#c5ced3;font-size:clamp(16px,1.5vw,20px)}
-.road{position:relative;height:clamp(190px,34vh,300px);background:var(--road-2);border-top:4px solid #fff}
+.road{position:relative;height:clamp(210px,42vh,380px);background:var(--road-2);border-top:4px solid #fff}
 .road .dash{position:absolute;left:0;right:0;bottom:34px;height:8px;background:repeating-linear-gradient(90deg,var(--lane) 0 70px,transparent 70px 130px);background-position-x:var(--dash,0)}
 .road .edge{position:absolute;left:0;right:0;bottom:6px;height:4px;background:#fff;opacity:.7}
 .rig{position:absolute;bottom:42px;left:0;width:clamp(210px,30vw,440px);will-change:transform;filter:drop-shadow(0 14px 10px rgba(0,0,0,.55))}
@@ -104,7 +104,8 @@ header .btn{padding:10px 16px;font-size:15px}
 .grid figure{overflow:hidden;background:#d9dddf;position:relative;border-radius:3px}
 .grid img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .grid figure:hover img{transform:scale(1.06)}
-.g1{grid-column:span 7;aspect-ratio:4/3;grid-row:span 2}
+.g1{grid-column:span 7;grid-row:span 2}
+.g1 img{position:absolute;inset:0}
 .g2,.g3{grid-column:span 5;aspect-ratio:16/10}
 .g4,.g5,.g6{grid-column:span 4;aspect-ratio:4/3}
 .js .wipe img{clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.7,0,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -187,6 +188,7 @@ footer .fine{font-size:13.5px;margin-top:30px;text-align:center}
  .plate .top,.vinbox,.row2,.result{margin-inline:4px;padding-inline:0}
  .row2{grid-template-columns:1fr}
  .g1,.g2,.g3{grid-column:span 12}
+ .g1{grid-row:auto;aspect-ratio:4/3}
  .g4,.g5,.g6{grid-column:span 6}.g6{grid-column:span 12}
  .log a{grid-template-columns:52px 1fr;gap:12px}.log em{grid-column:2;text-align:left}
  form.f{grid-template-columns:1fr}
