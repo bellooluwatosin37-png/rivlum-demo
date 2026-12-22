@@ -1,0 +1,188 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>American Pancreatic Association, website concept by Bello Tech Solutions</title>
+<meta name="description" content="The American Pancreatic Association is a membership organization for physicians and researchers interested in diseases of the exocrine pancreas.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#4f2749;--deep:#27102a;--orchid:#8e4a86;--lilac:#f1e9f3;--ink:#1f1821;--mut:#665b69;--gold:#f2b441;--line:#e3d8e6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:400 17px/1.6 "Public Sans",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(2rem,4.2vw,3.3rem)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.w{width:min(1180px,100% - 40px);margin-inline:auto}
+.note{background:var(--deep);color:#f4e9f5;font-size:13px;padding:8px 0;text-align:center}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+header img{height:38px;width:auto}
+nav{display:flex;gap:26px;align-items:center;font-size:15px;font-weight:500}
+nav a{text-decoration:none}nav a:not(.btn):hover{color:var(--orchid)}
+.btn{display:inline-block;background:var(--plum);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 22px;border-radius:4px;border:2px solid var(--plum);cursor:pointer;font-family:inherit;transition:background .2s,transform .2s}
+.btn:hover{background:var(--deep);transform:translateY(-2px)}
+.btn.ln{background:transparent;color:var(--plum)}.btn.ln:hover{background:var(--lilac)}
+.hero{background:var(--plum);color:#fff;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1fr 1.05fr;gap:52px;align-items:center;padding:72px 0 80px}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.7rem);animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.hero p{margin:22px 0 30px;max-width:46ch;color:#ecdcec;animation:up .9s .12s cubic-bezier(.2,.7,.2,1) both}
+.hero .act{display:flex;gap:12px;flex-wrap:wrap;animation:up .9s .22s cubic-bezier(.2,.7,.2,1) both}
+.hero .btn{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+.hero .btn.ln{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.shot{border-radius:6px;overflow:hidden;aspect-ratio:16/9;background:var(--deep);animation:wipe 1.2s .15s cubic-bezier(.7,0,.2,1) both}
+.shot img{width:100%;height:100%;object-fit:cover;animation:slow 14s ease-out both}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes slow{from{transform:scale(1.14)}to{transform:scale(1)}}
+section{padding:92px 0}
+/* meeting */
+.meet{background:var(--lilac)}
+.switch{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:40px;padding:4px;margin:26px 0 22px;position:relative}
+.switch button{border:0;background:none;font:700 14px "Public Sans",sans-serif;padding:10px 20px;border-radius:30px;cursor:pointer;color:var(--mut);position:relative;z-index:1;transition:color .3s}
+.switch button[aria-pressed=true]{color:#fff}
+.switch i{position:absolute;top:4px;bottom:4px;left:4px;width:0;border-radius:30px;background:var(--plum);transition:transform .45s cubic-bezier(.7,0,.2,1),width .45s}
+.board{display:grid;grid-template-columns:1.55fr 1fr;background:#fff;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.state{padding:46px;min-height:370px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px}
+.state>*{animation:up .55s cubic-bezier(.2,.7,.2,1) both}.state>*:nth-child(2){animation-delay:.07s}.state>*:nth-child(3){animation-delay:.14s}.state>*:nth-child(4){animation-delay:.2s}
+.chip{font-size:14px;font-weight:700;background:var(--gold);color:var(--deep);padding:4px 12px;border-radius:20px}
+.state h3{font-size:clamp(1.9rem,3.6vw,3rem)}
+.state p{color:var(--mut);max-width:52ch}
+.state .act{display:flex;gap:12px;flex-wrap:wrap}
+.edit{background:var(--deep);color:#fff;padding:34px}
+.edit h3{font-size:1.6rem}.edit p{font-size:14px;color:#d9c6dc;margin:8px 0 18px}
+.edit label{display:block;font-size:13px;font-weight:700;margin:14px 0 5px}
+.edit input{width:100%;font:400 15px "Public Sans",sans-serif;padding:11px 12px;border-radius:4px;border:1px solid #6b4a70;background:#3a1d3d;color:#fff;color-scheme:dark}
+/* research */
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px;flex-wrap:wrap}
+.head p{max-width:44ch;color:var(--mut)}
+.pis{display:flex;gap:10px;height:520px}
+.pi{flex:1;position:relative;border:0;padding:0;border-radius:6px;overflow:hidden;cursor:pointer;background:var(--deep);color:#fff;text-align:left;font-family:inherit;transition:flex .65s cubic-bezier(.7,0,.2,1)}
+.pi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.pi:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(39,16,42,.95) 78%)}
+.pi.on{flex:3.4}
+.pin,.pib{position:absolute;left:22px;right:22px;z-index:1}
+.pin{bottom:22px;font:500 1.45rem/1.15 Newsreader,serif;transition:bottom .5s}
+.pib{bottom:22px;display:grid;gap:4px;opacity:0;transform:translateY(16px);transition:.4s;font-size:14px;color:#e6d5e8;width:min(480px,calc(100% - 44px))}
+.pib b{color:#fff;font-size:17px;line-height:1.35;margin-bottom:6px}
+.pi.on .pib{opacity:1;transform:none;transition-delay:.3s}
+.pi.on .pin{bottom:calc(100% - 52px);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.pi.on:before{content:"";position:absolute;inset:0 0 70% 0;background:linear-gradient(rgba(39,16,42,.75),transparent);z-index:1}
+/* photos */
+.strip{padding:0;overflow:hidden;background:var(--deep);height:230px}
+.strip div{display:flex;width:max-content;will-change:transform}
+.strip img{height:230px;width:auto;max-width:none}
+/* membership */
+.mem .g{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.days{font:500 clamp(4.4rem,9vw,7.6rem)/1 Newsreader,serif;color:var(--plum)}
+.price{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding:18px 0;gap:16px}
+.price b{font:500 2.4rem Newsreader,serif}
+.ben{list-style:none;margin:22px 0 28px}.ben li{padding:7px 0 7px 26px;position:relative;font-size:15.5px}
+.ben li:before{content:"";position:absolute;left:2px;top:15px;width:10px;height:5px;border-left:2px solid var(--orchid);border-bottom:2px solid var(--orchid);transform:rotate(-45deg)}
+.give{background:linear-gradient(rgba(39,16,42,.82),rgba(39,16,42,.82)),url('https://www.american-pancreatic-association.org/wp-content/uploads/2026/12/Ondas-abstractas-en-purpura-y-lavanda.png') center/cover;color:#fff;text-align:center}
+.give p{max-width:56ch;margin:18px auto 28px;color:#eadbec}
+.give .btn{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+.people{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 22px;margin-top:36px}
+.people figure{clip-path:inset(0 0 0 0)}
+.people img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;filter:saturate(.85);transition:filter .3s,transform .5s;background:var(--lilac)}
+.people figure:hover img{filter:none;transform:scale(1.025)}
+.people figcaption{margin-top:10px;font-size:14px;line-height:1.4}.people b{display:block}.people span{color:var(--mut)}
+.team{background:#faf7fb;border-top:1px solid var(--line)}
+.serp{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:32px}
+.res{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px;min-width:0}
+.res h3{font:700 14px "Public Sans",sans-serif;margin-bottom:16px;color:var(--mut)}
+.res .t{font:400 19px/1.35 Arial,sans-serif;color:#1a0dab;margin-bottom:6px}
+.res .d{font:400 14px/1.55 Arial,sans-serif;color:#4d5156;overflow-wrap:anywhere}
+.res.bad .d{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+footer{background:var(--deep);color:#d9c6dc;padding:46px 0;font-size:15px}
+footer .w{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer a{color:#fff}
+@media(max-width:900px){
+ nav a:not(.btn){display:none}header img{height:30px}
+ .hero .w,.board,.mem .g,.serp{grid-template-columns:1fr}
+ .hero .w{padding:48px 0 56px;gap:34px}.shot{aspect-ratio:4/3}
+ section{padding:64px 0}.state{padding:28px 22px}.edit{padding:28px 22px}
+ .switch{display:flex}.switch button{flex:1;padding:10px 6px}
+ .pis{flex-direction:column;height:auto}
+ .pi{flex:none;height:92px;transition:height .55s cubic-bezier(.7,0,.2,1)}
+ .pi.on{flex:none;height:470px}.pin{font-size:1.25rem}
+ .people{grid-template-columns:repeat(2,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<div class="note"><div class="w">Website concept by Bello Tech Solutions. This is not the official APA site.</div></div>
+<header><div class="w"><a href="#top"><img src="https://www.american-pancreatic-association.org/wp-content/uploads/2018/04/logo-apa.png" alt="American Pancreatic Association"></a>
+<nav aria-label="Main"><a href="#meeting">Annual meeting</a><a href="#research">Research</a><a href="#membership">Membership</a><a href="#people">Our board</a><a class="btn" href="#membership">Join APA</a></nav></div></header>
+<main id="top">
+<div class="hero"><div class="w"><div>
+<h1>The research that will cure pancreatic disease needs people.</h1>
+<p>APA brings together physicians and scientists who study diseases of the exocrine pancreas, and trains the next generation to carry the work on.</p>
+<div class="act"><a class="btn" href="#membership">Join or renew</a><a class="btn ln" href="#research">Meet this year's grantees</a></div></div>
+<div class="shot"><img src="https://www.american-pancreatic-association.org/wp-content/uploads/2024/01/Photo-Collage-2-1024x576.jpg" alt="Members and speakers at APA annual meetings"></div></div></div>
+
+<section class="meet" id="meeting"><div class="w">
+<h2>A home page that knows what day it is.</h2>
+<div class="switch" role="group" aria-label="Preview the meeting panel"><i></i><button type="button" data-s="before">Before the meeting</button><button type="button" data-s="during">During</button><button type="button" data-s="after">After</button></div>
+<div class="board"><div class="state" id="state" aria-live="polite"></div>
+<div class="edit"><h3>Try the staff editor</h3><p>Enter the details once. The page switches between before, during and after on its own. On your WordPress site these would be three fields in the dashboard. This preview saves nothing.</p>
+<label for="d1">First day</label><input id="d1" type="date" value="2026-12-09">
+<label for="d2">Last day</label><input id="d2" type="date" value="2026-12-12">
+<label for="ve">Venue</label><input id="ve" value="Hyatt Regency Huntington Beach Resort &amp; Spa, Huntington Beach, CA"></div></div>
+</div></section>
+
+<section id="research"><div class="w"><div class="head"><h2>Young investigators funded in 2026</h2><p>Gifts help fund young investigators. Select a name to see the project.</p></div>
+<div class="pis"><button class="pi on" type="button" aria-expanded="true"><img src="https://www.american-pancreatic-association.org/wp-content/uploads/2026/12/Lingdi-1024x585.png" alt="Lingdi Yin" loading="lazy"><span class="pin">Lingdi Yin, MD, PhD</span><span class="pib"><b>GPR160–IMPDH2 Axis Mediates Purine Metabolism Reprogramming and M2 Macrophage Polarization in Pancreatic Cancer</b><span>The First Affiliated Hospital of Nanjing Medical University</span><span>IAP and APAF Young Investigator Grant</span></span></button><button class="pi" type="button" aria-expanded="false"><img src="https://www.american-pancreatic-association.org/wp-content/uploads/2026/12/Shanlin-Ke-PhD-1024x585.png" alt="Shanlin Ke" loading="lazy"><span class="pin">Shanlin Ke, PhD</span><span class="pib"><b>Defining Host–Microbiome Interactions and Therapeutic Targets in Acute Pancreatitis</b><span>The Ohio State University</span><span>APAF Young Investigator Grant</span></span></button><button class="pi" type="button" aria-expanded="false"><img src="https://www.american-pancreatic-association.org/wp-content/uploads/2026/12/Linda-Wu-MD-1024x585.png" alt="Linda Wu" loading="lazy"><span class="pin">Linda Wu, MD</span><span class="pib"><b>Targeting the Adenosine Signaling Pathway to Modulate the Tumor Microenvironment in Pancreatic Ductal Adenocarcinoma</b><span>Columbia University Irving Medical Center</span><span>APAF Young Investigator Grant</span></span></button><button class="pi" type="button" aria-expanded="false"><img src="https://www.american-pancreatic-association.org/wp-content/uploads/2026/12/Carlie-Aurubin-MD-PhD-1024x585.png" alt="Carlie Aurubin" loading="lazy"><span class="pin">Carlie Aurubin, MD, PhD</span><span class="pib"><b>Unmasking Viral Contributions to Acute Pancreatitis</b><span>Mayo Clinic, Jacksonville</span><span>APAF Young Investigator Grant</span></span></button></div></div></section>
+
+<section class="strip" aria-label="Photos from APA meetings"><div id="strip"><img src="https://www.american-pancreatic-association.org/wp-content/uploads/2020/12/APA-Member-Picture-Collage-2.png" alt=""><img src="https://www.american-pancreatic-association.org/wp-content/uploads/2020/12/APA-Member-Picture-Collage-2.png" alt=""></div></section>
+
+<section class="mem" id="membership"><div class="w g"><div>
+<div class="days" id="days">0</div><h2 id="daysl">days left in this membership year</h2>
+<p style="color:var(--mut);margin-top:16px;max-width:40ch">APA membership runs from January to December. Membership is open to everyone who shares the purpose of APA and has contributed to knowledge of the pancreas.</p></div>
+<div><div class="price"><span>Member, yearly dues</span><b>$100</b></div><div class="price"><span>Member-in-training</span><b>$50</b></div>
+<ul class="ben"><li>Dual membership in the International Association of Pancreatology</li><li>Electronic subscriptions to Pancreas and Pancreatology</li><li>Discounted registration at the annual meeting</li><li>Eligibility for APA and IAP awards</li><li>A professional, global network of pancreatologists</li></ul>
+<a class="btn" href="https://apana.memberclicks.net/apa-membership-form" target="_blank" rel="noopener">Continue in MemberClicks</a></div></div></section>
+
+<section class="give"><div class="w"><h2>Be part of the breakthrough</h2><p>Your support helps fund young investigators, advance pancreatic research, and bring hope to patients and families.</p>
+<a class="btn" href="https://www.american-pancreatic-association.org/elementor-11474/" target="_blank" rel="noopener">Donate to the APA Foundation</a></div></section>
+
+<section id="people"><div class="w"><h2>The governing board</h2><div class="people"><figure><img src="https://www.american-pancreatic-association.org/wp-content/uploads/2021/11/Husain-Sohail-300x300.jpg" alt="Sohail Husain MD" loading="lazy"><figcaption><b>Sohail Husain MD</b><span>President</span></figcaption></figure><figure><img src="https://www.american-pancreatic-association.org/wp-content/uploads/2022/11/Wolfgang-Christopher507-300x300.jpg" alt="Christopher Wolfgang MD, PhD" loading="lazy"><figcaption><b>Christopher Wolfgang MD, PhD</b><span>President-Elect</span></figcaption></figure><figure><img src="https://www.american-pancreatic-association.org/wp-content/uploads/2023/11/Dhiraj-Yadav2-300x300.jpg" alt="Dhiraj Yadav MD" loading="lazy"><figcaption><b>Dhiraj Yadav MD</b><span>Councilor, year 3</span></figcaption></figure><figure><img src="https://www.american-pancreatic-association.org/wp-content/uploads/2024/12/Lennon-Cropped.jpg" alt="Anne Marie Lennon MD, PhD" loading="lazy"><figcaption><b>Anne Marie Lennon MD, PhD</b><span>Councilor, year 2</span></figcaption></figure><figure><img src="https://www.american-pancreatic-association.org/wp-content/uploads/2025/12/LeiZheng-e1765384304800-300x300.png" alt="Lei Zheng MD" loading="lazy"><figcaption><b>Lei Zheng MD</b><span>Councilor, year 1</span></figcaption></figure><figure><img src="https://www.american-pancreatic-association.org/wp-content/uploads/2020/11/Min-Li-300x300.jpg" alt="Min Li PhD" loading="lazy"><figcaption><b>Min Li PhD</b><span>International Relations Councilor</span></figcaption></figure><figure><img src="https://www.american-pancreatic-association.org/wp-content/uploads/2018/04/Saluja-Ashok-14-Edit-300x300.jpg" alt="Ashok Saluja PhD" loading="lazy"><figcaption><b>Ashok Saluja PhD</b><span>Secretary and Treasurer</span></figcaption></figure><figure><img src="https://www.american-pancreatic-association.org/wp-content/uploads/2021/11/Bellin-Melena-1-300x300.jpg" alt="Melena Bellin MD" loading="lazy"><figcaption><b>Melena Bellin MD</b><span>Immediate Past President</span></figcaption></figure></div></div></section>
+
+<section class="team"><div class="w"><h2>For the APA team: one fix worth making today</h2>
+<p style="margin-top:14px;color:var(--mut);max-width:60ch">Your home page description, the text search engines and social apps read, currently contains style code.</p>
+<div class="serp"><div class="res bad"><h3>What your page sends now</h3><div class="t">American Pancreatic Association</div><div class="d">@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&amp;display=swap'); .apa-program-banner { position: relative; isolation: isolate; overflow: hidden; box-sizing: border-box; width: 100%; …</div></div>
+<div class="res"><h3>What it should send</h3><div class="t">American Pancreatic Association</div><div class="d">A membership organization for physicians and researchers interested in diseases of the exocrine pancreas. Join, give, and attend the annual meeting.</div></div></div>
+</div></section>
+</main>
+<footer><div class="w"><div>American Pancreatic Association<br><a href="mailto:apa@apapancreas.org">apa@apapancreas.org</a></div><div>Concept by Bello Tech Solutions. © <span id="yr">2026</span> APA content and photos.</div></div></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const PDF='https://www.american-pancreatic-association.org/wp-content/uploads/2026/12/APA_2026_Scientific_Program.pdf';
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const day=v=>{const [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d)};
+const today=(()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())})();
+const fmt=(a,b)=>{const m=x=>x.toLocaleString('en-US',{month:'long'});return a.getMonth()===b.getMonth()?`${m(a)} ${a.getDate()}–${b.getDate()}, ${b.getFullYear()}`:`${m(a)} ${a.getDate()} – ${m(b)} ${b.getDate()}, ${b.getFullYear()}`};
+const real=()=>{const a=day($('#d1').value||'2026-12-09'),b=day($('#d2').value||'2026-12-12');return today<a?'before':today>b?'after':'during'};
+let cur;
+function render(s){cur=s;
+ const a=day($('#d1').value||'2026-12-09'),b=day($('#d2').value||'2026-12-12'),v=esc($('#ve').value),when=fmt(a,b);
+ const left=Math.round((a-today)/864e5);
+ const pdf=`<a class="btn" href="${PDF}" target="_blank" rel="noopener">View the program</a>`;
+ const C={before:[left>0?`${left} day${left===1?'':'s'} to go`:'Coming up','Join us for the APA Annual Meeting',`${when} at ${v}.`,pdf+'<a class="btn ln" href="#membership">Become a member</a>'],
+  during:['Happening now','The annual meeting is under way',`${when} at ${v}. Today’s sessions are one tap away.`,pdf],
+  after:['Meeting complete','Thank you for joining us',`The 2026 APA Annual Meeting took place ${when} at ${v}. Stay connected with the community until we meet again.`,'<a class="btn" href="#membership">Join or renew</a><a class="btn ln" href="'+PDF+'" target="_blank" rel="noopener">Look back at the program</a>']}[s];
+ $('#state').innerHTML=`<span class="chip">${C[0]}</span><h3>${C[1]}</h3><p>${C[2]}</p><div class="act">${C[3]}</div>`;
+ $$('.switch button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===s));
+ const on=$(`.switch button[data-s=${s}]`),i=$('.switch i');i.style.width=on.offsetWidth+'px';i.style.transform=`translateX(${on.offsetLeft-4}px)`;
+}
+$$('.switch button').forEach(x=>x.onclick=()=>render(x.dataset.s));
+$$('.edit input').forEach(x=>x.addEventListener('input',()=>render(real())));
+function pill(){const on=$(`.switch button[data-s=${cur}]`),i=$('.switch i');i.style.width=on.offsetWidth+'px';i.style.transform=`translateX(${on.offsetLeft-4}px)`}
+render(real());addEventListener('resize',pill);document.fonts&&document.fonts.ready.then(pill);
+$$('.pi').forEach(p=>p.onclick=()=>$$('.pi').forEach(q=>{q.classList.toggle('on',q===p);q.setAttribute('aria-expanded',q===p)}));
+const left=Math.round((new Date(today.getFullYear(),11,31)-today)/864e5);
+$('#daysl').textContent=(left===1?'day':'days')+` left in the ${today.getFullYear()} membership year`;
+new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();if(matchMedia('(prefers-reduced-motion:reduce)').matches){$('#days').textContent=left;return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1100);$('#days').textContent=Math.round(left+(1-Math.pow(1-k,3))*0-left*Math.pow(1-k,3));if(k<1)requestAnimationFrame(f)})(t0)},{threshold:.6}).observe($('#days'));
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const st=$('#strip');const mv=()=>{const r=st.parentElement.getBoundingClientRect();const k=(innerHeight-r.top)/(innerHeight+r.height);st.style.transform=`translateX(${-Math.max(0,Math.min(1,k))*Math.max(0,st.scrollWidth-innerWidth)*.6}px)`};addEventListener('scroll',mv,{passive:true});mv()}
+$('#yr').textContent=today.getFullYear();
+</script></body></html>
