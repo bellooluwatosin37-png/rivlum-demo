@@ -40,7 +40,7 @@ section h2{font-size:clamp(36px,5.6vw,84px);max-width:13ch}
 .stage h2{color:#fff}
 .cfg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:30px;margin-top:40px;align-items:center}
 .view{height:clamp(340px,62vh,620px);display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:26px;background:radial-gradient(120% 90% at 50% 20%,#294139,#13231f 70%)}
-canvas{max-width:86%;max-height:92%;transform:perspective(1500px) rotateX(52deg) rotateZ(-36deg) scale(1.02);filter:drop-shadow(0 30px 30px rgba(0,0,0,.45))}
+canvas{max-width:68%;max-height:80%;transform:perspective(1500px) rotateX(52deg) rotateZ(-36deg) scale(1.02);filter:drop-shadow(0 30px 30px rgba(0,0,0,.45))}
 .ctl label{display:block;margin-bottom:22px;font-size:15px}
 .ctl label span{display:flex;justify-content:space-between}.ctl output{font-weight:600;color:var(--moss)}
 .ctl input[type=range]{width:100%;accent-color:var(--moss);height:30px}
@@ -59,6 +59,7 @@ canvas{max-width:86%;max-height:92%;transform:perspective(1500px) rotateX(52deg)
 .end{background:var(--moss);color:var(--night);padding-top:90px;padding-bottom:100px}
 .end h2{max-width:15ch}.end p{margin:20px 0 30px;font-size:18px;max-width:50ch}
 .end .legal{font-size:12.5px;margin-top:60px;max-width:80ch}
+@media(min-width:861px){.panels [aria-pressed=false] span{padding:20px 0;display:flex;justify-content:center}.panels [aria-pressed=false] b{writing-mode:vertical-rl;transform:rotate(180deg);overflow:visible;text-overflow:clip;font-size:23px}.panels [aria-pressed=false] small{display:none}}
 @media(max-width:860px){
  nav div a:not(.pill){display:none}
  .hero .in{grid-template-columns:1fr}.quick{padding:16px}.quick .num{font-size:44px}.hero p{display:none}
