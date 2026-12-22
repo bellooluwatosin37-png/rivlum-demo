@@ -222,6 +222,7 @@ section.s{padding:120px 0}
 .js .wipe img{opacity:0;transform:translateX(-60px) scale(1.12);transition:opacity 1.1s var(--ease),transform 1.6s var(--ease)}
 .js .wipe.in-view img{opacity:1;transform:none}
 
+@media(max-width:1240px){.panels h3{font-size:1.2rem}.panels div{padding-inline:12px}}
 @media(max-width:1000px){
  .hero .wrap,.calc,.person,.story,.chapter,.split,.guides{grid-template-columns:1fr}
  .burger{display:block}
