@@ -7,207 +7,332 @@
 <title>Ingenesys concept: medical billing, coding and credentialing</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#021b30;--deep:#06304c;--cyan:#45d6ec;--teal:#0a7f97;--paper:#eef6f8;--ink:#0d2233;--line:#cfe0e6;--amber:#ffb23f;
---d:'Red Hat Display',system-ui,sans-serif;--b:'Red Hat Text',system-ui,sans-serif}
+:root{--navy:#031a2e;--night:#010f1d;--cyan:#4fdcf0;--teal:#08758d;--ice:#eef7f9;--ink:#0b2136;--soft:#4d6679;--line:#d3e3e9;--amber:#ffb443;--g:clamp(20px,5vw,84px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font:17px/1.6 var(--b);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:var(--d);line-height:1.08;letter-spacing:-.018em;text-wrap:balance}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
-.note{background:#fff;font-size:13px;text-align:center;padding:8px 16px}
-.wrap{width:min(1220px,100% - 40px);margin-inline:auto}
-.dark{background:var(--navy);color:#fff}
-header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-bottom:1px solid #123a57}
-header .wrap{display:flex;align-items:center;gap:28px;height:84px}
-.logo{margin-right:auto;font:800 24px var(--d);color:var(--cyan);text-decoration:none}
-.logo img{width:70px;height:78px;object-fit:cover;display:block}
-nav{display:flex;gap:28px;font-weight:500;font-size:15px}
-nav a{text-decoration:none}
-nav a:hover{color:var(--cyan)}
-.btn{display:inline-block;background:var(--cyan);color:var(--navy);border:0;border-radius:4px;font:600 16px var(--b);padding:13px 22px;text-decoration:none;cursor:pointer}
-.btn:hover{background:#fff}
+body{font:400 17px/1.65 Archivo,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-stretch:122%;font-weight:300;line-height:1.04;letter-spacing:-.028em;text-wrap:balance}
+h2{font-size:clamp(36px,5.2vw,84px)}
+h3{font-size:clamp(26px,2.8vw,42px)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 30px;border:0;border-radius:4px;background:var(--cyan);color:var(--night);font:600 16px Archivo,sans-serif;cursor:pointer;position:relative;overflow:hidden;isolation:isolate}
+.btn::before{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.19,1,.22,1);z-index:-1}
+.btn:hover::before{transform:scaleX(1)}
+.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.btn.line:hover{color:var(--night)}
 
-.hero{padding:76px 0 90px}
-h1{font-size:clamp(42px,5.4vw,78px);font-weight:800;max-width:15em}
-.hero .lead{font-size:20px;max-width:34em;margin-top:22px;color:#c4dce8}
-.pick{display:flex;flex-wrap:wrap;gap:10px;margin:52px 0 30px}
-.pick button{font:600 15px var(--b);color:#fff;background:transparent;border:1px solid #2d5b7a;border-radius:4px;padding:12px 18px;cursor:pointer}
-.pick button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--navy)}
-.rail{position:relative;display:grid;grid-template-columns:repeat(6,1fr);list-style:none}
-.rail::before,.fill{content:"";position:absolute;left:8.33%;top:17px;height:4px;border-radius:4px}
-.rail::before{right:8.33%;background:#1c466379}
-.fill{width:0;background:var(--cyan);transition:width .5s ease,background .3s}
-.rail li{position:relative;z-index:1;text-align:center;padding:0 6px}
-.rail b{display:grid;place-items:center;width:38px;height:38px;margin:0 auto 12px;border-radius:50%;background:var(--deep);border:2px solid #2d5b7a;font:800 15px var(--d);transition:.3s}
-.rail li.done b{background:var(--cyan);border-color:var(--cyan);color:var(--navy)}
-.rail li.bad b{background:var(--amber);border-color:var(--amber);color:var(--navy)}
-.rail span{display:block;font:600 15px/1.3 var(--d)}
-.say{margin-top:34px;background:#fff;color:var(--ink);border-radius:8px;padding:28px 32px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;min-height:150px}
-.say h3{font-size:26px;margin-bottom:8px}
-.say.warn{box-shadow:inset 8px 0 0 var(--amber)}
-.small{font-size:14px;color:#9fbccc;margin-top:14px}
+header{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;gap:36px;padding:14px var(--g);color:#fff;transition:background .4s,transform .5s}
+header.solid{background:rgba(3,26,46,.97)}
+header.away{transform:translateY(-101%)}
+.logo{margin-right:auto;font-weight:700;color:var(--cyan)}
+.logo img{width:66px;height:72px;object-fit:cover}
+header nav{display:flex;gap:32px;font-size:15px;font-weight:500}
+header nav a{background:linear-gradient(var(--cyan),var(--cyan)) 0 100%/0 1px no-repeat;transition:background-size .4s;padding:4px 0}
+header nav a:hover{background-size:100% 1px}
+header .btn{min-height:44px;padding:0 20px;font-size:15px}
+.burger{display:none;background:none;border:0;color:#fff;font:500 15px Archivo,sans-serif;cursor:pointer;padding:10px 0}
 
-section.pad{padding:104px 0}
-h2{font-size:clamp(34px,4.2vw,58px);font-weight:800;max-width:16em}
-.lead{max-width:36em;margin-top:18px;font-size:19px}
-.svc{margin-top:56px;border-top:3px solid var(--navy)}
-.svc article{display:grid;grid-template-columns:1fr 1fr;gap:50px;padding:42px 0;border-bottom:1px solid var(--line)}
-.svc h3{font-size:clamp(28px,3vw,42px)}
-.svc ul{margin:14px 0 0 20px}
-.svc li{margin-bottom:6px}
+.hero{position:relative;min-height:100svh;background:var(--night);color:#fff;overflow:hidden;display:flex;align-items:flex-end}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom 14s ease-out both;translate:var(--mx,0) var(--my,0);scale:1.05;transition:translate .8s ease-out}
+@keyframes zoom{from{transform:scale(1.18)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(1,15,29,.95),rgba(1,15,29,.66) 50%,rgba(1,15,29,.18)),linear-gradient(transparent 55%,rgba(1,15,29,.9))}
+.hin{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:1fr 340px;gap:var(--g);align-items:end;padding:140px var(--g) 56px}
+h1{font-size:clamp(40px,6.6vw,108px)}
+h1 span{display:block;overflow:hidden;padding-bottom:.09em;margin-bottom:-.09em}
+h1 i{display:block;font-style:normal;animation:up 1.2s cubic-bezier(.19,1,.22,1) both}
+h1 span:nth-child(2) i{animation-delay:.12s}h1 span:nth-child(3) i{animation-delay:.24s;color:var(--cyan)}
+@keyframes up{from{transform:translateY(108%)}}
+.hin p{max-width:31em;font-size:19px;margin:28px 0 34px;color:#d3e6ee;animation:fade 1s .6s both}
+.acts{display:flex;gap:14px;flex-wrap:wrap;animation:fade 1s .75s both}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}}
+.live{background:rgba(255,255,255,.96);color:var(--ink);border-radius:8px;padding:24px;animation:fade 1s 1s both;box-shadow:0 40px 70px -30px #000}
+.live b{display:flex;justify-content:space-between;font-weight:600;font-size:15px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.live b em{font-style:normal;color:var(--teal);font-weight:500}
+.live ol{list-style:none}
+.live li{display:flex;align-items:center;gap:12px;padding:9px 0;font-size:15px;color:#93a7b5;transition:color .4s}
+.live li::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid #c3d5dd;flex:none;transition:.4s}
+.live li.on{color:var(--ink)}
+.live li.on::before{background:var(--teal);border-color:var(--teal);box-shadow:inset 0 0 0 3px #fff}
+.live li.now::before{animation:pulse 1.1s infinite}
+@keyframes pulse{50%{transform:scale(1.35)}}
 
-.check{background:var(--paper)}
-.check .grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;margin-top:50px;align-items:start}
-label{display:block;font-weight:600;font-size:15px;margin-bottom:18px}
-input,textarea,select{display:block;width:100%;margin-top:6px;font:400 17px var(--b);padding:12px;border:1px solid #a9c4cf;border-radius:4px;background:#fff;color:var(--ink)}
-.out{display:grid;gap:14px}
-.out div{background:#fff;border-radius:8px;padding:24px 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
-.out strong{display:block;font:800 21px var(--d)}
-.out p{font-size:15px;color:#456173}
-.out b{font:800 clamp(34px,4.6vw,58px)/1 var(--d);color:var(--teal)}
+section{padding:clamp(90px,11vw,160px) var(--g)}
+.statement p{font-stretch:122%;font-weight:300;font-size:clamp(28px,4vw,62px);line-height:1.22;letter-spacing:-.022em;max-width:20em}
+.statement span{transition:color .25s}
+.js .statement span{color:#cddde4}
+.js .statement span.lit{color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:clamp(30px,7vw,110px);margin-top:70px;padding-top:36px;border-top:1px solid var(--line)}
+.facts div b{display:block;font-stretch:122%;font-weight:300;font-size:clamp(40px,4.6vw,70px);line-height:1.1;color:var(--teal)}
+.facts div{color:var(--soft)}
 
-.ask .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
-.ask h2+p{color:#c4dce8}
-.ask label{color:#fff}
-.phone{display:block;margin-top:36px;font:800 clamp(30px,4vw,50px) var(--d);color:var(--cyan);text-decoration:none}
-footer{padding:36px 0;font-size:15px;border-top:1px solid #123a57}
-footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;color:#9fbccc}
+.journey{padding:0;background:var(--navy);color:#fff}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:30px 0}
+.track{display:flex;gap:22px;width:max-content;padding:0 var(--g);will-change:transform}
+.intro{width:min(520px,80vw);align-self:center;padding-right:30px}
+.intro p{margin:22px 0 28px;color:#b9d2de}
+.step{position:relative;width:min(560px,82vw);height:min(62svh,560px);overflow:hidden;border-radius:6px;flex:none}
+.step img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.2s cubic-bezier(.19,1,.22,1),filter .6s}
+.step.on img{transform:scale(1)}
+.step>div{position:absolute;inset:auto 0 0;padding:130px 34px 30px;background:linear-gradient(transparent,rgba(1,15,29,.96) 62%)}
+.step h3{margin-bottom:8px}
+.step p{color:#d3e6ee;max-width:28em}
+.step .n{position:absolute;top:18px;left:22px;font-stretch:122%;font-weight:300;font-size:54px;line-height:1;text-shadow:0 2px 20px #000}
+.step.bad{box-shadow:inset 0 0 0 3px var(--amber)}
+.step.bad::after{content:"";position:absolute;inset:0;border:3px solid var(--amber);border-radius:6px;pointer-events:none}
+.step.bad h3{color:var(--amber)}
+.ticket{margin:0 var(--g);display:flex;align-items:center;gap:22px;padding-top:20px;border-top:1px solid #1c4663}
+.ticket strong{font-weight:600;white-space:nowrap}
+.stamps{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.stamps span{font-size:13px;color:#6f93a8;border-top:4px solid #173f5b;padding-top:8px;transition:.4s}
+.stamps span.on{color:#fff;border-color:var(--cyan)}
+.stamps span.bad{color:var(--amber);border-color:var(--amber)}
 
-@media(max-width:880px){
-nav{display:none}
-.check .grid,.ask .grid,.svc article{grid-template-columns:1fr;gap:28px}
-.hero{padding:44px 0 60px}
-section.pad{padding:70px 0}
-.rail{grid-template-columns:1fr;gap:14px}
-.rail::before,.fill{display:none}
-.rail li{display:flex;align-items:center;gap:14px;text-align:left}
-.rail b{margin:0;flex:none}
-.say{grid-template-columns:1fr;padding:22px}
-.out div{grid-template-columns:1fr}
-header .btn{padding:10px 14px;font-size:14px}
+.stack{background:var(--ice)}
+.stack>h2{max-width:14em;margin-bottom:60px}
+.card{position:sticky;top:100px;display:grid;grid-template-columns:1fr 1fr;min-height:min(72svh,600px);background:#fff;margin-bottom:8vh;box-shadow:0 -20px 50px -30px rgba(3,26,46,.35);transform-origin:center top;overflow:hidden;border-radius:6px}
+.card:nth-of-type(2){top:122px}.card:nth-of-type(3){top:144px}
+.card img{width:100%;height:100%;object-fit:cover;position:absolute}
+.card figure{position:relative;min-height:280px}
+.card>div{padding:clamp(28px,4.4vw,68px);align-self:center}
+.card p{margin:18px 0 26px;color:var(--soft);font-size:18px}
+.card ul{list-style:none}
+.card li{padding:14px 0;border-top:1px solid var(--line)}
+
+.check{display:grid;grid-template-columns:1fr 1fr;gap:var(--g);background:var(--night);color:#fff;align-items:center}
+.check h2{margin-bottom:22px}
+.check>div>p{color:#b9d2de;max-width:32em}
+.slider{margin-top:30px}
+.slider label{display:flex;justify-content:space-between;gap:20px;font-weight:500}
+.slider output{font-weight:600;color:var(--cyan)}
+input[type=range]{width:100%;appearance:none;background:transparent;margin-top:12px;cursor:pointer;height:28px}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,var(--cyan) var(--p,50%),#21506f var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;margin-top:-10px;box-shadow:0 0 0 6px rgba(79,220,240,.25)}
+input[type=range]::-moz-range-track{height:3px;background:#21506f}
+.dial{text-align:center}
+.dial svg{width:min(440px,100%);margin:0 auto;display:block}
+.dial circle{fill:none;stroke-width:14}
+.dial .fg{stroke:var(--cyan);stroke-linecap:round;transition:stroke-dashoffset .6s cubic-bezier(.19,1,.22,1),stroke .4s}
+.dial text{fill:#fff;font-stretch:122%;font-weight:300;font-family:Archivo,sans-serif}
+.pair{display:grid;grid-template-columns:1fr 1fr;margin-top:26px;border-top:1px solid #1c4663}
+.pair div{padding:22px 10px 0;color:#9fbccc;font-size:15px}
+.pair b{display:block;font-stretch:122%;font-weight:300;font-size:clamp(36px,4vw,60px);color:#fff;line-height:1.15}
+
+.careers{position:relative;color:#fff;background:var(--navy) url("https://images.unsplash.com/photo-1653565685001-92267a18233a?w=1900&q=72") center/cover fixed;min-height:70svh;display:flex;align-items:center}
+.careers::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(1,15,29,.95),rgba(1,15,29,.45))}
+.careers>div{position:relative;max-width:620px}
+.careers p{margin:22px 0 30px;font-size:19px;color:#d3e6ee}
+
+.faq{display:grid;grid-template-columns:.7fr 1.3fr;gap:var(--g)}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:28px 0;font-stretch:115%;font-size:clamp(20px,2vw,28px);font-weight:400}
+summary::after{content:"+";color:var(--teal);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding-bottom:28px;color:var(--soft);max-width:36em}
+
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:var(--g);background:var(--navy);color:#fff}
+.phone{display:block;margin:40px 0 8px;font-stretch:122%;font-weight:300;font-size:clamp(30px,4.2vw,62px);color:var(--cyan)}
+.contact p{color:#b9d2de}
+.form label{display:block;margin-bottom:26px;color:#9fbccc;font-size:15px}
+.form input,.form textarea,.form select{display:block;width:100%;background:transparent;border:0;border-bottom:1px solid #2d5b7a;color:#fff;font:300 22px Archivo,sans-serif;padding:10px 0;margin-top:2px}
+.form option{color:var(--ink)}
+.form input:focus,.form textarea:focus,.form select:focus{outline:0;border-bottom-color:var(--cyan)}
+footer{background:var(--night);color:#8fadc0;padding:56px var(--g) 30px;font-size:15px}
+.mark{font-stretch:125%;font-weight:600;font-size:clamp(44px,13.4vw,230px);line-height:1;letter-spacing:-.03em;color:#0b3150;white-space:nowrap}
+.foot{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;border-top:1px solid #15405c;padding-top:24px;margin-top:24px}
+
+.js .rise{opacity:0;transform:translateY(48px);transition:opacity .9s,transform 1.2s cubic-bezier(.19,1,.22,1)}
+.js .rise.in{opacity:1;transform:none}
+
+@media(max-width:920px){
+header nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;gap:0;padding:6px var(--g) 18px}
+header nav a{padding:13px 0;background:none}
+header.open{background:var(--navy);transform:none}
+header.open nav{display:flex}
+header .btn{display:none}
+.burger{display:block}
+.hin,.check,.faq,.contact{grid-template-columns:minmax(0,1fr)}
+.hin>*,.check>*,.faq>*,.contact>*{min-width:0}
+.hero>img{object-position:70% center}
+.journey{height:auto!important;padding:80px 0}
+.pin{position:static;height:auto;padding:0}
+.track{flex-direction:column;width:auto;transform:none!important}
+.intro,.step{width:100%}
+.step{height:460px}
+.step>div{padding:110px 22px 22px}
+.ticket{display:none}
+.card{position:static;grid-template-columns:minmax(0,1fr)}
+.careers{background-attachment:scroll}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fill,.rail b{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
+<script>document.documentElement.className='js'</script>
 </head>
 <body>
-<div class="note">Concept made for Ingenesys Health Solutions by Bello Tech Solutions. This is not the official website.</div>
-<header><div class="wrap">
-<a class="logo" href="#top"><img src="https://media.licdn.com/dms/image/v2/D560BAQGPTEgfJnThRQ/company-logo_100_100/company-logo_100_100/0/1718274322582?e=1799280000&v=beta&t=9GfwGX-tZ9P8z1yeRB2rzQO6wJsp2W_6pv81BqItVes" alt="Ingenesys Health Solutions" onerror="this.replaceWith(document.createTextNode('INGENESYS'))"></a>
-<nav aria-label="Main"><a href="#services">Services</a><a href="#check">Check your numbers</a><a href="#contact">Contact</a></nav>
+<header id="bar">
+<a class="logo" href="#top"><img src="https://media.licdn.com/dms/image/v2/D560BAQGPTEgfJnThRQ/company-logo_100_100/company-logo_100_100/0/1718274322582?e=1799280000&v=beta&t=9GfwGX-tZ9P8z1yeRB2rzQO6wJsp2W_6pv81BqItVes" alt="Ingenesys Health Solutions"></a>
+<nav aria-label="Main"><a href="#journey">How a claim gets paid</a><a href="#services">Services</a><a href="#check">Revenue check</a><a href="#careers">Careers</a><a href="#contact">Contact</a></nav>
 <a class="btn" href="#contact">Talk to us</a>
-</div></header>
+<button class="burger" id="burger" type="button" aria-expanded="false">Menu</button>
+</header>
 
 <main id="top">
-<div class="hero dark"><div class="wrap">
-<h1>Every claim has a path to payment. We look after the whole of it.</h1>
-<p class="lead">Medical billing, medical coding and physician credentialing for healthcare providers, from our team in Bangalore.</p>
-<div class="pick" role="group" aria-label="Choose an example claim">
-<button type="button" data-s="ok" aria-pressed="true">Follow a clean claim</button>
-<button type="button" data-s="code" aria-pressed="false">A coding mistake</button>
-<button type="button" data-s="cred" aria-pressed="false">A provider not yet credentialed</button>
-</div>
-<div style="position:relative">
-<ol class="rail" id="rail">
-<li><b>1</b><span>Credentialing</span></li>
-<li><b>2</b><span>Patient visit</span></li>
-<li><b>3</b><span>Coding</span></li>
-<li><b>4</b><span>Claim sent</span></li>
-<li><b>5</b><span>Payer decides</span></li>
-<li><b>6</b><span>Payment</span></li>
-</ol>
-<i class="fill" id="fill"></i>
-</div>
-<div class="say" id="say" aria-live="polite">
-<div><h3 id="st"></h3><p id="sx"></p></div>
-<button class="btn" id="next" type="button">Next step</button>
-</div>
-<p class="small">A simplified example to show how the steps connect. Real payer rules differ.</p>
-</div></div>
-
-<section class="pad" id="services"><div class="wrap">
-<h2>Three jobs that decide whether you get paid.</h2>
-<div class="svc">
-<article><h3>Physician credentialing</h3><div><p>Payers need to know a provider before they pay for that provider's work.</p><ul><li>Applications and supporting documents</li><li>Enrolment with payers</li><li>Keeping renewals from slipping</li></ul></div></article>
-<article><h3>Medical coding</h3><div><p>The record of the visit becomes the codes a payer reads.</p><ul><li>Diagnosis and procedure coding</li><li>Questions back to the provider when notes are unclear</li><li>Checks before anything is submitted</li></ul></div></article>
-<article><h3>Medical billing</h3><div><p>Claims go out, answers come back, and someone has to chase them.</p><ul><li>Claim preparation and submission</li><li>Payment posting</li><li>Denial follow-up and resubmission</li></ul></div></article>
-</div>
-</div></section>
-
-<section class="pad check" id="check"><div class="wrap">
-<h2>See where your own revenue is waiting.</h2>
-<p class="lead">Type last month's figures from your billing system. No patient details are needed, and nothing leaves this page.</p>
-<div class="grid">
-<form onsubmit="return false">
-<label>Claims submitted<input id="sub" type="number" min="0" value="800" inputmode="numeric"></label>
-<label>Claims denied or rejected<input id="den" type="number" min="0" value="64" inputmode="numeric"></label>
-<label>Money still owed to you<input id="ar" type="number" min="0" value="180000" inputmode="numeric"></label>
-<label>Total charges in the last 90 days<input id="chg" type="number" min="0" value="405000" inputmode="numeric"></label>
-<p style="font-size:14px">The starting figures are only an example.</p>
-</form>
-<div class="out" aria-live="polite">
-<div><section><strong>Denial rate</strong><p>Share of submitted claims that came back.</p></section><b id="r1"></b></div>
-<div><section><strong>Claims to rework</strong><p>Over a year, if each month looks like this one.</p></section><b id="r2"></b></div>
-<div><section><strong>Days in accounts receivable</strong><p>Money owed divided by average daily charges.</p></section><b id="r3"></b></div>
-</div>
-</div>
-</div></section>
-
-<section class="pad ask dark" id="contact"><div class="wrap grid">
+<div class="hero" id="hero">
+<img src="https://images.unsplash.com/photo-1758691462863-9e1b8a863140?w=2000&q=80" alt="A doctor in consultation with a patient">
+<div class="hin">
 <div>
-<h2>Ask us to look at one problem.</h2>
-<p class="lead">Start with the thing that is costing you most. A short note is enough.</p>
-<a class="phone" href="tel:+919037655006">+91 90376 55006</a>
-<p style="color:#9fbccc">720, Bangalore 560076, Karnataka, India</p>
+<h1><span><i>You look after</i></span><span><i>the patient.</i></span><span><i>We chase the claim.</i></span></h1>
+<p>Medical billing, medical coding and physician credentialing for healthcare providers, run from Bangalore.</p>
+<div class="acts"><a class="btn" href="#journey">Follow a claim</a><a class="btn line" href="#check">Check your revenue</a></div>
 </div>
-<form onsubmit="return false">
+<aside class="live" aria-label="Example claim progress">
+<b>Example claim <em id="state">Starting</em></b>
+<ol id="live"><li>Provider enrolled</li><li>Visit recorded</li><li>Visit coded</li><li>Claim submitted</li><li>Payer accepted</li><li>Payment posted</li></ol>
+</aside>
+</div>
+</div>
+
+<section class="statement">
+<p id="say">Every unpaid claim is work your team has already done. Ingenesys takes care of the steps between the visit and the payment, so that work turns into money you can use.</p>
+<div class="facts">
+<div class="rise"><b>2000</b>Founded</div>
+<div class="rise"><b>51 to 200</b>People in the company</div>
+<div class="rise"><b>Bangalore</b>Where we work from</div>
+</div>
+</section>
+
+<section class="journey" id="journey">
+<div class="pin">
+<div class="track" id="track">
+<div class="intro"><h2>Keep scrolling. Follow one claim.</h2><p>Six steps stand between a patient visit and your payment. See what happens when one of them slips.</p><button class="btn line" id="toggle" type="button" aria-pressed="false">Show a claim with a mistake</button></div>
+<article class="step"><img src="https://images.unsplash.com/photo-1758691462814-485c3672e447?w=1100&q=75" alt=""><span class="n">1</span><div><h3>Credentialing</h3><p>The provider is enrolled with the payer before the first visit.</p></div></article>
+<article class="step"><img src="https://images.unsplash.com/photo-1638202993928-7267aad84c31?w=1100&q=75" alt=""><span class="n">2</span><div><h3>Patient visit</h3><p>Care is given and written down. These notes drive everything after.</p></div></article>
+<article class="step" data-t="A code that does not match" data-p="The claim looks complete, so nobody notices. The mistake travels with it."><img src="https://images.unsplash.com/photo-1758691462848-ba1e929da259?w=1100&q=75" alt=""><span class="n">3</span><div><h3>Coding</h3><p>The notes become diagnosis and procedure codes, checked before they leave.</p></div></article>
+<article class="step"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1100&q=75" alt=""><span class="n">4</span><div><h3>Submission</h3><p>A complete claim goes to the payer and is tracked from that moment.</p></div></article>
+<article class="step" data-t="Denied" data-p="The claim comes back. It has to be found, fixed, sent again and followed while the clock runs."><img src="https://images.unsplash.com/photo-1758691462860-b1b9532c7394?w=1100&q=75" alt=""><span class="n">5</span><div><h3>Payer decision</h3><p>The payer checks the claim. Anything questioned is followed up.</p></div></article>
+<article class="step" data-t="Paid, but late" data-p="The money arrives after an extra round trip. A check before sending would have avoided it."><img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=1100&q=75" alt=""><span class="n">6</span><div><h3>Payment</h3><p>The money is posted against the visit and the claim is closed.</p></div></article>
+</div>
+<div class="ticket"><strong>Claim status</strong><div class="stamps" id="stamps"><span>Enrolled</span><span>Seen</span><span>Coded</span><span>Sent</span><span>Decided</span><span>Paid</span></div></div>
+</div>
+</section>
+
+<section class="stack" id="services">
+<h2 class="rise">Three services that decide whether you get paid.</h2>
+<article class="card"><figure><img loading="lazy" src="https://images.unsplash.com/photo-1758691462651-611d730c5272?w=1100&q=75" alt="A doctor seated at her desk"></figure><div><h3>Physician credentialing</h3><p>A payer has to know a provider before it pays for that provider's work.</p><ul><li>Applications and supporting documents</li><li>Enrolment with payers</li><li>Renewals watched so none slip</li></ul></div></article>
+<article class="card"><figure><img loading="lazy" src="https://images.unsplash.com/photo-1758691461990-03b49d969495?w=1100&q=75" alt="A doctor writing patient notes"></figure><div><h3>Medical coding</h3><p>The record of a visit becomes the language a payer reads.</p><ul><li>Diagnosis and procedure coding</li><li>Questions back to the provider when notes are unclear</li><li>Checks before anything is submitted</li></ul></div></article>
+<article class="card"><figure><img loading="lazy" src="https://images.unsplash.com/photo-1675270569397-4028ce761a67?w=1100&q=75" alt="A woman working at a desk"></figure><div><h3>Medical billing</h3><p>Claims go out, answers come back, and someone has to chase them.</p><ul><li>Claim preparation and submission</li><li>Payment posting</li><li>Denial follow-up and resubmission</li></ul></div></article>
+</section>
+
+<section class="check" id="check">
+<div>
+<h2>How much of your work is waiting to be paid?</h2>
+<p>Move the sliders to match last month. No patient details are needed and nothing leaves this page.</p>
+<div class="slider"><label for="sub">Claims submitted <output id="osub"></output></label><input type="range" id="sub" min="100" max="5000" step="50" value="800"></div>
+<div class="slider"><label for="den">Claims denied or rejected <output id="oden"></output></label><input type="range" id="den" min="0" max="600" step="2" value="64"></div>
+<div class="slider"><label for="val">Average value of a claim <output id="oval"></output></label><input type="range" id="val" min="20" max="2000" step="10" value="150"></div>
+</div>
+<div class="dial" aria-live="polite">
+<svg viewBox="0 0 320 320" role="img" aria-label="Denial rate"><circle cx="160" cy="160" r="140" stroke="#143c5a"/><circle class="fg" id="arc" cx="160" cy="160" r="140" transform="rotate(-90 160 160)" stroke-dasharray="879.6" stroke-dashoffset="879.6"/><text x="160" y="172" text-anchor="middle" font-size="62" id="rate">0%</text><text x="160" y="208" text-anchor="middle" font-size="15">of claims came back</text></svg>
+<div class="pair"><div><b id="held">0</b>held up in denied claims last month</div><div><b id="year">0</b>claims to rework in a year at this pace</div></div>
+</div>
+</section>
+
+<section class="careers" id="careers"><div class="rise"><h2>Certified coders, come and work with us.</h2><p>We look for coders holding CPC, CCS or COC, including people with nephrology experience across dialysis and hospital inpatient work.</p><a class="btn" href="https://www.linkedin.com/company/ingenesys-health-solutions/" target="_blank" rel="noopener">Message us on LinkedIn</a></div></section>
+
+<section class="faq">
+<h2>Common questions</h2>
+<div>
+<details><summary>What does Ingenesys do?</summary><p>Healthcare revenue cycle management: medical billing, medical coding and physician credentialing, supported by technology and AI.</p></details>
+<details><summary>Do we have to hand over everything?</summary><p>Tell us which step is hurting. We can talk about that one first.</p></details>
+<details><summary>Should we send patient records to ask a question?</summary><p>No. Please leave patient details out of your first message.</p></details>
+<details><summary>Where is the company?</summary><p>Bangalore, Karnataka, India.</p></details>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="rise"><h2>Tell us where the money is getting stuck.</h2><a class="phone" href="tel:+919037655006">+91 90376 55006</a><p>720, Bangalore 560076, Karnataka, India</p></div>
+<form class="form" onsubmit="return false">
 <label>What do you need help with?<select id="need"><option>Medical billing</option><option>Medical coding</option><option>Physician credentialing</option><option>Denials and follow-up</option></select></label>
-<label>Your practice or organisation<input id="org" maxlength="80"></label>
-<label>What is going wrong?<textarea id="why" rows="4" maxlength="500"></textarea></label>
+<label>Your practice or organisation<input id="org" maxlength="80" autocomplete="organization"></label>
+<label>What is going wrong?<textarea id="why" rows="3" maxlength="500"></textarea></label>
 <button class="btn" id="copy" type="button">Copy my note</button>
-<p class="small" id="cs">Copy the note, then send it to us by message or read it out on a call. Please leave out patient details.</p>
+<p id="cs" style="margin-top:14px;font-size:14px">Then send it to us by message, or read it out when you call.</p>
 </form>
-</div></section>
+</section>
 </main>
-<footer class="dark"><div class="wrap"><span>Ingenesys Health Solutions, Bangalore</span><span>Concept by Bello Tech Solutions</span></div></footer>
+
+<footer>
+<div class="mark" aria-hidden="true">INGENESYS</div>
+<div class="foot"><span>Ingenesys Health Solutions, Bangalore</span><span>Concept made for Ingenesys by Bello Tech Solutions. This is not the official website.</span></div>
+</footer>
 
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const S={
-ok:[[0,'The provider is enrolled','Credentialing is done before the first visit, so the payer recognises the provider.'],[1,'The patient is seen','The visit is recorded. These notes drive everything that follows.'],[2,'The visit is coded','Coders turn the notes into diagnosis and procedure codes, then check them.'],[3,'The claim goes out','A complete claim is sent to the payer and tracked.'],[4,'The payer accepts it','The claim passes the payer\'s checks.'],[5,'Payment is posted','The money is recorded against the visit and the claim is closed.']],
-code:[[0,'The provider is enrolled','So far, so good.'],[1,'The patient is seen','The visit is recorded.'],[2,'A code does not match the notes','Nobody notices yet. The claim looks complete.',1],[3,'The claim goes out','It carries the mistake with it.'],[4,'The payer denies it','The claim comes back and the clock keeps running.',1],[2,'Corrected and sent again','The code is fixed against the notes, the claim is resubmitted and followed until paid. A check before sending would have saved the round trip.']],
-cred:[[0,'Enrolment is not finished','The provider starts work before the payer has approved them.',1],[1,'Patients are still seen','The work is real and recorded.'],[2,'The visit is coded','Coding can be perfect.'],[3,'The claim goes out','It is sent like any other.'],[4,'The payer refuses it','The payer does not yet recognise the provider.',1],[0,'Back to the start','Enrolment has to be completed, and whether earlier visits can be billed depends on the payer\'s rules.',1]]};
-let key='ok', i=0;
-function draw(){
-  const steps=S[key], [at,t,x,bad]=steps[i];
-  const badSet=new Set(steps.slice(0,i+1).filter(s=>s[3]).map(s=>s[0]));
-  const far=Math.max(...steps.slice(0,i+1).map(s=>s[0]));
-  $$('#rail li').forEach((li,n)=>{li.className=badSet.has(n)&&!(key==='code'&&i===5)?'bad':(n<=far?'done':'')});
-  $('#fill').style.width=(at*16.666)+'%';
-  $('#fill').style.background=bad?'var(--amber)':'var(--cyan)';
-  $('#st').textContent=t; $('#sx').textContent=x;
-  $('#say').classList.toggle('warn',!!bad);
-  $('#next').textContent=i===steps.length-1?'Start again':'Next step';
-}
-$('#next').onclick=()=>{i=(i+1)%S[key].length;draw()};
-$$('.pick button').forEach(b=>b.onclick=()=>{key=b.dataset.s;i=0;$$('.pick button').forEach(o=>o.setAttribute('aria-pressed',o===b));draw()});
-draw();
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=x=>Math.min(Math.max(x,0),1);
 
-const n=id=>Math.max(+$(id).value||0,0);
-function calc(){
-  const sub=n('#sub'),den=Math.min(n('#den'),sub),ar=n('#ar'),chg=n('#chg');
-  $('#r1').textContent=sub?(den/sub*100).toFixed(1)+'%':'–';
-  $('#r2').textContent=Math.round(den*12).toLocaleString('en');
-  $('#r3').textContent=chg?Math.round(ar/(chg/90)):'–';
+const live=$$('#live li'), names=['Enrolled','Recorded','Coded','Submitted','Accepted','Paid']; let k=0;
+function tickLive(){live.forEach((l,j)=>{l.classList.toggle('on',j<=k);l.classList.toggle('now',j===k&&k<5)});$('#state').textContent=names[k];k=k===5?0:k+1;setTimeout(tickLive,k===0?3200:1100)}
+if(still){live.forEach(l=>l.classList.add('on'));$('#state').textContent='Paid'}else setTimeout(tickLive,1300);
+const hero=$('#hero');
+hero.addEventListener('pointermove',e=>{if(still||e.pointerType!=='mouse')return;hero.style.setProperty('--mx',(e.clientX/innerWidth-.5)*-18+'px');hero.style.setProperty('--my',(e.clientY/innerHeight-.5)*-14+'px')});
+
+const say=$('#say'); say.innerHTML=say.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' '); const words=$$('#say span');
+const J=$('#journey'), T=$('#track'), steps=$$('.step'), stamps=$$('#stamps span'), cards=$$('.card');
+let wrong=false, far=0;
+steps.forEach(s=>{s.h=s.querySelector('h3').textContent;s.t=s.querySelector('p').textContent});
+const wide=()=>matchMedia('(min-width:921px)').matches;
+function size(){J.style.height=wide()?(T.scrollWidth-innerWidth+innerHeight*1.15)+'px':'auto'}
+function paint(){
+  steps.forEach((s,j)=>{const bad=wrong&&s.dataset.t;s.querySelector('h3').textContent=bad?s.dataset.t:s.h;s.querySelector('p').textContent=bad?s.dataset.p:s.t;s.classList.toggle('bad',!!bad&&j<5)});
+  stamps.forEach((s,j)=>{s.className=j<=far?(wrong&&(j===2||j===4)?'bad':'on'):''});
 }
-['#sub','#den','#ar','#chg'].forEach(id=>$(id).addEventListener('input',calc)); calc();
+let last=0;
+function frame(){
+  const h=innerHeight, y=scrollY, bar=$('#bar');
+  bar.classList.toggle('solid',y>30);
+  const jr=J.getBoundingClientRect();
+  bar.classList.toggle('away',!bar.classList.contains('open')&&wide()&&jr.top<=0&&jr.bottom>=h);
+  const r=say.getBoundingClientRect(), lit=Math.round(clamp((h*.85-r.top)/(r.height+h*.28))*words.length);
+  words.forEach((w,j)=>w.classList.toggle('lit',j<lit));
+  if(wide()){
+    const p=clamp(-jr.top/(jr.height-h)); T.style.transform=`translateX(${-p*(T.scrollWidth-innerWidth)}px)`;
+  }
+  let f=-1; steps.forEach((s,j)=>{const b=s.getBoundingClientRect(), on=wide()?b.left<innerWidth*.62:b.top<h*.7; s.classList.toggle('on',on); if(on)f=j});
+  if(wide()&&-jr.top>=jr.height-h-4)f=5;
+  if(f!==far){far=f;paint()}
+  cards.forEach((c,j)=>{const n=cards[j+1]; let d=0; if(n&&wide()){d=clamp((c.getBoundingClientRect().top+c.offsetHeight-n.getBoundingClientRect().top)/c.offsetHeight)} c.style.transform=`scale(${1-d*.06})`});
+}
+$('#toggle').onclick=e=>{wrong=!wrong;e.currentTarget.setAttribute('aria-pressed',wrong);e.currentTarget.textContent=wrong?'Show a clean claim':'Show a claim with a mistake';paint()};
+let wait=false;
+addEventListener('scroll',()=>{if(!wait){wait=true;requestAnimationFrame(()=>{frame();wait=false})}},{passive:true});
+addEventListener('resize',()=>{size();frame()}); addEventListener('load',()=>{size();frame()});
+document.fonts&&document.fonts.ready.then(()=>{size();frame()});
+size(); paint(); frame();
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rise').forEach(el=>io.observe(el));
+$('#burger').onclick=()=>{const o=$('#bar').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+$$('header nav a').forEach(a=>a.onclick=()=>$('#bar').classList.remove('open'));
+
+const num=x=>Math.round(x).toLocaleString('en');
+function calc(){
+  const sub=+$('#sub').value, den=Math.min(+$('#den').value,sub), val=+$('#val').value, rate=den/sub;
+  $$('input[type=range]').forEach(i=>i.style.setProperty('--p',(i.value-i.min)/(i.max-i.min)*100+'%'));
+  $('#osub').textContent=num(sub); $('#oden').textContent=num(den); $('#oval').textContent='$'+num(val);
+  $('#rate').textContent=(rate*100).toFixed(1)+'%';
+  $('#arc').style.strokeDashoffset=879.6*(1-Math.min(rate,1));
+  $('#held').textContent='$'+num(den*val); $('#year').textContent=num(den*12);
+}
+['#sub','#den','#val'].forEach(i=>$(i).addEventListener('input',calc)); calc();
 
 $('#copy').onclick=async()=>{
   const note=`Help needed: ${$('#need').value}\nFrom: ${$('#org').value.trim()||'-'}\n${$('#why').value.trim()}`;
   try{await navigator.clipboard.writeText(note);$('#cs').textContent='Note copied. Send it to us by message, or read it out when you call.'}
-  catch{$('#why').value=note;$('#why').select();$('#cs').textContent='Your note is selected. Copy it from the box above.'}
+  catch{$('#why').value=note;$('#why').select();$('#cs').textContent='Your note is selected in the box above. Copy it from there.'}
 };
 </script>
 </body>
