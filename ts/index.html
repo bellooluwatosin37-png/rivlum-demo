@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Talent Seed concept: recruitment support for New Zealand SMEs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#ff861c;--red:#ee3a12;--plum:#560f7e;--navy:#16215a;--ink:#171526;--mist:#f3f2f8;--line:#dcd9e8;--ok:#0e7a4f;
+--d:'Bricolage Grotesque',system-ui,sans-serif;--b:'Instrument Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.6 var(--b);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--d);line-height:1.02;letter-spacing:-.022em;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.note{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:8px 16px}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:28px;height:74px}
+.logo{display:flex;align-items:center;margin-right:auto;text-decoration:none;font:800 26px var(--d);color:var(--red)}
+.logo img{width:96px;height:96px;object-fit:contain;margin:-11px 0}
+nav{display:flex;gap:26px;font-weight:500;font-size:15px}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-block;border:0;border-radius:6px;background:var(--navy);color:#fff;font:600 16px var(--b);padding:13px 22px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--plum)}
+.btn.light{background:#fff;color:var(--navy)}
+.btn.light:hover{background:var(--mist)}
+
+.hero{background:linear-gradient(112deg,var(--orange) 0%,var(--red) 46%,var(--plum) 100%);color:#fff;padding:72px 0 84px}
+.hero .wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+h1{font-size:clamp(46px,6.4vw,94px);font-weight:800}
+.hero p{font-size:19px;max-width:30em;margin:26px 0 32px}
+.acts{display:flex;gap:14px;flex-wrap:wrap}
+.ghost{border:2px solid #fff;background:transparent}
+.ghost:hover{background:rgba(255,255,255,.14)}
+
+.compare{position:relative;background:#fff;color:var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(30,0,40,.6)}
+.stack{display:grid}
+.layer{grid-area:1/1;padding:34px 34px 30px;min-height:430px}
+.layer.after{background:#fff;clip-path:inset(0 0 0 100%);transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+.compare.on .after{clip-path:inset(0)}
+.layer.before{background:#e9e8ee;color:#57546a}
+.layer h3{font-size:31px;margin-bottom:14px}
+.layer ul{margin:12px 0 0 18px}
+.tag{font-weight:600;font-size:14px;margin-bottom:22px;display:flex;justify-content:space-between}
+.after .tag{color:var(--ok)}
+.pick{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.pick button{font:600 15px var(--b);padding:19px 10px;border:0;background:#fff;color:var(--ink);cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--navy);color:#fff}
+
+section.pad{padding:104px 0}
+h2{font-size:clamp(36px,4.6vw,66px);font-weight:800}
+.lead{max-width:36em;margin-top:20px;font-size:19px}
+.studio{background:var(--ink);color:#fff}
+.studio .grid{display:grid;grid-template-columns:330px minmax(0,1fr) 270px;gap:34px;margin-top:52px;align-items:start}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 16px}
+input,textarea{display:block;width:100%;margin-top:6px;font:400 16px var(--b);padding:11px 12px;border-radius:6px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+textarea{min-height:82px;resize:vertical}
+.ad{background:#fff;color:var(--ink);border-radius:12px;padding:40px;min-height:640px}
+.ad h3{font-size:clamp(28px,3vw,40px);margin-bottom:20px;overflow-wrap:anywhere}
+.ad h4{font:700 20px var(--d);margin:24px 0 8px}
+.ad p,.ad li{overflow-wrap:anywhere}
+.ad ul{margin-left:20px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.facts span{background:var(--mist);border-radius:4px;padding:6px 11px;font-size:14px;font-weight:600}
+.score{font:800 76px/1 var(--d)}
+.score small{font-size:28px;color:#b8b4d2}
+.meter{height:10px;background:#37334f;border-radius:99px;overflow:hidden;margin:14px 0 20px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--red));transition:width .35s}
+.checks{list-style:none;font-size:15px}
+.checks li{position:relative;padding:9px 0 9px 28px;border-top:1px solid #37334f;color:#b8b4d2}
+.checks li::before{content:"";position:absolute;left:2px;top:15px;width:12px;height:12px;border:2px solid #6f6a8e;border-radius:50%}
+.checks li.on{color:#fff}
+.checks li.on::before{background:#35d399;border-color:#35d399}
+.small{font-size:13px;color:#b8b4d2;margin:14px 0}
+
+.fee .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;margin-top:52px;align-items:center}
+input[type=range]{padding:0;border:0;accent-color:var(--red);margin-top:10px}
+.money{display:grid;grid-template-columns:1fr 1fr;border-top:4px solid var(--ink)}
+.money div{padding:26px 20px 0 0;min-width:0}
+.money b{display:block;font:800 clamp(38px,6vw,88px)/1 var(--d);letter-spacing:-.03em;margin:8px 0 12px}
+.money div+div{padding-left:26px;border-left:1px solid var(--line)}
+.money div+div b{color:var(--red)}
+
+.plan{background:var(--mist)}
+.modes{display:flex;gap:0;margin:44px 0 26px;flex-wrap:wrap}
+.modes button{font:600 16px var(--b);padding:15px 24px;background:#fff;border:1px solid var(--navy);color:var(--navy);cursor:pointer}
+.modes button:first-child{border-radius:6px 0 0 6px}
+.modes button:last-child{border-radius:0 6px 6px 0}
+.modes button[aria-pressed=true]{background:var(--navy);color:#fff}
+.plan .grid{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:start}
+.svc{border-top:1px solid #c6c2da}
+.svc label{display:flex;gap:16px;align-items:flex-start;margin:0;padding:20px 4px;border-bottom:1px solid #c6c2da;font:700 23px/1.25 var(--d);cursor:pointer}
+.svc span{display:block;font:400 16px/1.5 var(--b);margin-top:4px;color:#48455c}
+.svc input{width:22px;height:22px;margin:3px 0 0;flex:none;accent-color:var(--red)}
+.brief{position:sticky;top:96px;background:var(--navy);color:#fff;border-radius:12px;padding:30px}
+.brief h3{font-size:30px;margin-bottom:16px}
+.brief ul{margin:0 0 22px 18px;min-height:56px}
+
+.story .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px}
+.face{width:132px;height:132px;border-radius:50%;object-fit:cover;margin-top:30px}
+.time{list-style:none;border-left:3px solid var(--line)}
+.time li{position:relative;padding:0 0 38px 30px}
+.time li::before{content:"";position:absolute;left:-9px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--red)}
+.time h3{font-size:27px;margin-bottom:6px}
+
+.end{background:linear-gradient(112deg,var(--plum),var(--red) 70%,var(--orange));color:#fff;padding:96px 0}
+.end .acts{margin-top:34px}
+footer{padding:34px 0;font-size:15px}
+footer .wrap{display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between}
+
+@media(max-width:1080px){
+.hero .wrap,.fee .grid,.plan .grid,.story .grid{grid-template-columns:1fr}
+.studio .grid{grid-template-columns:1fr 1fr}
+.studio .side{grid-column:1/-1}
+.brief{position:static}
+}
+@media(max-width:700px){
+nav{display:none}
+.hero{padding:48px 0 56px}
+section.pad{padding:70px 0}
+.studio .grid{grid-template-columns:1fr}
+.ad{padding:24px;min-height:0}
+.layer{padding:22px}
+.layer h3{font-size:25px}
+.money{grid-template-columns:1fr}
+.money div+div{border-left:0;border-top:1px solid var(--line);padding-left:0;margin-top:22px}
+.modes button{width:100%;border-radius:6px!important}
+header .btn{padding:10px 14px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.meter i{transition:none}}
+</style>
+</head>
+<body>
+<div class="note">Concept made for Talent Seed by Bello Tech Solutions. This is not the official website.</div>
+<header><div class="wrap">
+<a class="logo" href="#top"><img src="https://media.licdn.com/dms/image/v2/C510BAQH6scvtVj8TCw/company-logo_100_100/company-logo_100_100/0/1630571516798/talent_seed_logo?e=1799280000&v=beta&t=g_hW_UWbC1Hm5mbM2x7uzqhATFzXm5iJHbicckQ9gTU" alt="Talent Seed" onerror="this.replaceWith(document.createTextNode('talentseed'))"></a>
+<nav aria-label="Main"><a href="#studio">Build a job ad</a><a href="#fee">Fee check</a><a href="#support">Support</a><a href="#tania">Tania</a></nav>
+<a class="btn" href="#support">Get support</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<div>
+<h1>Hire better people at a fraction of the cost.</h1>
+<p>Talent Seed is not an agency. You get the tools and advice to hire for yourself, or someone to run the process with you, with no placement fees.</p>
+<div class="acts"><a class="btn light" href="#studio">Build a better job ad</a><a class="btn ghost" href="#fee">Check what a fee costs</a></div>
+</div>
+<div class="compare" id="compare">
+<div class="stack">
+<div class="layer before">
+<div class="tag"><span>The usual advert</span></div>
+<h3>WE'RE HIRING!!!</h3>
+<p>Our company is seeking a Warehouse Coordinator.</p>
+<p style="margin-top:12px">The successful applicant must:</p>
+<ul><li>Have proven experience</li><li>Be a self-starter</li><li>Work well under pressure</li><li>Be a team player</li><li>Have excellent communication</li><li>Be flexible</li><li>Have attention to detail</li></ul>
+<p style="margin-top:14px">Apply now.</p>
+</div>
+<div class="layer after" aria-label="Candidate-centred advert">
+<div class="tag"><span>Written for the candidate</span></div>
+<h3>Run a warehouse that actually works, and be home for dinner</h3>
+<p>You'll decide where stock lives, keep dispatch on time and help a small crew do their best work.</p>
+<ul><li>Day shifts, Monday to Friday</li><li>A clear say in how things are done</li><li>Training on our systems from week one</li></ul>
+<p style="margin-top:14px">Send us a few lines about yourself. We reply to everyone.</p>
+</div>
+</div>
+<div class="pick" role="group" aria-label="Compare two example adverts">
+<button type="button" data-v="0" aria-pressed="true">The usual advert</button>
+<button type="button" data-v="1" aria-pressed="false">The same job, rewritten</button>
+</div>
+</div>
+</div></div>
+
+<section class="pad studio" id="studio"><div class="wrap">
+<h2>Write the advert you would reply to.</h2>
+<p class="lead">Change any field and watch the advert rewrite itself. The checklist shows what a candidate still cannot see.</p>
+<div class="grid">
+<form id="f" onsubmit="return false">
+<label>Job title<input name="role" value="Warehouse Coordinator" maxlength="60"></label>
+<label>Where<input name="place" value="Auckland" maxlength="50"></label>
+<label>Why someone would want it<input name="hook" value="run a warehouse that actually works" maxlength="80"></label>
+<label>What you'll do (one per line)<textarea name="do">Decide where stock lives
+Keep dispatch on time
+Help a small crew do good work</textarea></label>
+<label>What you'll get (one per line)<textarea name="get">A clear say in how things are done
+Training on our systems from week one</textarea></label>
+<label>What you need (one per line)<textarea name="need">Stock or dispatch experience
+You like things tidy and on time</textarea></label>
+<label>Pay or pay range<input name="pay" placeholder="For example: $60,000 to $68,000" maxlength="50"></label>
+<label>Hours and flexibility<input name="hours" placeholder="For example: Monday to Friday, 7 to 4" maxlength="60"></label>
+<label>What happens after they apply<input name="next" placeholder="For example: we reply within 5 working days" maxlength="90"></label>
+</form>
+<article class="ad" id="ad" aria-live="polite"></article>
+<div class="side">
+<div class="score"><span id="n">0</span><small> of 8</small></div>
+<div class="meter"><i id="m"></i></div>
+<ul class="checks" id="checks"></ul>
+<p class="small">A plain writing checklist. It cannot predict how many people will apply.</p>
+<button class="btn light" id="copy" type="button">Copy advert</button>
+</div>
+</div>
+</div></section>
+
+<section class="pad fee" id="fee"><div class="wrap">
+<h2>What would a placement fee cost you on this hire?</h2>
+<p class="lead">Put in the salary and the percentage an agency has quoted you. The sum uses only your numbers.</p>
+<div class="grid">
+<div>
+<label>Yearly salary ($)<input id="sal" type="number" min="0" step="1000" value="65000" inputmode="numeric"></label>
+<label>Quoted agency fee: <output id="pctv">15</output>%<input id="pct" type="range" min="5" max="30" value="15"></label>
+<label>Hires like this each year<input id="hires" type="number" min="1" max="100" value="3" inputmode="numeric"></label>
+</div>
+<div class="money" aria-live="polite">
+<div>Agency fee for one hire<b id="one">$0</b>On the salary and percentage you entered.</div>
+<div>Agency fees in a year<b id="year">$0</b>Talent Seed takes no placement fee. Its support is quoted separately.</div>
+</div>
+</div>
+</div></section>
+
+<section class="pad plan" id="support"><div class="wrap">
+<h2>Take only the help you need.</h2>
+<div class="modes" role="group" aria-label="How you want to work">
+<button type="button" aria-pressed="true" data-m="Help me hire for myself">Help me hire for myself</button>
+<button type="button" aria-pressed="false" data-m="Do it with me or for me">Do it with me or for me</button>
+<button type="button" aria-pressed="false" data-m="Fix our whole process">Fix our whole process</button>
+</div>
+<div class="grid">
+<div class="svc" id="svc">
+<label><input type="checkbox" value="Recruitment processes and documents" checked><div>Processes and documents<span>Best practice steps, tools and paperwork set up for your business.</span></div></label>
+<label><input type="checkbox" value="Interview training"><div>Interview training<span>Workshops or e-learning for the people who interview.</span></div></label>
+<label><input type="checkbox" value="Coaching in interviews"><div>Coaching in the room<span>Tania sits in on interviews and gives independent advice.</span></div></label>
+<label><input type="checkbox" value="Choosing tools and applicant tracking"><div>Tools and applicant tracking<span>Recommendations that suit your size and need.</span></div></label>
+<label><input type="checkbox" value="Building in-house capability"><div>In-house capability<span>Your own team learns to recruit well.</span></div></label>
+<label><input type="checkbox" value="CV screening, phone screens or reference checks"><div>Remote recruiter support<span>CV sorting, phone screens and reference checks.</span></div></label>
+</div>
+<aside class="brief">
+<h3>Your request</h3>
+<p id="mode" style="margin-bottom:10px"></p>
+<ul id="list"></ul>
+<label>Your name and business<input id="who" placeholder="Sam, Example Joinery" maxlength="80"></label>
+<a class="btn light" id="send" href="mailto:tania@talentseed.co.nz">Email this to Tania</a>
+<p class="small">Opens your own email app. This page stores nothing.</p>
+</aside>
+</div>
+</div></section>
+
+<section class="pad story" id="tania"><div class="wrap grid">
+<div>
+<h2>25 years of hiring, now on your side of the table.</h2>
+<p class="lead">Tania Howard started Talent Seed after seeing businesses make poor hiring decisions and pay for them.</p>
+<img class="face" src="https://media.licdn.com/dms/image/v2/D5603AQEdjvWnY2wcaw/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1694257553335?e=1799280000&v=beta&t=2-TBZ8hxUsVdM6esZCTesSyuIk9ne84BOrvc54Y7MXY" alt="Tania Howard" onerror="this.remove()">
+</div>
+<ul class="time">
+<li><h3>Built an in-house recruitment team</h3>As Recruitment Manager in 2002 to 2003, she moved 70% of agency work in-house.</li>
+<li><h3>Telecom New Zealand and TeleTech</h3>Frontline and international recruitment leadership, and career management.</li>
+<li><h3>Founded Talent Seed in 2010</h3>Recruitment support for business owners, from Auckland and Christchurch, nationwide.</li>
+<li><h3>Hiring for national elections</h3>Recruitment and Rostering Manager at the NZ Electoral Commission for the 2020, 2023 and 2026 elections.</li>
+</ul>
+</div></section>
+
+<div class="end"><div class="wrap">
+<h2>Tell Tania who you need to hire.</h2>
+<div class="acts"><a class="btn light" href="mailto:tania@talentseed.co.nz?subject=Hiring%20help">tania@talentseed.co.nz</a><a class="btn ghost" href="tel:+64272892168">027 289 2168</a></div>
+</div></div>
+</main>
+<footer><div class="wrap"><span>Talent Seed. Auckland and Christchurch, supporting businesses across New Zealand.</span><span>Concept by Bello Tech Solutions</span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const cmp=$('#compare');
+let touched=false;
+const show=v=>{cmp.classList.toggle('on',v);$$('.pick button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='1')===v))};
+$$('.pick button').forEach(b=>b.onclick=()=>{touched=true;show(b.dataset.v==='1')});
+setTimeout(()=>{if(!touched)show(true)},matchMedia('(prefers-reduced-motion:reduce)').matches?0:2200);
+
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lines=s=>s.split('\n').map(x=>x.trim()).filter(Boolean);
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+let plain='';
+function ad(){
+  const v=Object.fromEntries([...new FormData($('#f'))].map(([k,x])=>[k,x.trim()]));
+  const title=v.hook?cap(v.hook):(v.role||'Your job title');
+  const facts=[v.role,v.place,v.pay,v.hours].filter(Boolean);
+  const blocks=[["What you'll do",lines(v.do)],["What you'll get",lines(v.get)],["What you'll need",lines(v.need)]].filter(b=>b[1].length);
+  $('#ad').innerHTML=`<h3>${esc(title)}</h3><div class="facts">${facts.map(f=>`<span>${esc(f)}</span>`).join('')}</div>`+
+    blocks.map(([h,l])=>`<h4>${h}</h4><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')+
+    (v.next?`<h4>What happens next</h4><p>${esc(cap(v.next))}</p>`:'');
+  plain=[title,facts.join(' | '),...blocks.map(([h,l])=>h+'\n'+l.map(x=>'- '+x).join('\n')),v.next?'What happens next\n'+cap(v.next):''].filter(Boolean).join('\n\n');
+  const need=lines(v.need).length;
+  const c=[
+    ['The headline gives a reason to apply',v.hook.length>8&&!/we.?re hiring/i.test(v.hook)],
+    ['It speaks to the reader as "you"',blocks.length>1],
+    ['It says what the days look like',lines(v.do).length>1],
+    ['It says what the person gets',lines(v.get).length>1],
+    ['The must-haves are short (1 to 5)',need>0&&need<=5],
+    ['It shows the pay',/\d/.test(v.pay)],
+    ['It says where and when',!!v.place&&!!v.hours],
+    ['It says what happens next',v.next.length>8]];
+  const n=c.filter(x=>x[1]).length;
+  $('#n').textContent=n; $('#m').style.width=n/8*100+'%';
+  $('#checks').innerHTML=c.map(([t,ok])=>`<li class="${ok?'on':''}">${esc(t)}<span style="position:absolute;left:-9999px">${ok?' done':' missing'}</span></li>`).join('');
+}
+$('#f').addEventListener('input',ad); ad();
+$('#copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(plain);b.textContent='Advert copied'}catch{b.textContent='Select the advert and copy it'}setTimeout(()=>b.textContent='Copy advert',2200)};
+
+const money=x=>'$'+Math.round(x).toLocaleString('en-NZ');
+function fee(){
+  const s=Math.min(Math.max(+$('#sal').value||0,0),1000000), p=+$('#pct').value, h=Math.min(Math.max(+$('#hires').value||1,1),100);
+  $('#pctv').textContent=p; $('#one').textContent=money(s*p/100); $('#year').textContent=money(s*p/100*h);
+}
+['#sal','#pct','#hires'].forEach(i=>$(i).addEventListener('input',fee)); fee();
+
+let mode='Help me hire for myself';
+function brief(){
+  const picked=$$('#svc input:checked').map(i=>i.value), who=$('#who').value.trim();
+  $('#mode').textContent=mode+':';
+  $('#list').innerHTML=picked.length?picked.map(x=>`<li>${x}</li>`).join(''):'<li>Tick at least one kind of help</li>';
+  const body=`Hi Tania,\n\n${mode}.\n\nI would like help with:\n${picked.map(x=>'- '+x).join('\n')||'- (not chosen yet)'}\n\n${who}`;
+  $('#send').href='mailto:tania@talentseed.co.nz?subject='+encodeURIComponent('Hiring support request')+'&body='+encodeURIComponent(body);
+}
+$$('.modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$$('.modes button').forEach(o=>o.setAttribute('aria-pressed',o===b));brief()});
+$('#svc').addEventListener('change',brief); $('#who').addEventListener('input',brief); brief();
+</script>
+</body>
+</html>
