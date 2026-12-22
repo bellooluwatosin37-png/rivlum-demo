@@ -11,7 +11,7 @@
 <style>
 :root{--navy:#031a2e;--night:#010f1d;--cyan:#4fdcf0;--teal:#08758d;--ice:#eef7f9;--ink:#0b2136;--soft:#4d6679;--line:#d3e3e9;--amber:#ffb443;--g:clamp(20px,5vw,84px)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 body{font:400 17px/1.65 Archivo,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3{font-stretch:122%;font-weight:300;line-height:1.04;letter-spacing:-.028em;text-wrap:balance}
 h2{font-size:clamp(36px,5.2vw,84px)}
@@ -141,7 +141,7 @@ details p{padding-bottom:28px;color:var(--soft);max-width:36em}
 .form option{color:var(--ink)}
 .form input:focus,.form textarea:focus,.form select:focus{outline:0;border-bottom-color:var(--cyan)}
 footer{background:var(--night);color:#8fadc0;padding:56px var(--g) 30px;font-size:15px}
-.mark{font-stretch:125%;font-weight:600;font-size:clamp(44px,13.4vw,230px);line-height:1;letter-spacing:-.03em;color:#0b3150;white-space:nowrap}
+.mark{font-stretch:125%;font-weight:600;font-size:clamp(40px,11.8vw,220px);line-height:1;letter-spacing:-.03em;color:#0b3150;white-space:nowrap}
 .foot{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;border-top:1px solid #15405c;padding-top:24px;margin-top:24px}
 
 .js .rise{opacity:0;transform:translateY(48px);transition:opacity .9s,transform 1.2s cubic-bezier(.19,1,.22,1)}
