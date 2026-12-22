@@ -39,6 +39,7 @@ svg{display:block;width:100%;height:170px}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 @media(max-width:820px){.grid{grid-template-columns:1fr}.result{position:static}}
 @media(prefers-reduced-motion:no-preference){.area{transition:d .35s ease}.top img{transition:opacity .2s}}
+.bar{display:none}@media(max-width:820px){.bar{display:flex;justify-content:space-between;gap:10px;position:fixed;left:8px;right:8px;bottom:8px;background:var(--night);color:#fff;border-radius:14px;padding:13px 16px;text-decoration:none;font-weight:700;font-size:14px}.bar b{color:var(--sun)}body{padding-bottom:70px}}
 </style></head><body>
 <div class="note">Concept made for NEJOYE by Bello Tech Solutions. This is not the official store.</div>
 <header><div class="logo">NEJOYE</div><a href="https://nejoye.com/" rel="noopener">Official store</a></header>
@@ -47,13 +48,14 @@ svg{display:block;width:100%;height:170px}
 <p class="lead">Tick what you need to keep running when the power is out. We show which station does it, and the hour a smaller one would stop.</p>
 <div class="grid">
 <div class="list" id="list"></div>
-<section class="result" aria-live="polite">
+<section id="res" class="result" aria-live="polite">
 <div class="top"><img id="img" alt=""><div><h2 id="name"></h2><div class="spec" id="spec"></div><div class="price" id="price"></div></div></div>
 <div class="night"><div class="verdict" id="verdict"></div><svg id="chart" viewBox="0 0 560 170" preserveAspectRatio="none" role="img" aria-label="Battery level through the night"></svg><div class="axis"><span style="--x:0%">6pm</span><span style="--x:21.4%">9pm</span><span style="--x:42.9%">Midnight</span><span style="--x:64.3%">3am</span><span style="--x:85.7%">6am</span><span style="--x:100%">8am</span></div></div>
 <div class="foot"><a class="btn" id="go" target="_blank" rel="noopener">See this station</a><p class="cheap" id="cheap"></p></div>
 </section></div>
 <p class="fine">Device wattages are typical example figures, not measurements of your appliances; check the label on each one. The estimate assumes 85% of rated capacity is usable and that devices start at 6pm. Product names, capacities, outputs, photos and prices are taken from the public NEJOYE catalogue on 22 December 2026.</p>
 </main>
+<a class="bar" href="#res"><span id="bn"></span><b id="bs"></b></a>
 <script>
 const D=[["Fridge",150,55,14,1,"about 55 W average"],["Wi-Fi router",12,12,14,1,"12 W"],["LED lights",30,30,6,1,"30 W"],["Phone charging",20,20,3,1,"20 W"],["Fan",45,45,8,0,"45 W"],["Laptop",65,65,5,0,"65 W"],["Television",90,90,4,0,"90 W"],["CPAP machine",40,40,8,0,"40 W"],["Electric kettle",1500,1500,.25,0,"1500 W"],["Microwave",1200,1200,.25,0,"1200 W"]];
 const S=[["M200",185,200,187.2,208,"m200-185wh-mini","FLC-200W-2"],["F300",256,300,196.8,246,"f300-256wh","DFEI-300W-1"],["P350",256,350,229,270,"p350-284wh","350W-__2_28286dab-1b5f-4a96-bc21-975e969341f1"],["D350",284,350,249,293,"d350-284wh","350W-__3_472fadd2-8124-4f7d-9d2b-8231d50d8ff7"],["M300",296,300,286.2,318,"m300-296wh-mini","FLC-300W-1_98ac20f4-0ad4-4b32-9446-853060dc8694"],["F600",512,600,348.8,436,"f600-512wh","DFEI-600W-1"],["P600",512,600,359,423,"p600-569wh","600W-__3_55816e70-30c7-450c-be4c-fdf3ec9f5a55"],["D600",569,600,389,458,"d600-569wh","01-hero_f4571777-17bc-4d4b-afbc-d2b7bbb6b12a"],["P1000",960,1000,559,658,"p1000-1089wh","1000W-__2_e174dcf5-3d98-4866-b0ef-1385393fe4f8"],["D1000",1089,1000,639,752,"d1000-1089wh","1000W-__3_8d012110-ae79-4cc5-bb26-31ef602bad5d"],["F1200",1024,1200,692.8,866,"f1200-1024wh","DFEI-1200W-1"],["P1800",1152,1800,699,823,"p1800-1306wh","1800W-__2"],["D1800",1306,1800,759,893,"d1800-1306wh","01-hero_e355ecb4-0188-4aec-af80-5e3163c83a57"],["F1500",1280,1500,852.8,1066,"f1500-1280wh","DFEI-1500W-1"],["F2000",2048,2000,1036.8,1296,"f2000-2048wh","DFEI-1500W-2"],["F3000",3072,3000,1308.8,1636,"f3000-3072wh","DFEI-3000W-5"],["P2400",2304,2400,1339,1576,"p2400-2304wh","2400W-__2_b044912a-027d-4e49-8faa-9aa3f93f31aa"],["D2400",2612,2400,1559,1835,"d2400-2304wh","01-hero_6de25307-6c1a-4d68-af9d-864da292a2d3"],["P3600",3072,3600,2229,2623,"p3600-3072wh","3600W-__2"],["D3600",3480,3600,2559,3011,"d3600-3072wh","01-hero_643c1980-eaed-4e7a-98c5-3b0c1955499e"],["X3500",5000,3500,3516,4688,"x3500-5000wh","X3500-2"],["X5000",8600,5000,7191,9588,"x5000-8600wh","X5000-2"],["X7200",9792,7200,9666,12888,"x7200-9792wh-industrial","X7200-2"]];
@@ -75,7 +77,8 @@ const line=r.pts.map((v,i)=>`${i*10},${(160-v*150).toFixed(1)}`).join(" L");
 let c=$("chart");if(!c.firstChild)c.innerHTML='<line x1="0" y1="160" x2="560" y2="160" stroke="#fff" stroke-opacity=".3"/><path class="area" id="a" fill="#ffb81c" fill-opacity=".28"/><path class="area" id="l" fill="none" stroke="#ffb81c" stroke-width="3" vector-effect="non-scaling-stroke"/>';
 $("a").setAttribute("d",`M${line} L560,160 L0,160Z`);$("l").setAttribute("d","M"+line);
 const less=S.filter(s=>s[3]<p&&s[2]>=load).sort((a,b)=>b[1]-a[1])[0],lr=less&&sim(less[1]);
-$("cheap").textContent=less&&lr.out!==null&&on.length?`The smaller ${less[0]} (${money(less[3])}) would stop around ${clock(lr.out)}.`:"";$("cheap").hidden=!$("cheap").textContent}
+$("cheap").textContent=less&&lr.out!==null&&on.length?`The smaller ${less[0]} (${money(less[3])}) would stop around ${clock(lr.out)}.`:"";$("cheap").hidden=!$("cheap").textContent;
+$("bn").textContent=`${n} · ${money(p)}`;$("bs").textContent=!on.length?"":load>w?"Too much at once":r.out===null?"Lasts till morning":"Stops "+clock(r.out)}
 $("list").addEventListener("click",e=>{const b=e.target.closest("button[data-h]");if(b){const d=D[b.dataset.h];d[3]=step(d[3],+b.dataset.d);rows();draw()}});
 $("list").addEventListener("change",e=>{if(e.target.dataset.i!==undefined){D[e.target.dataset.i][4]=e.target.checked?1:0;rows();draw()}});
 rows();draw();
