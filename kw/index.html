@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>KWZach website concept by Bello Tech Solutions</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,300;0,400;0,600;0,800;0,900;1,900&family=Overpass+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c8102e;--red-d:#9d0c24;--road:#14181b;--road-2:#1e2428;--lane:#fed430;--paper:#f3f4f4;--steel:#57656d;--line:#d3d8da}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:80px}
+body{font-family:Overpass,"Helvetica Neue",Arial,sans-serif;background:var(--paper);color:var(--road);line-height:1.55;font-size:17px;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-weight:900;line-height:.98;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(38px,5.6vw,84px)}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--lane);outline-offset:3px}
+.note{background:var(--lane);color:var(--road);text-align:center;font-size:13.5px;font-weight:600;padding:7px 16px;line-height:1.4}
+header{position:sticky;top:0;z-index:40;background:rgba(20,24,27,.96);color:#fff;border-bottom:3px solid var(--red)}
+header .wrap{display:flex;align-items:center;gap:26px;height:70px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;font-weight:900;font-style:italic;font-size:24px}
+.brand img{height:60px;width:auto}
+nav{display:flex;gap:26px}
+nav a{text-decoration:none;font-weight:600;font-size:15px;opacity:.85}
+nav a:hover{opacity:1;color:var(--lane)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:4px;background:var(--red);color:#fff;font:800 16px Overpass,Arial,sans-serif;padding:14px 22px;cursor:pointer;text-decoration:none;transition:background .2s,transform .2s}
+.btn:hover{background:var(--red-d);transform:translateY(-2px)}
+.btn.line{background:transparent;box-shadow:inset 0 0 0 2px currentColor}
+.btn.line:hover{background:rgba(255,255,255,.1)}
+header .btn{padding:10px 16px;font-size:15px}
+
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 104px);display:flex;align-items:center;color:#fff;background:var(--road);overflow:hidden}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%;animation:drift 22s ease-out forwards}
+@keyframes drift{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,17,20,.93) 0%,rgba(14,17,20,.78) 42%,rgba(14,17,20,.12) 74%),linear-gradient(0deg,rgba(14,17,20,.75),transparent 40%)}
+.hero .wrap{position:relative;z-index:2;padding:56px 0 64px}
+.hero h1{font-size:clamp(52px,8.4vw,128px);font-style:italic;max-width:8.5em;line-height:.9}
+.hero h1 span{display:block;overflow:hidden;padding:0 .08em .02em 0}
+.hero h1 span i{display:block;font-style:inherit;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 span+span i{animation-delay:.12s}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+.hero p.lead{font-size:clamp(18px,1.7vw,22px);max-width:34em;margin:20px 0 30px;color:#dfe5e8;font-weight:300}
+
+/* VIN plate */
+.plate{width:min(680px,100%);background:linear-gradient(160deg,#eef0f1,#c9cfd3 55%,#e4e7e9);color:var(--road);border-radius:8px;padding:20px 22px 22px;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 1px #fff,inset 0 0 0 5px #b9c0c4,inset 0 0 0 6px #fff}
+.plate::before,.plate::after{content:"";position:absolute;top:12px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#7d878d 70%)}
+.plate::before{left:12px}.plate::after{right:12px}
+.plate label{display:block;font-weight:800;font-size:15px;margin-bottom:8px}
+.plate .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:0 8px}
+.sample{background:none;border:0;font:600 14px Overpass,Arial,sans-serif;color:var(--red-d);text-decoration:underline;cursor:pointer}
+.vinbox{position:relative;margin:0 8px}
+.cells{display:grid;grid-template-columns:repeat(17,1fr);gap:3px}
+.cells b{display:flex;align-items:center;justify-content:center;height:46px;background:#fff;border-radius:3px;box-shadow:inset 0 2px 4px rgba(0,0,0,.18);font:600 clamp(12px,2.6vw,22px) "Overpass Mono",monospace;min-width:0}
+.cells b.on{animation:stamp .22s ease-out}
+.cells b.cur{box-shadow:inset 0 0 0 2px var(--red)}
+@keyframes stamp{from{transform:scale(1.35);color:var(--red)}to{transform:none}}
+.vinbox input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;text-transform:uppercase;cursor:text}
+.vinbox:focus-within .cells{outline:3px solid var(--red);outline-offset:4px;border-radius:3px}
+.row2{display:grid;grid-template-columns:1fr auto;gap:10px;margin:14px 8px 0}
+.row2 input{font:600 17px Overpass,Arial,sans-serif;padding:13px 14px;border:1px solid #9ba5ab;border-radius:4px;background:#fff;min-width:0}
+.result{margin:14px 8px 0;font-size:15px;min-height:24px;color:#333f45}
+.result strong{display:block;font-size:clamp(24px,3vw,32px);font-weight:900;font-style:italic;line-height:1.1;color:var(--road)}
+.result.bad{color:var(--red-d);font-weight:600}
+.result .go{margin-top:10px;background:var(--road)}
+
+/* makes */
+.makes{background:var(--red);color:#fff;overflow:hidden;padding:18px 0;white-space:nowrap}
+.track{display:inline-block;animation:roll 34s linear infinite}
+.track span{font:900 italic clamp(30px,4vw,56px)/1.1 Overpass,Arial,sans-serif;margin-right:56px}
+@keyframes roll{to{transform:translateX(-50%)}}
+
+/* journey */
+.journey{height:360vh;background:var(--road);color:#fff;position:relative}
+.stage{position:sticky;top:73px;height:calc(100svh - 73px);display:flex;flex-direction:column;overflow:hidden;min-height:520px}
+.stage .head{padding-top:clamp(24px,5vh,60px)}
+.stage h2{font-size:clamp(32px,4.4vw,64px)}
+.panels{position:relative;flex:1;min-height:170px;margin-top:clamp(18px,4vh,44px)}
+.panel{position:absolute;inset:0;opacity:0;transform:translateY(24px);transition:opacity .45s,transform .45s}
+.panel.on{opacity:1;transform:none}
+.panel .in{display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3vw,44px);align-items:start}
+.shield{width:clamp(74px,9vw,128px);aspect-ratio:1/1.08;background:#fff;color:var(--road);clip-path:polygon(0 8%,22% 0,50% 8%,78% 0,100% 8%,97% 45%,88% 72%,50% 100%,12% 72%,3% 45%);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:clamp(34px,4.6vw,68px);border-top:14px solid var(--red);padding-bottom:10px}
+.panel h3{font-size:clamp(28px,3.6vw,52px);margin-bottom:10px}
+.panel p{max-width:36em;color:#c5ced3;font-size:clamp(16px,1.5vw,20px)}
+.road{position:relative;height:clamp(190px,34vh,300px);background:var(--road-2);border-top:4px solid #fff}
+.road .dash{position:absolute;left:0;right:0;bottom:34px;height:8px;background:repeating-linear-gradient(90deg,var(--lane) 0 70px,transparent 70px 130px);background-position-x:var(--dash,0)}
+.road .edge{position:absolute;left:0;right:0;bottom:6px;height:4px;background:#fff;opacity:.7}
+.rig{position:absolute;bottom:42px;left:0;width:clamp(210px,30vw,440px);will-change:transform;filter:drop-shadow(0 14px 10px rgba(0,0,0,.55))}
+.rig img{width:100%;transform:scaleX(-1)}
+.rig.moving img{animation:bump .5s linear infinite}
+@keyframes bump{50%{transform:scaleX(-1) translateY(-2px)}}
+.posts{position:absolute;inset:14px 4% auto;display:grid;grid-template-columns:repeat(4,1fr);font-weight:800;font-size:14px;color:#8d9aa1}
+.posts span{border-left:3px solid #48535a;padding-left:10px;transition:color .3s,border-color .3s}
+.posts span.on{color:#fff;border-color:var(--lane)}
+
+/* recent */
+.recent{padding:clamp(70px,10vw,140px) 0}
+.sec-head{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:end;margin-bottom:44px}
+.sec-head p{color:var(--steel);max-width:30em;font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.grid figure{overflow:hidden;background:#d9dddf;position:relative;border-radius:3px}
+.grid img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.grid figure:hover img{transform:scale(1.06)}
+.g1{grid-column:span 7;aspect-ratio:4/3;grid-row:span 2}
+.g2,.g3{grid-column:span 5;aspect-ratio:16/10}
+.g4,.g5,.g6{grid-column:span 4;aspect-ratio:4/3}
+.js .wipe img{clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.7,0,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .wipe.in img{clip-path:inset(0 0 0 0)}
+.log{margin-top:54px;border-top:3px solid var(--road)}
+.log a{display:grid;grid-template-columns:64px 1fr auto;gap:20px;align-items:baseline;padding:15px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s,padding .2s}
+.log a:hover{background:#fff;padding-inline:14px}
+.log b{font-weight:900;color:var(--red);font-size:20px}
+.log span{font-weight:800;font-size:clamp(18px,2.2vw,26px);line-height:1.2}
+.log em{font-style:normal;color:var(--steel);font-size:15px;text-align:right}
+
+/* fleet */
+.fleet{position:relative;background:var(--road);color:#fff}
+.fleet img{width:100%;height:clamp(300px,62vh,640px);object-fit:cover;object-position:50% 62%}
+.fleet .over{background:var(--red);padding:clamp(34px,5vw,60px) 0}
+.fleet .over .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
+.fleet p{font-size:19px;margin-bottom:18px}
+.fleet .btn{background:#fff;color:var(--road)}
+
+/* offer */
+.offer{padding:clamp(70px,10vw,140px) 0;background:#fff}
+.offer .wrap{display:grid;grid-template-columns:.85fr 1fr;gap:clamp(30px,6vw,90px);align-items:start}
+.offer ul{list-style:none;margin-top:28px;border-top:1px solid var(--line)}
+.offer li{padding:14px 0;border-bottom:1px solid var(--line);font-weight:600}
+.offer li small{display:block;font-weight:400;color:var(--steel);font-size:15px}
+form.f{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--paper);padding:clamp(20px,3vw,34px);border-radius:6px;border-top:8px solid var(--road)}
+.f label{display:grid;gap:6px;font-weight:800;font-size:14px;min-width:0}
+.f input,.f textarea{font:400 16px Overpass,Arial,sans-serif;padding:13px;border:1px solid #b6bec2;border-radius:4px;background:#fff;width:100%;min-width:0}
+.f .full{grid-column:1/-1}
+.f .fine{font-size:14px;color:var(--steel)}
+.sheet{grid-column:1/-1;display:none;background:#fff;border:1px solid var(--line);border-radius:4px;overflow:auto}
+.sheet.show{display:block;animation:up .5s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.sheet p{padding:12px 14px;font-weight:800;border-bottom:1px solid var(--line)}
+.sheet table{border-collapse:collapse;width:100%;font-size:14px}
+.sheet th,.sheet td{border:1px solid var(--line);padding:8px 10px;text-align:left;white-space:nowrap}
+.sheet th{background:#e6f1ea;font-weight:800}
+
+/* reviews + faq */
+.say{padding:clamp(70px,9vw,120px) 0}
+.say .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:start}
+.rev{margin-top:26px;border-left:8px solid var(--red);padding:6px 0 6px 22px}
+.rev p{font-size:clamp(20px,2.2vw,27px);font-weight:300;line-height:1.35}
+.rev small{display:block;margin-top:12px;color:var(--steel);font-size:15px}
+.social{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.social a{color:var(--road)}
+.social a.btn.line:hover{background:#e3e7e8}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:3px solid var(--road)}
+summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:800;font-size:20px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:30px;color:var(--red);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 22px;color:var(--steel);max-width:34em}
+
+footer{background:var(--road);color:#fff;padding:70px 0 100px;overflow:hidden}
+footer .cols{display:grid;grid-template-columns:auto 1fr 1fr;gap:50px;align-items:center}
+footer img{width:170px}
+footer a.big{display:block;font-weight:900;font-size:clamp(26px,3.4vw,44px);text-decoration:none;line-height:1.25}
+footer a.big:hover{color:var(--lane)}
+footer p{color:#aab5bb}
+.mark{font:900 italic clamp(64px,19vw,270px)/.85 Overpass,Arial,sans-serif;text-align:center;margin-top:60px;color:var(--red);letter-spacing:-.03em;white-space:nowrap;padding-right:.06em}
+footer .fine{font-size:13.5px;margin-top:30px;text-align:center}
+.bar{display:none}
+@media(max-width:900px){
+ nav{display:none}
+ .sec-head,.offer .wrap,.say .wrap,.fleet .over .wrap{grid-template-columns:1fr}
+ footer .cols{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+ body{font-size:16px}
+ header .btn.line{display:none}
+ header .btn{display:none}
+ .brand img{height:54px}
+ .hero{align-items:flex-end}
+ .hero .wrap{padding:36px 0 40px}
+ .hero::after{background:linear-gradient(0deg,rgba(14,17,20,.95) 45%,rgba(14,17,20,.45))}
+ .plate{padding:18px 8px 18px}
+ .cells{gap:2px}.cells b{height:38px}
+ .plate .top,.vinbox,.row2,.result{margin-inline:4px;padding-inline:0}
+ .row2{grid-template-columns:1fr}
+ .g1,.g2,.g3{grid-column:span 12}
+ .g4,.g5,.g6{grid-column:span 6}.g6{grid-column:span 12}
+ .log a{grid-template-columns:52px 1fr;gap:12px}.log em{grid-column:2;text-align:left}
+ form.f{grid-template-columns:1fr}
+ .posts{font-size:12px}.posts span{padding-left:6px}
+ .panel .in{grid-template-columns:1fr;gap:12px}
+ .shield{width:62px;font-size:28px;border-top-width:8px}
+ .bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:50;gap:8px;padding:8px;background:var(--road)}
+ footer{padding-bottom:130px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<p class="note">Design concept made for KWZach by Bello Tech Solutions. This is not the official website, and the forms here send nothing.</p>
+<header>
+ <div class="wrap">
+  <a class="brand" href="#top"><img src="https://i0.wp.com/kwzach.com/wp-content/uploads/2026/08/cropped-ChatGPT_Image_Apr_6__2026_at_08_38_54_PM-removebg-preview-1.png?w=200&ssl=1" alt="KWZach.com logo"></a>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#recent">Recent buys</a><a href="#reviews">Reviews</a><a href="#faq">Questions</a></nav>
+  <a class="btn line" href="tel:+13234569123">(323) 456-9123</a>
+  <a class="btn" href="#offer">Get my offer</a>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <img class="bg" src="https://i0.wp.com/kwzach.com/wp-content/uploads/2026/11/soldkww-1.jpg?w=1504&ssl=1" alt="A burgundy long-hood sleeper truck">
+ <div class="wrap">
+  <h1><span><i>A real offer</i></span><span><i>for your truck.</i></span></h1>
+  <p class="lead">Sell 100% online. Send your VIN and mileage, get an offer within 24 hours, and we wire the money and pick up the truck.</p>
+  <div class="plate">
+   <div class="top"><label for="vin">Type your truck's 17-character VIN</label><button type="button" class="sample" id="sample">Try a truck VIN</button></div>
+   <div class="vinbox"><div class="cells" id="cells" aria-hidden="true"></div><input id="vin" maxlength="17" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+   <form class="row2" id="check"><input id="miles" inputmode="numeric" placeholder="Mileage, for example 368,000" aria-label="Mileage"><button class="btn" type="submit">Check my truck</button></form>
+   <div class="result" id="result" role="status">We read the year, make and model straight from the VIN.</div>
+  </div>
+ </div>
+</section>
+
+<div class="makes" aria-label="We buy Freightliner, International, Kenworth, Mack, Peterbilt, Volvo and Western Star"><div class="track" aria-hidden="true"><span>Freightliner</span><span>International</span><span>Kenworth</span><span>Mack</span><span>Peterbilt</span><span>Volvo</span><span>Western Star</span><span>Freightliner</span><span>International</span><span>Kenworth</span><span>Mack</span><span>Peterbilt</span><span>Volvo</span><span>Western Star</span></div></div>
+
+<section class="journey" id="how">
+ <div class="stage">
+  <div class="wrap head"><h2>Four stops from your yard to your bank.</h2></div>
+  <div class="wrap panels">
+   <article class="panel on"><div class="in"><div class="shield">1</div><div><h3>Send your truck's details</h3><p>Enter the VIN and mileage. Do it from your phone or your desk, with no listing to write.</p></div></div></article>
+   <article class="panel"><div class="in"><div class="shield">2</div><div><h3>Get your offer</h3><p>A real offer within 24 hours of sending your details.</p></div></div></article>
+   <article class="panel"><div class="in"><div class="shield">3</div><div><h3>Quick inspection</h3><p>A third party inspects the truck, so both sides know exactly what is being sold.</p></div></div></article>
+   <article class="panel"><div class="in"><div class="shield">4</div><div><h3>Money wired, truck picked up</h3><p>The funds go to you by wire transfer and we collect the truck.</p></div></div></article>
+  </div>
+  <div class="road">
+   <div class="posts wrap"><span class="on">Details</span><span>Offer</span><span>Inspection</span><span>Paid</span></div>
+   <div class="dash" id="dash"></div><div class="edge"></div>
+   <div class="rig" id="rig"><img src="https://i0.wp.com/kwzach.com/wp-content/uploads/2026/08/Image_6-17-26_at_11.17_AM-removebg-preview.png?w=604&ssl=1" alt=""></div>
+  </div>
+ </div>
+</section>
+
+<section class="recent" id="recent">
+ <div class="wrap">
+  <div class="sec-head"><h2>The trucks tell the story.</h2><p>Photos from KWZach's own website and recent purchases from its Instagram, so sellers can see their kind of truck here.</p></div>
+  <div class="grid">
+   <figure class="g1 wipe"><img loading="lazy" src="https://i0.wp.com/kwzach.com/wp-content/uploads/2026/11/1.11.jpg?w=865&ssl=1" alt="Black sleeper truck with white stripes"></figure>
+   <figure class="g2 wipe"><img loading="lazy" src="https://i0.wp.com/kwzach.com/wp-content/uploads/2026/11/k8-1.jpg?w=714&ssl=1" alt="Yellow sleeper truck"></figure>
+   <figure class="g3 wipe"><img loading="lazy" src="https://i0.wp.com/kwzach.com/wp-content/uploads/2026/11/2025.1.jpg?w=837&ssl=1" alt="Black long-hood sleeper truck"></figure>
+   <figure class="g4 wipe"><img loading="lazy" src="https://i0.wp.com/kwzach.com/wp-content/uploads/2026/11/t8.2.png?w=800&ssl=1" alt="White dump truck"></figure>
+   <figure class="g5 wipe"><img loading="lazy" src="https://i0.wp.com/kwzach.com/wp-content/uploads/2026/11/1788439273219.jpg?w=800&ssl=1" alt="Red sleeper truck"></figure>
+   <figure class="g6 wipe"><img loading="lazy" src="https://i0.wp.com/kwzach.com/wp-content/uploads/2026/11/k7.jpg?w=865&ssl=1" alt="Black sleeper truck with bumper guard"></figure>
+  </div>
+  <div class="log">
+   <a href="https://www.instagram.com/kwzach/" target="_blank" rel="noopener"><b>2025</b><span>Western Star 49X daycab</span><em>Low mileage</em></a>
+   <a href="https://www.instagram.com/kwzach/" target="_blank" rel="noopener"><b>2025</b><span>Peterbilt 589</span><em>Purchased</em></a>
+   <a href="https://www.instagram.com/kwzach/" target="_blank" rel="noopener"><b>2024</b><span>Freightliner, matched pair</span><em>Purchased</em></a>
+   <a href="https://www.instagram.com/kwzach/" target="_blank" rel="noopener"><b>2023</b><span>Volvo VNL860</span><em>Repeat customer</em></a>
+   <a href="https://www.instagram.com/kwzach/" target="_blank" rel="noopener"><b>2022</b><span>Peterbilt 389</span><em>Bought in Texas</em></a>
+   <a href="https://www.instagram.com/kwzach/" target="_blank" rel="noopener"><b>2019</b><span>Peterbilt 389</span><em>368K miles</em></a>
+  </div>
+ </div>
+</section>
+
+<section class="fleet">
+ <img loading="lazy" src="https://i0.wp.com/kwzach.com/wp-content/uploads/2026/11/5-VOlvo-vnl740.jpg?w=1404&ssl=1" alt="A line of six dark blue Volvo trucks">
+ <div class="over"><div class="wrap"><h2>One truck, or one hundred.</h2><div><p>Fleet owners can send their whole list and deal with one buyer.</p><a class="btn" href="#offer">Sell my fleet</a></div></div></div>
+</section>
+
+<section class="offer" id="offer">
+ <div class="wrap">
+  <div>
+   <h2>Get your offer.</h2>
+   <ul>
+    <li>Your VIN<small>On the driver's door frame or your title.</small></li>
+    <li>Current mileage<small>From the odometer today.</small></li>
+    <li>A few words on condition<small>Anything you would tell a buyer standing next to the truck.</small></li>
+   </ul>
+  </div>
+  <form class="f" id="lead" autocomplete="off">
+   <label class="full">Truck (year, make, model)<input id="truck" placeholder="Filled in by the VIN check"></label>
+   <label>VIN<input id="lvin" maxlength="17"></label>
+   <label>Mileage<input id="lmiles" inputmode="numeric"></label>
+   <label>Your name<input id="name" required></label>
+   <label>Phone<input id="phone" type="tel" required></label>
+   <label class="full">Email<input id="email" type="email" required></label>
+   <label class="full">Condition<textarea id="cond" rows="3"></textarea></label>
+   <button class="btn full" type="submit">Send my truck</button>
+   <p class="fine full">Demo: nothing is sent or saved. On the live site each request lands in your Google Sheet or HubSpot.</p>
+   <div class="sheet" id="sheet" role="status"><p>This is the row your team would receive.</p><table><thead><tr><th>Truck</th><th>VIN</th><th>Mileage</th><th>Name</th><th>Phone</th><th>Email</th></tr></thead><tbody><tr id="tr"></tr></tbody></table></div>
+  </form>
+ </div>
+</section>
+
+<section class="say" id="reviews">
+ <div class="wrap">
+  <div>
+   <h2>What sellers say.</h2>
+   <div class="rev"><p>Your real seller reviews go here, with the seller's name, town and truck.</p><small>Nothing is made up for this concept. Send your review link and they can be added.</small></div>
+   <div class="social"><a class="btn line" href="https://www.instagram.com/kwzach/" target="_blank" rel="noopener">Instagram</a><a class="btn line" href="https://www.facebook.com/kwzach" target="_blank" rel="noopener">Facebook</a></div>
+  </div>
+  <div id="faq">
+   <details open><summary>What kind of trucks do you buy?</summary><p>Freightliner, International, Kenworth, Mack, Peterbilt, Volvo and Western Star, including daycabs and dump trucks.</p></details>
+   <details><summary>How fast will I hear from you?</summary><p>Expect a real offer within 24 hours of sending your details.</p></details>
+   <details><summary>How do I get paid?</summary><p>By wire transfer.</p></details>
+   <details><summary>Do I have to deliver the truck?</summary><p>No. We pick it up.</p></details>
+   <details><summary>Do you buy trailers or altered-emissions trucks?</summary><p>Call (323) 456-9123 and ask about your unit before you send it.</p></details>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="cols">
+   <img loading="lazy" src="https://i0.wp.com/kwzach.com/wp-content/uploads/2026/08/cropped-ChatGPT_Image_Apr_6__2026_at_08_38_54_PM-removebg-preview-1.png?w=340&ssl=1" alt="KWZach.com logo">
+   <div><a class="big" href="tel:+13234569123">(323) 456-9123</a><a class="big" href="mailto:buy@kwzach.com">buy@kwzach.com</a></div>
+   <p>Manhattan Beach, LA<br>From the founder of TruckVin.com.</p>
+  </div>
+  <div class="mark" aria-hidden="true">KWZACH</div>
+  <p class="fine">Concept by Bello Tech Solutions. Not the official KWZach website. VIN details come from the public NHTSA vehicle database.</p>
+ </div>
+</footer>
+<div class="bar"><a class="btn line" style="color:#fff" href="tel:+13234569123">Call</a><a class="btn" href="#offer">Get my offer</a></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var vin=$('vin'),cells=$('cells'),res=$('result'),prev='';
+for(var i=0;i<17;i++)cells.appendChild(document.createElement('b'));
+function paint(){
+ var v=vin.value.toUpperCase().replace(/[^A-HJ-NPR-Z0-9]/g,'').slice(0,17);
+ if(vin.value!==v)vin.value=v;
+ [].forEach.call(cells.children,function(c,i){
+  var ch=v[i]||'';
+  if(c.textContent!==ch){c.textContent=ch;c.classList.remove('on');if(ch){void c.offsetWidth;c.classList.add('on')}}
+  c.classList.toggle('cur',document.activeElement===vin&&i===Math.min(v.length,16));
+ });
+ prev=v;
+}
+vin.addEventListener('input',paint);vin.addEventListener('focus',paint);vin.addEventListener('blur',paint);
+paint();
+function say(text,bad){res.className='result'+(bad?' bad':'');res.textContent=text}
+function done(title,line){
+ res.className='result';res.textContent='';
+ var s=document.createElement('strong');s.textContent=title;res.appendChild(s);
+ res.appendChild(document.createTextNode(line));
+ var br=document.createElement('br');res.appendChild(br);
+ var a=document.createElement('a');a.href='#offer';a.className='btn go';a.textContent='Continue to my offer';res.appendChild(a);
+}
+function decode(){
+ var v=vin.value;
+ if(v.length<17){say('A VIN has 17 characters. You have typed '+v.length+'.',true);vin.focus();return}
+ $('lvin').value=v;$('lmiles').value=$('miles').value;
+ say('Reading your VIN…');
+ fetch('https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/'+v+'?format=json')
+ .then(function(r){return r.json()}).then(function(j){
+  if(vin.value!==v)return;
+  var d=j.Results[0]||{},name=[d.ModelYear,d.Make,d.Model].filter(Boolean).join(' ');
+  var type=(d.VehicleType||'').toUpperCase();
+  if(!d.Make){say('We could not match that VIN. Please check each character.',true);return}
+  if(type.indexOf('TRUCK')<0&&type.indexOf('INCOMPLETE')<0){$('truck').value='';say('That VIN belongs to a '+name+', which is not a truck. Please check the number.',true);return}
+  $('truck').value=name;
+  done(name,[d.BodyClass,$('miles').value?$('miles').value+' miles':''].filter(Boolean).join(', '));
+ }).catch(function(){
+  done('VIN received','We could not read the details just now. You can still continue.');
+ });
+}
+$('check').addEventListener('submit',function(e){e.preventDefault();decode()});
+vin.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();decode()}});
+$('sample').addEventListener('click',function(){
+ var s='1XPBD49X8LD664773',n=0;vin.value='';$('miles').value='368,000';say('Typing a sample truck VIN…');
+ var t=setInterval(function(){vin.value=s.slice(0,++n);paint();if(n===17){clearInterval(t);decode()}},45);
+});
+$('lead').addEventListener('submit',function(e){
+ e.preventDefault();var tr=$('tr');tr.textContent='';
+ ['truck','lvin','lmiles','name','phone','email'].forEach(function(id){var td=document.createElement('td');td.textContent=$(id).value||'-';tr.appendChild(td)});
+ $('sheet').classList.add('show');
+});
+
+/* journey */
+var j=$('how'),rig=$('rig'),dash=$('dash'),panels=j.querySelectorAll('.panel'),posts=j.querySelectorAll('.posts span'),stage=j.querySelector('.stage'),tick=0,stop;
+function scrollJ(){
+ tick=0;
+ var r=j.getBoundingClientRect(),p=Math.min(1,Math.max(0,(73-r.top)/(r.height-stage.offsetHeight)));
+ var w=stage.offsetWidth,rw=rig.offsetWidth;
+ rig.style.transform='translateX('+(12+p*(w-rw-24))+'px)';
+ dash.style.setProperty('--dash',(-p*2200)+'px');
+ var k=Math.min(3,Math.floor(p*4));
+ panels.forEach(function(el,i){el.classList.toggle('on',i===k)});
+ posts.forEach(function(el,i){el.classList.toggle('on',i<=k)});
+ rig.classList.add('moving');clearTimeout(stop);stop=setTimeout(function(){rig.classList.remove('moving')},220);
+}
+addEventListener('scroll',function(){if(!tick){tick=1;requestAnimationFrame(scrollJ)}},{passive:true});
+addEventListener('resize',scrollJ);addEventListener('load',scrollJ);scrollJ();
+
+var wipes=document.querySelectorAll('.wipe');
+if('IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+ wipes.forEach(function(el){io.observe(el)});
+}else wipes.forEach(function(el){el.classList.add('in')});
+})();
+</script>
+</body>
+</html>
