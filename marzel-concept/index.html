@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Order by the box · a concept for Marzel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,300;9..144,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2a29;--deep:#2b3f3d;--sage:#4f7069;--clay:#ad7c52;--paper:#f2eee7;--line:#d9d2c6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5}
+.note{background:var(--deep);color:#e6ece9;font-size:12.5px;text-align:center;padding:8px 14px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px clamp(16px,4vw,52px);background:#fff;border-bottom:1px solid var(--line)}
+header img{height:36px;max-width:190px}
+header span{font-size:13px;color:var(--sage);text-align:right}
+.intro{padding:clamp(28px,5vw,64px) clamp(16px,4vw,52px) 24px;display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:end}
+h1{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(36px,6vw,76px);line-height:1.02;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--clay)}
+.intro p{max-width:40ch;font-size:16px;color:#55514c}
+.room{margin:0 clamp(16px,4vw,52px);height:clamp(220px,40vw,460px);background:#b9ad99 center/cover;position:relative;overflow:hidden}
+.room img{width:100%;height:100%;object-fit:cover;display:block}
+.room figcaption{position:absolute;left:0;bottom:0;background:#fff;padding:10px 18px;font-size:13px}
+.room figcaption b{font-family:Fraunces,serif;font-weight:500;font-size:18px;display:block}
+.rail{display:flex;gap:10px;overflow-x:auto;padding:16px clamp(16px,4vw,52px) 6px}
+.rail button{flex:0 0 138px;border:1px solid var(--line);background:#fff;padding:0 0 9px;text-align:left;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.rail button i{display:block;height:8px;margin-bottom:8px}
+.rail button b,.rail button small{display:block;padding:0 10px}
+.rail button small{color:#77716a}
+.rail button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-2px}
+main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);padding:28px clamp(16px,4vw,52px) 56px;align-items:start}
+.plan,.quote{background:#fff;border:1px solid var(--line);padding:clamp(16px,2.4vw,30px)}
+h2{font-family:Fraunces,serif;font-weight:500;font-size:24px;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:16px}
+label{font-size:12.5px;color:#6b655e;display:block;flex:1 1 110px}
+input,select{width:100%;margin-top:4px;padding:11px;border:1px solid var(--line);font:inherit;font-size:17px;background:#fbfaf7;color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:0;margin-bottom:16px}
+.seg button{border:1px solid var(--line);background:#fbfaf7;padding:9px 14px;font:inherit;font-size:13.5px;cursor:pointer;color:var(--ink);margin:0 -1px -1px 0}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#floor{width:100%;height:auto;max-height:560px;display:block;background:#e9e4da}
+.key{font-size:12.5px;color:#6b655e;margin-top:10px}
+.quote{position:sticky;top:14px;background:var(--deep);color:#eef2f0;border:0}
+.quote h2{color:#fff}
+.big{display:flex;align-items:baseline;gap:12px}
+.big strong{font-family:Fraunces,serif;font-weight:300;font-size:clamp(72px,9vw,120px);line-height:1}
+.big span{font-size:18px}
+dl{margin:18px 0;border-top:1px solid #4f6663}
+dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #4f6663;font-size:14.5px}
+dt{color:#b9cac5}dd{text-align:right}
+.price{font-family:Fraunces,serif;font-size:clamp(34px,4vw,48px);color:#fff;margin:6px 0}
+.fine{font-size:12px;color:#b9cac5}
+.cta{width:100%;margin:16px 0 10px;background:var(--clay);color:#fff;border:0;padding:15px;font:inherit;font-weight:700;cursor:pointer}
+.diff{padding:44px clamp(16px,4vw,52px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.diff h2{grid-column:1/-1}
+.diff ul{padding-left:18px}.diff li{margin:7px 0}
+footer{font-size:12.5px;color:#6b655e;padding:22px clamp(16px,4vw,52px) 34px;border-top:1px solid var(--line)}
+@media(max-width:860px){.intro,main,.diff{grid-template-columns:1fr}.quote{position:static}header span{display:none}}
+</style>
+</head>
+<body>
+<div class="note">Concept prepared by Bello Tech Solutions for Marzel. This is not the official Marzel website and takes no orders.</div>
+<header><img src="https://marzel.in/images/logo.svg" alt="Marzel" onerror="this.outerHTML='<b>marzel</b>'"><span>Buy-by-the-box concept · 50 × 50 cm tiles</span></header>
+<section class="intro">
+<h1>Measure the room.<br><em>Count the boxes.</em></h1>
+<p>Type any room size. See how the tiles lay, how many boxes to order, and an indicative price before anyone has to ring for it.</p>
+</section>
+<figure class="room"><img id="photo" alt="" onerror="this.style.display='none'"><figcaption><b id="pname"></b><span id="prate"></span></figcaption></figure>
+<div class="rail" id="rail"></div>
+<main>
+<section class="plan">
+<h2>Your floor</h2>
+<div class="row">
+<label>Length<input id="len" type="number" min="1" max="60" step="0.1" value="7.4" inputmode="decimal"></label>
+<label>Width<input id="wid" type="number" min="1" max="60" step="0.1" value="5.2" inputmode="decimal"></label>
+<label>Unit<select id="unit"><option value="m">metres</option><option value="ft">feet</option></select></label>
+</div>
+<div class="seg" id="lay" role="group" aria-label="Laying pattern"><button data-v="quarter" aria-pressed="true">Quarter turn</button><button data-v="mono" aria-pressed="false">Monolithic</button><button data-v="brick" aria-pressed="false">Brick</button></div>
+<svg id="floor" role="img" aria-label="Floor plan drawn with 50 by 50 centimetre tiles"></svg>
+<p class="key">Drawn to scale. Edge tiles are cut to fit. Colours are a guide; the photo shows the product.</p>
+</section>
+<aside class="quote" aria-live="polite">
+<h2>Your order</h2>
+<div class="big"><strong id="boxes">0</strong><span id="boxword">boxes</span></div>
+<div class="row" style="margin-top:14px">
+<label style="color:#b9cac5">Spare for cuts<select id="waste"><option value="0">None</option><option value="0.05" selected>5%</option><option value="0.1">10%</option></select></label>
+<label style="color:#b9cac5">One box covers (m²)<input id="cov" type="number" min="0.5" max="20" step="0.25" value="5"></label>
+</div>
+<dl>
+<div><dt>Room area</dt><dd id="area"></dd></div>
+<div><dt>Tiles on the floor</dt><dd id="used"></dd></div>
+<div><dt>Tiles delivered</dt><dd id="got"></dd></div>
+<div><dt>Price per m²</dt><dd id="pm2"></dd></div>
+<div><dt>Price per box</dt><dd id="pbox"></dd></div>
+</dl>
+<span class="fine">Indicative total, full boxes</span>
+<div class="price" id="total"></div>
+<p class="fine">Rates worked out from the public calculator on marzel.in, 22 December 2026. Installation and accessories extra. The 5 m² box is an example figure.</p>
+<button class="cta" id="copy">Copy this estimate</button>
+<p class="fine" id="copied"></p>
+</aside>
+</main>
+<section class="diff">
+<h2>What changes for your buyer</h2>
+<div><b>marzel.in calculator today</b><ul><li>Eight fixed areas, 100 to 2,000 sq ft</li><li>Square feet only</li><li>A total, with no box count</li></ul></div>
+<div><b>This concept</b><ul><li>Any length and width, metres or feet</li><li>Full boxes, spare tiles and price per m²</li><li>A floor plan the buyer can show their team</li></ul></div>
+</section>
+<footer>Concept by Bello Tech Solutions. Marzel name, logo and product photos belong to their owner and are shown only to illustrate this proposal.</footer>
+<script>
+const A="https://marzel.in/assets/";
+const P=[
+["Velora","Nylon",231,"be52df8c-7a6a-45b7-bc1e-f580d6aa62aa","#8d8a5c","#a3a06f"],
+["Imperial","PP",135,"871e2010-65e8-45f1-adf1-bff47c0ee1de","#6d6f72","#83868a"],
+["Melbourne","PP",127,"766d243c-c178-4d4a-a906-f5694c5d87fb","#9a9b98","#b0b1ad"],
+["Terra Leaf","Nylon",310,"a19cbd8f-a3d9-4d00-8568-8361eb3c6f15","#7c6a55","#92806a"],
+["Forrest","Nylon",350,"c9b2dc78-0bf7-4a15-8ac9-24abcc1d9c07","#4d5e4c","#62735f"],
+["Celestia","Signature Nylon",340,"640caef5-31e5-443b-a9a8-d8e703a3a1c8","#4a5566","#5e697b"],
+["Grid","PP",130,"54cfe5f6-7ee4-497b-93ce-951f90869b43","#57534f","#6c6762"]];
+const $=id=>document.getElementById(id);
+let cur=0,lay="quarter";
+const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+P.forEach((p,i)=>{const b=document.createElement("button");b.innerHTML=`<i style="background:${p[4]}"></i><b>${p[0]}</b><small>${p[1]} · ₹${p[2]}/sq ft</small>`;b.onclick=()=>{cur=i;draw()};$("rail").appendChild(b)});
+function draw(){
+ const p=P[cur];[...$("rail").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===cur));
+ const im=$("photo");if(im.dataset.id!==p[3]){im.style.display="";im.src=A+p[3];im.dataset.id=p[3];im.alt=p[0]+" carpet tiles in a room"}
+ $("pname").textContent=p[0]+" "+p[1]+" carpet tiles";$("prate").textContent="From your calculator: ₹"+p[2]+" per sq ft";
+ const k=$("unit").value==="ft"?0.3048:1;
+ const clamp=(v,d)=>Math.min(Math.max(parseFloat(v)||d,0.5),200);
+ const L=Math.min(clamp($("len").value,1)*k,60),W=Math.min(clamp($("wid").value,1)*k,60);
+ const cov=Math.min(Math.max(parseFloat($("cov").value)||5,0.5),20),w=+$("waste").value;
+ const nx=Math.ceil(L/0.5-1e-9),ny=Math.ceil(W/0.5-1e-9),used=nx*ny,area=L*W,perBox=Math.max(1,Math.floor(cov/0.25+1e-9));
+ const boxes=Math.max(Math.ceil(area*(1+w)/cov-1e-9),Math.ceil(used*(1+w)/perBox-1e-9));
+ const m2=p[2]*10.7639;
+ $("boxes").textContent=boxes;$("boxword").textContent=boxes===1?"box":"boxes";
+ $("area").textContent=area.toFixed(1)+" m² ("+Math.round(area*10.7639)+" sq ft)";
+ $("used").textContent=used;$("got").textContent=(boxes*perBox)+" ("+(boxes*perBox-used)+" spare)";
+ $("pm2").textContent=inr(m2);$("pbox").textContent=inr(m2*cov);$("total").textContent=inr(m2*cov*boxes);
+ const S=60,svg=$("floor");svg.setAttribute("viewBox",`-12 -12 ${L*2*S+24} ${W*2*S+44}`);
+ let h=`<defs><clipPath id="c"><rect width="${L*2*S}" height="${W*2*S}"/></clipPath></defs><g clip-path="url(#c)">`;
+ for(let y=0;y<ny;y++){const off=lay==="brick"&&y%2?-S/2:0;for(let x=0;x<nx+(off?1:0);x++){
+  const X=x*S+off,Y=y*S,turn=lay==="quarter"&&(x+y)%2;
+  h+=`<rect x="${X}" y="${Y}" width="${S}" height="${S}" fill="${turn?p[5]:p[4]}" stroke="#f2eee7" stroke-opacity=".35"/>`;
+  for(let s=8;s<S;s+=11)h+=turn?`<path d="M${X+s} ${Y+3}v${S-6}" stroke="#000" stroke-opacity=".13" stroke-width="3"/>`:`<path d="M${X+3} ${Y+s}h${S-6}" stroke="#000" stroke-opacity=".13" stroke-width="3"/>`;
+ }}
+ h+=`</g><rect width="${L*2*S}" height="${W*2*S}" fill="none" stroke="#2b2a29" stroke-width="4"/><text x="${L*S}" y="${W*2*S+26}" text-anchor="middle" font-size="${Math.max(16,L*3)}" fill="#2b2a29">${L.toFixed(1)} m × ${W.toFixed(1)} m</text>`;
+ svg.innerHTML=h;
+ window.est=`Marzel ${p[0]} ${p[1]}: ${L.toFixed(1)} x ${W.toFixed(1)} m (${area.toFixed(1)} m2), ${boxes} boxes, indicative ${inr(m2*cov*boxes)}`;
+}
+["len","wid","unit","waste","cov"].forEach(i=>$(i).addEventListener("input",draw));
+$("lay").onclick=e=>{const b=e.target.closest("button");if(!b)return;lay=b.dataset.v;[...$("lay").children].forEach(c=>c.setAttribute("aria-pressed",c===b));draw()};
+$("copy").onclick=()=>{const done=()=>$("copied").textContent="Copied: "+est;navigator.clipboard?navigator.clipboard.writeText(est).then(done,done):done()};
+draw();
+</script>
+</body>
+</html>
