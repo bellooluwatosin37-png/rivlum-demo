@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Marzel carpet tiles, counted to the box · a concept</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0f1c19;--pine:#1b2e29;--sage:#4f7069;--moss:#c3d37a;--mist:#eef2ef;--ink:#15201d}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Figtree,system-ui,sans-serif;background:var(--mist);color:var(--ink);overflow-x:hidden}
+h1,h2,h3,.num{font-family:"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.035em;line-height:.94}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--moss);outline-offset:3px}
+.pad{padding-left:clamp(18px,4.5vw,72px);padding-right:clamp(18px,4.5vw,72px)}
+.note{position:fixed;z-index:30;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(15,28,25,.86);color:#dbe5e1;font-size:11.5px;padding:7px 14px;border-radius:99px}
+nav{position:absolute;z-index:5;top:18px;left:clamp(12px,3vw,40px);right:clamp(12px,3vw,40px);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 20px;border-radius:99px;background:rgba(255,255,255,.82);backdrop-filter:blur(18px)}
+nav img{height:28px;max-width:150px}nav div{display:flex;gap:26px;align-items:center;font-size:14.5px}nav a{color:var(--ink);text-decoration:none}
+.pill{display:inline-block;background:var(--night);color:#fff!important;border-radius:99px;padding:12px 22px;font-weight:600;text-decoration:none}
+.hero{position:relative;height:100svh;min-height:680px;overflow:hidden;background:#8d9a6a}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:settle 2.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes settle{from{transform:scale(1.09)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,20,17,.82),rgba(10,20,17,.15) 48%,transparent 70%)}
+.hero .in{position:absolute;z-index:2;left:0;right:0;bottom:70px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;color:#fff}
+h1{font-size:clamp(52px,8.8vw,140px);font-weight:700;max-width:9.5ch}
+.hero p{font-size:19px;max-width:40ch;margin-top:18px;font-weight:300}
+.quick{width:min(360px,100%);padding:22px;border-radius:22px;background:rgba(255,255,255,.14);backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.28)}
+.quick label{font-size:14px}.quick input[type=range]{width:100%;margin:12px 0;accent-color:var(--moss)}
+.quick .num{font-size:64px}.quick a{display:block;text-align:center;margin-top:14px;background:var(--moss);color:var(--night);border-radius:99px;padding:13px;font-weight:600;text-decoration:none}
+section h2{font-size:clamp(36px,5.6vw,84px);max-width:13ch}
+.range{padding-top:110px;padding-bottom:110px}
+.range .top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:38px}
+.range .top p{max-width:34ch;font-size:17px;color:#47564f}
+.panels{display:flex;gap:10px;height:clamp(380px,60vh,600px)}
+.panels button{position:relative;flex:1;min-width:0;border-radius:18px;overflow:hidden;background:var(--sage);color:#fff;text-align:left;transition:flex .65s cubic-bezier(.2,.7,.2,1)}
+.panels button[aria-pressed=true]{flex:4.6}
+.panels img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.panels span{position:absolute;inset:auto 0 0;padding:70px 18px 18px;background:linear-gradient(transparent,rgba(8,16,14,.85))}
+.panels b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(17px,2vw,34px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panels small{display:block;font-size:13.5px;white-space:nowrap;opacity:0;transition:opacity .3s}.panels [aria-pressed=true] small{opacity:.92}
+.stage{background:var(--night);color:#eaf1ee;padding-top:100px;padding-bottom:90px;position:relative}
+.stage h2{color:#fff}
+.cfg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:30px;margin-top:40px;align-items:center}
+.view{height:clamp(340px,62vh,620px);display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:26px;background:radial-gradient(120% 90% at 50% 20%,#294139,#13231f 70%)}
+canvas{max-width:86%;max-height:92%;transform:perspective(1500px) rotateX(52deg) rotateZ(-36deg) scale(1.02);filter:drop-shadow(0 30px 30px rgba(0,0,0,.45))}
+.ctl label{display:block;margin-bottom:22px;font-size:15px}
+.ctl label span{display:flex;justify-content:space-between}.ctl output{font-weight:600;color:var(--moss)}
+.ctl input[type=range]{width:100%;accent-color:var(--moss);height:30px}
+.sum{border-top:1px solid #34504a;padding-top:24px}
+.sum .num{font-size:clamp(90px,11vw,160px);color:var(--moss);font-weight:700}
+.sum .num small{font-size:24px;color:#fff;letter-spacing:0;margin-left:12px}
+.sum p{margin-top:8px;color:#b7cbc4}.sum .price{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(34px,4vw,54px);color:#fff;margin-top:16px}
+.sum button{margin-top:20px;background:var(--moss);color:var(--night);border-radius:99px;padding:15px 28px;font-weight:600}
+.shades{position:relative;height:92svh;min-height:520px;background:#999}
+.shades>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s}
+.shades .over{position:absolute;left:0;right:0;top:0;padding-top:56px;background:linear-gradient(rgba(10,20,17,.62),transparent);height:46%;color:#fff}
+.dots{position:absolute;bottom:56px;left:50%;transform:translateX(-50%);display:flex;gap:10px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);padding:10px;border-radius:99px;max-width:94vw}
+.dots button{width:clamp(36px,9vw,58px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:3px solid transparent;flex:none;width:clamp(34px,9vw,58px)}
+.dots img{width:100%;height:100%;object-fit:cover;transform:scale(3);transform-origin:50% 100%}
+.dots [aria-pressed=true]{border-color:var(--night)}
+.end{background:var(--moss);color:var(--night);padding-top:90px;padding-bottom:100px}
+.end h2{max-width:15ch}.end p{margin:20px 0 30px;font-size:18px;max-width:50ch}
+.end .legal{font-size:12.5px;margin-top:60px;max-width:80ch}
+@media(max-width:860px){
+ nav div a:not(.pill){display:none}
+ .hero .in{grid-template-columns:1fr}.quick{padding:16px}.quick .num{font-size:44px}.hero p{display:none}
+ .panels{flex-direction:column;height:760px}.panels b{font-size:21px}.panels span{padding:30px 16px 10px}
+ .cfg{grid-template-columns:1fr}.note{font-size:10px;padding:6px 10px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div class="note">Concept by Bello Tech Solutions. Not the official Marzel site.</div>
+<header class="hero">
+<img src="https://marzel.in/assets/6a1618c8-d8ed-42ba-b4b2-91324783aa2e" alt="Open office laid with Velora carpet tiles" id="heroimg">
+<nav><img src="https://marzel.in/images/logo.svg" alt="Marzel" onerror="this.outerHTML='<b>marzel</b>'"><div><a href="#range">Collection</a><a href="#plan">Plan your floor</a><a href="#shades">Shades</a><a class="pill" href="#plan">Count my boxes</a></div></nav>
+<div class="in pad">
+<div><h1>Your floor, counted to the box.</h1><p>Choose a tile, give us the room, and see the order before you pick up the phone.</p></div>
+<div class="quick"><label for="qa">Room area: <b id="qav">40</b> m²</label><input id="qa" type="range" min="10" max="300" value="40"><div class="num" id="qb">9 boxes</div><div id="qp"></div><a href="#plan">See it laid out</a></div>
+</div>
+</header>
+<section class="range pad" id="range"><div class="top"><h2>Seven floors to start from</h2><p>Open a panel to choose it. Your price and floor plan change with it.</p></div><div class="panels" id="panels"></div></section>
+<section class="stage pad" id="plan"><h2>Watch your floor go down</h2>
+<div class="cfg">
+<div class="view"><canvas id="cv" aria-label="Three dimensional preview of the tiled floor" role="img"></canvas></div>
+<div class="ctl">
+<label><span>Length <output id="lo"></output></span><input id="len" type="range" min="2" max="20" step="0.5" value="8"></label>
+<label><span>Width <output id="wo"></output></span><input id="wid" type="range" min="2" max="20" step="0.5" value="5"></label>
+<div class="sum" aria-live="polite"><div class="num"><span id="bx"></span><small>boxes of <b id="pn"></b></small></div><p id="det"></p><div class="price" id="pr"></div><p>Indicative, from the rates on marzel.in's calculator (22 Dec 2026). 5 m² per box is an example. Installation extra.</p><button id="copy">Copy my estimate</button><p id="ok"></p></div>
+</div></div>
+</section>
+<section class="shades" id="shades"><img id="sh" src="https://marzel.in/assets/20536926-770a-4e28-bca7-afb673c24c79" alt="Velora shade in a room"><div class="over pad"><h2>One range, six moods</h2></div><div class="dots" id="dots"></div></section>
+<section class="end pad"><h2>Sell the box, show the square metre</h2><p>On your Shopify product page this becomes price per m², add to cart in full boxes, and the floor preview your buyer can send to their team.</p><a class="pill" href="#plan">Try another room</a><p class="legal">Marzel name, logo and photographs belong to their owner and appear only to illustrate this proposal. This page takes no orders and collects no data.</p></section>
+<script>
+const A="https://marzel.in/assets/",$=id=>document.getElementById(id);
+const P=[["Velora","Nylon",231,"bc228252-4085-4826-83cb-dd424a83d2c0","#8f9c57"],["Terra Leaf","Nylon",310,"a19cbd8f-a3d9-4d00-8568-8361eb3c6f15","#a9aba8"],["Imperial","PP",135,"871e2010-65e8-45f1-adf1-bff47c0ee1de","#8a6252"],["Celestia","Signature Nylon",340,"640caef5-31e5-443b-a9a8-d8e703a3a1c8","#2b6f86"],["Forrest","Nylon",350,"c9b2dc78-0bf7-4a15-8ac9-24abcc1d9c07","#9fae7c"],["Melbourne","PP",127,"766d243c-c178-4d4a-a906-f5694c5d87fb","#4a4c50"],["Grid","PP",130,"54cfe5f6-7ee4-497b-93ce-951f90869b43","#66676b"]];
+const S=["6a1618c8-d8ed-42ba-b4b2-91324783aa2e","20536926-770a-4e28-bca7-afb673c24c79","7e49f0d1-432b-4580-97e9-b32ea15ad0f5","a92ebba6-f5b5-4170-bb08-a8a751a1b5de","f30e2c37-2b2d-4282-8424-d8d66b742359","bc228252-4085-4826-83cb-dd424a83d2c0"];
+const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+let cur=0,tex=null,raf=0,est="";
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const boxesFor=(area,tiles)=>Math.max(Math.ceil(area*1.05/5-1e-9),Math.ceil((tiles||0)*1.05/20-1e-9));
+P.forEach((p,i)=>{const b=document.createElement("button");b.innerHTML=`<img src="${A}${p[3]}" alt="" loading="lazy"><span><b>${p[0]}</b><small>${p[1]} · ₹${p[2]} per sq ft</small></span>`;b.setAttribute("aria-label",p[0]);b.onclick=()=>pick(i);$("panels").appendChild(b)});
+function pick(i){cur=i;[...$("panels").children].forEach((b,j)=>b.setAttribute("aria-pressed",i===j));tex=null;const im=new Image();im.onload=()=>{if(cur===i){tex=im;draw()}};im.src=A+P[i][3];quick();draw()}
+function quick(){const a=+$("qa").value,n=boxesFor(a);$("qav").textContent=a;$("qb").textContent=n+(n===1?" box":" boxes");$("qp").textContent=`${P[cur][0]}, about ${inr(n*5*10.7639*P[cur][2])}`}
+function draw(){
+ cancelAnimationFrame(raf);
+ const L=+$("len").value,W=+$("wid").value,nx=Math.ceil(L*2),ny=Math.ceil(W*2),n=nx*ny,area=L*W,bx=boxesFor(area,n),p=P[cur];
+ $("lo").textContent=L+" m";$("wo").textContent=W+" m";$("bx").textContent=bx;$("pn").textContent=p[0];
+ $("det").textContent=`${area} m², ${n} tiles of 50 × 50 cm, ${bx*20-n} spare`;
+ const total=inr(bx*5*10.7639*p[2]);$("pr").textContent=total;$("ok").textContent="";
+ est=`Marzel ${p[0]}: ${L} x ${W} m (${area} m2), ${bx} boxes, about ${total}`;
+ const c=$("cv"),s=Math.floor(1100/Math.max(nx,ny));c.width=nx*s;c.height=ny*s;const g=c.getContext("2d");
+ const tile=(x,y,k)=>{const X=x*s,Y=y*s;g.save();g.globalAlpha=k;g.translate(X+s/2,Y+s/2-(1-k)*s*1.6);if((x+y)%2)g.rotate(Math.PI/2);
+  if(tex){const w=tex.naturalWidth,h=tex.naturalHeight,q=h*.17;g.drawImage(tex,w*.36+((x*37+y*11)%5)*q*.12,h*.81,q,q,-s/2,-s/2,s,s)}else{g.fillStyle=p[4];g.fillRect(-s/2,-s/2,s,s)}
+  g.strokeStyle="rgba(10,20,17,.28)";g.lineWidth=1.5;g.strokeRect(-s/2,-s/2,s,s);g.restore()};
+ const t0=performance.now(),dur=900;
+ const frame=t=>{g.clearRect(0,0,c.width,c.height);let done=true;for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){const delay=(x+y)/(nx+ny)*dur;let k=still?1:Math.min(Math.max((t-t0-delay)/320,0),1);if(k<1)done=false;if(k>0)tile(x,y,1-Math.pow(1-k,3))}if(!done)raf=requestAnimationFrame(frame)};
+ if(still||document.hidden)frame(t0+9999);else raf=requestAnimationFrame(frame);
+}
+S.forEach((id,i)=>{const b=document.createElement("button");b.innerHTML=`<img src="${A}${id}" alt="" loading="lazy">`;b.setAttribute("aria-label","Shade "+(i+1));b.setAttribute("aria-pressed",i===1);b.onclick=()=>{[...$("dots").children].forEach(x=>x.setAttribute("aria-pressed",x===b));const im=$("sh");im.style.opacity=.15;const n=new Image();n.onload=n.onerror=()=>{im.src=n.src;im.style.opacity=1};n.src=A+id};$("dots").appendChild(b)});
+$("qa").oninput=()=>{quick();const a=+$("qa").value,l=Math.min(20,Math.max(2,Math.round(Math.sqrt(a*1.6)*2)/2));$("len").value=l;$("wid").value=Math.min(20,Math.max(2,Math.round(a/l*2)/2));draw()};
+$("len").oninput=$("wid").oninput=draw;
+$("copy").onclick=()=>{const d=()=>$("ok").textContent=est;navigator.clipboard?navigator.clipboard.writeText(est).then(d,d):d()};
+pick(0);
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){draw();o.disconnect()}},{threshold:.3}).observe($("cv"));
+</script></body></html>
