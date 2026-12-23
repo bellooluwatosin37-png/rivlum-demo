@@ -1,0 +1,192 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Books | Kute Blackson concept</title><meta name="description" content="The Magic of Surrender and You Are The One.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1a1240;--night2:#0f0a2a;--sun:#efa43c;--leaf:#10352b;--paper:#f6f5fa;--ink:#16131f;--mist:#b9b2d9;
+--d:'Bodoni Moda',Didot,'Bodoni 72',serif;--b:'Manrope',system-ui,sans-serif;--pad:clamp(20px,5vw,84px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.65 var(--b);background:var(--paper);color:var(--ink);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,.q{font-family:var(--d);font-weight:500;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(46px,7.4vw,118px)}
+h2{font-size:clamp(36px,5vw,76px)}
+h3{font-size:clamp(25px,2.4vw,36px);line-height:1.12}
+.lead{font-size:clamp(18px,1.6vw,22px);max-width:34em}
+.note{position:relative;z-index:30;background:var(--sun);color:#231500;font-size:13px;font-weight:700;text-align:center;padding:6px 14px}
+header.top{position:absolute;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px var(--pad);color:#fff}
+header.top img{width:168px;height:auto}
+nav{display:flex;gap:30px;font-size:15px;font-weight:600}
+nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .25s}
+nav a:hover,nav a[aria-current]{border-color:var(--sun)}
+#menu{display:none;background:none;border:1px solid #ffffff66;color:#fff;font:700 14px var(--b);padding:9px 16px;border-radius:40px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:40px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.sun{background:var(--sun);color:#221400}
+.btn.line{border-color:currentColor}
+.row{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+
+/* hero */
+.hero{position:relative;min-height:max(100svh,700px);background:var(--night);color:#fff;overflow:hidden;display:flex;align-items:center;padding:120px var(--pad) 60px;isolation:isolate}
+.hero .light{position:absolute;inset:-20%;z-index:-2;background:radial-gradient(38% 46% at 70% 38%,#f0a43ccc,transparent 70%),radial-gradient(40% 50% at 92% 80%,#8a2f8f99,transparent 70%),radial-gradient(50% 60% at 8% 100%,#2b3fb0aa,transparent 70%);animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-5%,3%) scale(1.08)}}
+.hero .man{position:absolute;bottom:0;right:2vw;height:90%;width:auto;max-width:none;z-index:-1;animation:rise 1.3s cubic-bezier(.2,.7,.1,1) both;filter:drop-shadow(0 30px 60px #00000055)}
+@keyframes rise{from{opacity:0;transform:translateY(60px)}}
+.hero h1{max-width:8.6em}
+.hero h1 span{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 i{display:block;font-style:normal;animation:line 1.1s cubic-bezier(.2,.7,.1,1) both}
+.hero h1 span:nth-child(2) i{animation-delay:.12s}
+.hero h1 span:nth-child(3) i{animation-delay:.24s}
+.hero h1 span:nth-child(4) i{animation-delay:.36s}
+@keyframes line{from{transform:translateY(105%)}}
+.hero .lead{margin-top:26px;color:#ece9fa;max-width:26em}
+.seen{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 44px;padding:30px var(--pad);background:var(--night2);color:var(--mist)}
+.seen b{font-family:var(--d);font-weight:500;font-size:24px;color:#fff}
+
+/* let go */
+.letgo{position:relative;background:var(--night2);color:#fff;min-height:640px;display:grid;place-items:center;text-align:center;padding:90px var(--pad);overflow:hidden}
+.letgo .words span{position:absolute;font-family:var(--d);font-size:clamp(22px,3.2vw,46px);color:var(--mist);transition:transform 2.6s cubic-bezier(.3,.1,.2,1),opacity 2.4s,filter 2.4s;pointer-events:none;white-space:nowrap}
+.letgo.holding .words span,.letgo.free .words span{opacity:0;filter:blur(10px);transform:translate(var(--x),var(--y)) rotate(var(--r))}
+.letgo .mid{position:relative;z-index:2;max-width:640px}
+.letgo h2{font-size:clamp(34px,4.4vw,64px)}
+.letgo p{margin:18px auto 0;max-width:30em;color:#d8d3ef}
+.hold{--p:0;margin-top:34px;width:156px;height:156px;border-radius:50%;border:0;cursor:pointer;color:#fff;font:700 15px var(--b);background:conic-gradient(var(--sun) calc(var(--p)*1%),#ffffff24 0);position:relative;touch-action:none;user-select:none}
+.hold::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--night2)}
+.hold span{position:relative;display:block;padding:0 18px}
+.letgo .after{opacity:0;transform:translateY(14px);transition:opacity .9s,transform .9s;margin-top:28px;min-height:96px}
+.letgo.free .after{opacity:1;transform:none}
+.letgo.free .after a{margin-top:16px}
+
+/* story */
+.story{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,6vw,100px);padding:clamp(70px,9vw,140px) var(--pad);align-items:center}
+.frame{position:relative;overflow:hidden;border-radius:240px 240px 6px 6px;clip-path:inset(0 0 0 0)}
+.frame img{width:100%;height:clamp(420px,56vw,760px);object-fit:cover;transform:scale(1.14);transition:transform 1.8s cubic-bezier(.2,.7,.1,1)}
+.frame.in img{transform:scale(1)}
+.story p{margin-top:24px;max-width:33em}
+.facts{margin-top:40px;border-top:1px solid #16131f26}
+.facts div{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid #16131f26}
+.facts b{font-family:var(--d);font-size:30px;font-weight:500;line-height:1.1}
+
+/* ways */
+.ways{background:var(--leaf);color:#fff;padding:clamp(70px,8vw,120px) var(--pad)}
+.ways>p{margin-top:18px;color:#cfe2da}
+.panels{display:flex;gap:12px;margin-top:48px;height:600px}
+.panel{position:relative;flex:1;min-width:0;border-radius:14px;overflow:hidden;cursor:pointer;transition:flex .8s cubic-bezier(.3,.7,.1,1);border:0;padding:0;color:#fff;text-align:left;font:inherit;background:#000}
+.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.66;transition:opacity .5s,transform 1.4s}
+.panel.on{flex:3.4}
+.panel.on img{opacity:.9;transform:scale(1.04)}
+.panel::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#06140fee)}
+.panel .t{position:absolute;left:24px;right:20px;bottom:24px;z-index:2}
+.panel h3{font-size:clamp(22px,1.9vw,32px)}
+.panel .more{max-height:0;opacity:0;overflow:hidden;transition:max-height .6s,opacity .4s}
+.panel.on .more{max-height:220px;opacity:1}
+.panel .more p{margin:12px 0 16px;max-width:30em;font-size:16px}
+.panel .more a{font-weight:700;color:var(--sun)}
+
+/* books */
+.books{background:var(--sun);color:#241500;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:40px;padding:clamp(60px,8vw,120px) var(--pad)}
+.books img{width:100%;filter:drop-shadow(0 34px 34px #5a2f0066);animation:float 7s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-16px)}}
+.books p{margin-top:20px;max-width:30em}
+.books .btn.dark{background:var(--ink);color:#fff}
+blockquote{font-family:var(--d);font-size:clamp(24px,2.6vw,38px);line-height:1.22;margin-top:40px;max-width:18em}
+cite{display:block;font:700 14px var(--b);margin-top:12px}
+
+/* talk */
+.talk{background:var(--paper);padding:clamp(70px,8vw,120px) 0;overflow:hidden}
+.talk .head{padding:0 var(--pad);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
+.talk .head p{max-width:30em;margin-top:14px}
+.run{display:flex;width:max-content;gap:56px;margin-top:44px;animation:run 46s linear infinite;font-family:var(--d);font-size:clamp(40px,6vw,92px);line-height:1.1;white-space:nowrap}
+.run.back{animation-direction:reverse;margin-top:8px;color:#5b4ea3}
+.run:hover{animation-play-state:paused}
+.run a{text-decoration:none}
+.run a:hover{color:var(--sun)}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* end */
+.end{position:relative;color:#fff;background:var(--night);isolation:isolate;padding:clamp(100px,12vw,190px) var(--pad);overflow:hidden}
+.end>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.55}
+.end::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#1a1240f2 20%,#1a124044)}
+.end h2{max-width:9em}
+footer{background:var(--night2);color:var(--mist);padding:56px var(--pad) 40px;display:grid;gap:30px}
+footer nav{flex-wrap:wrap;color:#fff}
+footer img{width:170px}
+footer small{font-size:13px;line-height:1.6;max-width:60em}
+
+/* inner pages */
+.phero{position:relative;background:var(--night);color:#fff;min-height:620px;display:flex;align-items:flex-end;padding:140px var(--pad) 70px;isolation:isolate;overflow:hidden}
+.phero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;z-index:-2;animation:zoom 14s ease-out both}
+@keyframes zoom{from{transform:scale(1.12)}}
+.phero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0f0a2af5 6%,#0f0a2a33 70%,#0f0a2a88)}
+.phero h1{max-width:10em}
+.phero p{margin-top:20px}
+.sec{padding:clamp(60px,8vw,120px) var(--pad)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:center}
+.two+.two{margin-top:clamp(70px,9vw,130px)}
+.two .frame img{height:clamp(380px,46vw,640px)}
+.two p{margin-top:20px;max-width:33em}
+.two .btn{margin-top:28px}
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:280px;gap:12px;padding:0 var(--pad) 100px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.gal img:first-child{grid-row:span 2}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px}
+.cards div{border-top:2px solid var(--ink);padding-top:20px}
+.cards p{margin-top:10px}
+.plan{max-width:900px}
+.plan h2{font-size:clamp(30px,3.4vw,48px);margin-top:64px}
+.plan ul{margin:22px 0 0 20px}
+.plan li{margin:10px 0}
+
+.reveal .go{opacity:1}
+@media (max-width:980px){
+ #menu{display:block}
+ header.top nav{display:none;position:absolute;left:14px;right:14px;top:78px;background:var(--night2);padding:22px;border-radius:14px;flex-direction:column;gap:12px}
+ header.top.open nav{display:flex}
+ .hero{align-items:flex-start;padding-top:124px;flex-direction:column;min-height:auto;padding-bottom:0}
+ .hero .man{position:relative;height:auto;width:min(92%,460px);right:auto;align-self:flex-end;margin-top:30px;max-width:100%}
+ .story,.books,.two{grid-template-columns:1fr}
+ .panels{flex-direction:column;height:auto}
+ .panel,.panel.on{flex:none;height:340px}
+ .panel .more{max-height:220px;opacity:1}
+ .panel:not(.on) .more p{display:none}
+ .panel:not(.on) .more{margin-top:8px}
+ .gal{grid-template-columns:1fr 1fr;grid-auto-rows:200px}
+ .gal img:first-child{grid-column:span 2;grid-row:span 1}
+ .cards{grid-template-columns:1fr}
+ .letgo .words span{font-size:20px;opacity:.55}
+ .letgo{min-height:700px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div class="note">Design concept by Bello Tech Solutions. This is not the official Kute Blackson website.</div>
+<div style="position:relative">
+<header class="top"><a href="index.html" aria-label="Home"><img src="https://kuteblackson.com/kute2021/wp-content/themes/kuteblackson/assets/img/logo-white.svg" alt="Kute Blackson"></a><button id="menu" aria-expanded="false">Menu</button><nav><a href="about.html">His story</a><a href="experiences.html">Experiences</a><a href="books.html" aria-current="page">Books</a><a href="speaking.html">Coaching and speaking</a><a href="plan.html">For Kute's team</a></nav></header>
+<section class="books" style="padding-top:150px;background:var(--sun)"><img src="https://kuteblackson.com/kute2021/wp-content/uploads/2021/02/Magic-YATO-updated-1-min.png" alt="The Magic of Surrender and You Are The One"><div><h1 style="font-size:clamp(44px,5.6vw,88px)">Books for the moment you stop pretending</h1></div></section>
+<section class="sec"><div class="cards" style="grid-template-columns:1fr 1fr;margin-top:0"><div><h3>The Magic of Surrender</h3><p>How to harness the power of surrender to live your highest purpose.</p><div class="row"><a class="btn sun" href="https://kuteblackson.com/books/themagicofsurrender/">Order the book</a></div></div>
+<div><h3>You. Are. The. One.</h3><p>Everything you need to reclaim your power, find your purpose and create the life you want.</p><div class="row"><a class="btn line" href="https://kuteblackson.com/books/themagicofsurrender/">Order the book</a></div></div></div>
+<blockquote>&ldquo;A unique message that will inspire you to fulfill your full potential.&rdquo;<cite>Jack Canfield, on You. Are. The. One.</cite></blockquote></section><section class="end"><img src="https://kuteblackson.com/kute2021/wp-content/uploads/2021/04/K1_7853-scaled.jpg" alt="Kute Blackson speaking to a room with raised hands" loading="lazy"><h2>Your time is now.</h2>
+<div class="row"><a class="btn sun" href="experiences.html">Choose an experience</a><a class="btn line" href="mailto:kuteblackson@kuteblackson.com">Write to Kute</a></div></section>
+</div>
+<footer><img src="https://kuteblackson.com/kute2021/wp-content/themes/kuteblackson/assets/img/logo-white.svg" alt="Kute Blackson"><nav><a href="index.html">Home</a><a href="about.html">His story</a><a href="experiences.html">Experiences</a><a href="books.html">Books</a><a href="speaking.html">Coaching and speaking</a><a href="plan.html">For Kute's team</a><a href="mailto:kuteblackson@kuteblackson.com">Contact</a></nav>
+<small>Concept prepared for Kute Blackson and his team. Photographs, book covers, quotes and biography belong to Kute Blackson and their authors, and are taken from kuteblackson.com. Nothing on this page collects information or takes payment.</small></footer>
+<script>
+const h=document.querySelector('header.top'),m=document.getElementById('menu');
+m&&m.addEventListener('click',()=>{m.setAttribute('aria-expanded',h.classList.toggle('open'))});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.frame').forEach(f=>io.observe(f));
+document.querySelectorAll('.panel').forEach(p=>{const on=()=>{document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('on',x===p))};
+ p.addEventListener('mouseenter',on);p.addEventListener('focusin',on);p.addEventListener('click',on)});
+const L=document.querySelector('.letgo');
+if(L){const b=L.querySelector('.hold'),t=b.querySelector('span');let p=0,d=false,last=0,raf;
+ const step=n=>{const dt=n-last;last=n;p=Math.max(0,Math.min(100,p+(d?dt/22:-dt/8)));b.style.setProperty('--p',p);
+  if(p>=100){L.classList.add('free');L.classList.remove('holding');t.textContent='Again';d=false;return}
+  if(d||p>0)raf=requestAnimationFrame(step)};
+ const start=e=>{e.preventDefault();if(L.classList.contains('free')){L.classList.remove('free');p=0;b.style.setProperty('--p',0);t.textContent='Hold to let go';return}
+  if(d)return;d=true;L.classList.add('holding');cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(step)};
+ const stop=()=>{if(!d)return;d=false;L.classList.remove('holding')};
+ b.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(v=>b.addEventListener(v,stop));
+ b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)start(e)});b.addEventListener('keyup',stop);}
+</script></body></html>
