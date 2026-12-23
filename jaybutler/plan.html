@@ -1,0 +1,157 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>The rebuild plan | Jay Butler design sample</title><meta name="description" content="Theme recommendation and rebuild plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600&family=Tinos&display=swap" rel="stylesheet"><style>
+:root{--navy:#001850;--white:#fff;--warm:#f7f4ee;--ink:#1b2238;--mute:#5a6072;--line:#dcd7cc;--tan:#8a4f22}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Libre Franklin',system-ui,sans-serif;background:var(--warm);color:var(--ink);line-height:1.6;font-size:16px}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:'Times New Roman',Tinos,Times,serif;font-weight:400;color:var(--navy);line-height:1.08;letter-spacing:-.01em}
+h1{font-size:clamp(2.6rem,6.4vw,5.2rem)}
+h2{font-size:clamp(2rem,4vw,3.2rem)}
+h3{font-size:1.55rem}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+:focus-visible{outline:3px solid var(--tan);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px;z-index:99}
+.note{background:var(--navy);color:#fff;text-align:center;font-size:.85rem;padding:8px 12px}
+header{background:var(--warm);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:76px;gap:16px}
+.bar img{width:196px}
+nav{display:flex;gap:26px;font-size:.95rem}
+nav a{text-decoration:none;padding:10px 0;background:linear-gradient(var(--navy),var(--navy)) left bottom/0 1px no-repeat;transition:background-size .35s}
+nav a:hover,nav a[aria-current]{background-size:100% 1px}
+.bagbtn{justify-self:end;background:none;border:0;font:inherit;cursor:pointer;min-height:44px;color:var(--navy)}
+.menu{display:none;background:none;border:0;font:inherit;min-height:44px;cursor:pointer;justify-self:start}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:var(--navy);color:#fff;border:1px solid var(--navy);text-decoration:none;font:600 .98rem 'Libre Franklin',sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.btn:hover{background:#0a2a7a}
+.btn.ghost{background:transparent;color:var(--navy)}.btn.ghost:hover{background:var(--navy);color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.hero{display:grid;grid-template-columns:5fr 6fr;min-height:calc(100vh - 115px);max-height:860px}
+.hero .txt{display:flex;flex-direction:column;justify-content:center;padding:56px clamp(22px,5vw,76px)}
+.hero p{max-width:40ch;margin:22px 0 32px;font-size:1.1rem;color:var(--mute)}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.hero .pic{position:relative;overflow:hidden;background:#cfd8de}
+.hero .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:drift 14s ease-out both}
+@keyframes drift{from{transform:scale(1.14)}to{transform:scale(1)}}
+.rise{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+section{padding:clamp(64px,9vw,118px) 0}
+.cab{background:#fff}
+.cab .grid{display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px,5vw,72px);align-items:center}
+.stage{aspect-ratio:3/2;display:grid;place-items:center;background:#fff;overflow:hidden}
+.stage img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:opacity .35s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.stage img.out{opacity:0;transform:translateX(-26px)}
+.sw{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.sw button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.18);cursor:pointer;background:var(--c);position:relative;transition:transform .25s,box-shadow .25s}
+.sw button:hover{transform:translateY(-3px)}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--navy)}
+.cname{font-family:'Times New Roman',Tinos,serif;font-size:1.5rem;color:var(--navy);margin-top:22px}
+.avail{color:var(--mute);font-size:.93rem;margin-bottom:22px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.trio a{background:var(--warm);text-decoration:none;padding:0 0 28px;overflow:hidden}
+.trio .im{background:#fff;aspect-ratio:4/3;overflow:hidden}
+.trio img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.trio a:hover img{transform:scale(1.07)}
+.trio h3,.trio p{padding:0 24px}.trio h3{margin:22px 0 6px}.trio p{color:var(--mute);font-size:.95rem}
+.width{background:var(--navy);color:#fff}
+.width h2{color:#fff}
+.width .grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(28px,6vw,90px);align-items:center}
+.width p{margin:18px 0 28px;color:#c9d0e6;max-width:46ch}
+.width .btn{background:#fff;color:var(--navy);border-color:#fff}
+.width .ph{background:#fff;padding:18px}
+.story{display:grid;grid-template-columns:6fr 5fr;gap:clamp(28px,6vw,90px);align-items:center}
+.story img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.story p{margin-top:18px;max-width:52ch}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+footer{border-top:1px solid var(--line);padding:46px 0;font-size:.9rem;color:var(--mute)}
+footer img{width:160px;margin-bottom:14px}
+.head{padding:56px 0 28px}
+.head p{color:var(--mute);max-width:54ch;margin-top:14px}
+.filters{position:sticky;top:77px;z-index:10;background:var(--warm);border-block:1px solid var(--line);padding:14px 0}
+.filters .wrap{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+.filters label{font-size:.9rem;display:flex;gap:8px;align-items:center}
+select{font:inherit;min-height:44px;padding:0 12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+#count{margin-left:auto;color:var(--mute);font-size:.92rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 22px;padding:36px 0 90px}
+.card{text-decoration:none;animation:rise .5s both}
+.card .im{background:#fff;aspect-ratio:4/3;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .6s}
+.card:hover img{transform:scale(1.06)}
+.card h3{font-size:1.25rem;margin-top:14px}
+.card p{font-size:.9rem;color:var(--mute)}
+.pdp{display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px,5vw,70px);padding:40px 0 90px;align-items:start}
+.pdp .media{position:sticky;top:100px;background:#fff}
+.pdp h1{font-size:clamp(2.2rem,4vw,3.2rem)}
+.price{font-size:1.25rem;margin:8px 0 6px}
+.field{border-top:1px solid var(--line);padding:20px 0}
+.field .lab{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:.95rem}
+.seg{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;border:1px solid var(--navy)}
+.seg button{min-height:50px;background:transparent;border:0;font:inherit;cursor:pointer;color:var(--navy)}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px;margin-top:12px}
+.sizes button{min-height:46px;border:1px solid var(--line);background:#fff;font:inherit;cursor:pointer}
+.sizes button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sizes button[disabled]{color:#9a9ca5;text-decoration:line-through;cursor:not-allowed;background:transparent}
+.hint{font-size:.9rem;color:var(--mute);margin-top:10px;min-height:1.4em}
+.buy{width:100%}
+details{border-top:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;min-height:30px}
+details p,details ul{margin-top:10px;color:var(--mute)}
+details ul{padding-left:18px}
+.drawer{position:fixed;inset:0 0 0 auto;width:min(400px,92vw);background:#fff;z-index:40;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.7,.2,1);padding:28px;overflow:auto;box-shadow:-20px 0 60px rgba(0,24,80,.18);visibility:hidden}
+.drawer.open{transform:none;visibility:visible}
+.line{display:flex;gap:14px;border-bottom:1px solid var(--line);padding:16px 0}
+.line img{width:96px;height:72px;object-fit:contain}
+.plan{max-width:820px}
+.plan h2{font-size:2rem;margin:48px 0 14px}
+.plan p,.plan li{margin-bottom:10px}
+.plan ul,.plan ol{padding-left:20px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--line);padding:12px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+@media(max-width:880px){
+.menu{display:block}
+nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--warm);flex-direction:column;gap:0;padding:8px 4vw 18px;border-bottom:1px solid var(--line)}
+nav.open{display:flex}
+.bar{min-height:66px}.bar img{width:150px}
+.hero{grid-template-columns:1fr;max-height:none;min-height:0}
+.hero .pic{order:-1;height:54vh}
+.hero .txt{padding:36px 4vw 52px}
+.cab .grid,.width .grid,.story,.pdp{grid-template-columns:1fr}
+.trio{grid-template-columns:1fr}
+.cards{grid-template-columns:1fr 1fr;gap:28px 14px}
+.pdp .media{position:static}
+.filters{position:static}
+#count{margin-left:0;width:100%}
+}
+@media(max-width:480px){.cards{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="note">A design sample built for Jay Butler by Bello Tech Solutions</div>
+<header><div class="wrap bar"><button class="menu" aria-expanded="false">Menu</button><nav aria-label="Main"><a href="loafers.html">Shop loafers</a><a href="product.html">Millbank</a><a href="index.html#wide">Wide width</a><a href="plan.html" aria-current="page">The rebuild plan</a></nav>
+<a href="index.html" aria-label="Jay Butler home"><img src="https://jaybutler.com/cdn/shop/files/logo_800x.png" alt="Jay Butler"></a><button class="bagbtn">Bag (0)</button></div></header>
+<main id="main"><div class="wrap plan" style="padding:56px 0 90px"><h1 class="rise">How I would rebuild Jay Butler</h1><p class="rise d1" style="margin-top:18px">Based on the public store on 23 December 2026. I have not seen your admin, apps or analytics.</p>
+<h2>What I noticed on the current store</h2><ul>
+<li>The top banner still asks shoppers to order by 12/22 for Christmas arrival.</li>
+<li>Wide width lives on separate product listings, reached through a link in the description.</li>
+<li>On the Millbank page, many leather swatches are crossed out and the chosen leather is not named beside them.</li>
+<li>On that page, 23 of 36 visible images had no alt text, and the viewport setting limits pinch zoom on some phones. Both matter for WCAG 2.2 AA.</li></ul>
+<h2>Theme: I would choose Prestige</h2><div class="scroll"><table><tr><th></th><th>Prestige</th><th>Broadcast</th></tr><tr><th>Theme Store price, one-time</th><td>$400</td><td>$420</td></tr><tr><th>Developer</th><td>Maestrooo</td><td>Presidio</td></tr><tr><th>Leans toward</th><td>Quiet, editorial, premium. Listed as accessibility-focused.</td><td>Flexible sections and promotion tools.</td></tr></table></div>
+<p>Both list size charts and colour swatches. Your brand sells on craft more than promotions, so Prestige is the closer fit. Before committing I would test both against your apps on an unpublished copy of the store. Theme listings were checked on 20 December 2026.</p>
+<h2>What stays</h2><ul><li>Navy #001850, Times New Roman with a clean sans serif, white and warm white.</li><li>Your existing photography. No new shoot.</li><li>Gorgias, Klaviyo, AfterShip and Alia, each tested on the new theme before launch.</li><li>Existing product and page addresses, with redirects for any that must change.</li></ul>
+<h2>Ready for sneakers in 2027</h2><p>Navigation and collections organised by footwear type, so a sneaker category slots in beside loafers without a redesign.</p>
+<h2>Proposed order of work</h2><ol><li>Audit of the store, apps, analytics and search addresses.</li><li>Design of home, collection and product pages for your approval.</li><li>Build on an unpublished theme copy.</li><li>App, tracking, mobile, speed and accessibility testing. Your independent auditor reviews here.</li><li>Launch, then watch orders, errors and search traffic.</li></ol>
+<p>Indicative time: 6 to 8 weeks, allowing for part-time review cycles. Theme and app charges are listed separately from the build fee.</p></div></main>
+<aside class="drawer" aria-label="Your bag"><button class="btn ghost" id="close">Close</button><h2 style="margin-top:22px">Your bag</h2><div id="lines"></div><p class="hint">Sample only. Nothing is sold or charged here.</p></aside>
+<footer><div class="wrap"><img src="https://jaybutler.com/cdn/shop/files/logo_800x.png" alt="Jay Butler"><p>Website concept by Bello Tech Solutions. Not the official Jay Butler site. Orders and forms do not send. Product photos belong to Jay Butler; prices and stock were read from jaybutler.com on 23 December 2026 and may have changed.</p></div></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const nav=$('nav'),mb=$('.menu');mb.onclick=()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.reveal').forEach(e=>io.observe(e));
+const dr=$('.drawer');let bag=[];try{bag=JSON.parse(sessionStorage.getItem('jb')||'[]')}catch(e){}
+function paint(){$('.bagbtn').textContent='Bag ('+bag.length+')';$('#lines').innerHTML=bag.length?bag.map(b=>`<div class="line"><img src="${b.img}" alt=""><div><strong>${b.t}</strong><br>${b.c}<br>Size ${b.s}, ${b.w}<br>$229</div></div>`).join(''):'<p style="margin-top:20px">Your bag is empty.</p>'}
+$('.bagbtn').onclick=()=>{dr.classList.add('open');$('#close').focus()};$('#close').onclick=()=>{dr.classList.remove('open');$('.bagbtn').focus()};
+addEventListener('keydown',e=>{if(e.key==='Escape')dr.classList.remove('open')});paint();
+</script></body></html>
