@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>AWC Software | Oracle, SAP, ServiceNow and workflow automation</title><meta name="description" content="AWC Software helps enterprises run Oracle, SAP, ServiceNow, Salesforce, Microsoft and low code platforms, with 18+ years of delivery.">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700;800&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet"><style>
+:root{--ink:#0e1330;--navy:#1b2470;--blue:#3346c9;--red:#da2430;--mist:#eef1fb;--line:#d9ddef;--grey:#565d7e}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font:400 17px/1.65 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit}
+h1,h2,h3{font-family:"Schibsted Grotesk",system-ui,sans-serif;line-height:1.04;letter-spacing:-.025em;font-weight:800}
+h1{font-size:clamp(42px,6.4vw,92px)}h2{font-size:clamp(32px,4vw,56px)}h3{font-size:24px;letter-spacing:-.01em}
+.w{width:min(1240px,100% - 40px);margin:0 auto}
+.note{background:var(--ink);color:#cfd4f5;font-size:12.5px;text-align:center;padding:7px 16px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:76px}
+header img{height:42px}
+nav{display:flex;gap:28px;align-items:center;font-size:15px;font-weight:600}
+nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}nav a[aria-current],nav a:hover{border-color:var(--red)}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:15px 28px;border-radius:4px;border:0;font-size:16px;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:#b41a25;transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:4px;padding:9px 14px;font:600 14px "Instrument Sans",system-ui,sans-serif;color:var(--ink)}
+.hero{position:relative;background:var(--ink);color:#fff;overflow:hidden;padding:84px 0 0}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.75}
+.hero .w{position:relative}
+.hero h1{font-size:clamp(42px,5.4vw,76px)}
+.hero p{max-width:56ch;color:#c5cbee;font-size:20px;margin:26px 0 34px}
+.acts{display:flex;gap:14px;flex-wrap:wrap}
+.hero .flow p{max-width:none;margin:0 0 22px}.hero .flow p.detail{margin:20px 0 0;color:#fff;font-size:17px}
+.hgrid{display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center}
+.hwin{position:relative;height:500px;border-radius:220px 220px 6px 6px;overflow:hidden;border:1px solid #39428c;background:#1b2470}
+.hwin figure{position:absolute;inset:0;opacity:0;transition:opacity 1.1s}
+.hwin figure.on{opacity:1}.hwin img{width:100%;height:100%;object-fit:cover}
+.hwin figure.on img{animation:drift 6s ease-out both}
+@keyframes drift{from{transform:scale(1.14)}to{transform:scale(1)}}
+.hwin figcaption{position:absolute;left:0;bottom:0;right:0;padding:60px 24px 20px;background:linear-gradient(transparent,rgba(14,19,48,.92));font:700 22px "Schibsted Grotesk",system-ui,sans-serif}
+.flow{position:relative;margin-top:70px;border-top:1px solid #2a3270;padding:30px 0 34px}
+.flow .lbl{color:#9aa3d8;font-size:14px;margin-bottom:22px}
+.track{display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.track:before,.track:after{content:"";position:absolute;left:10%;right:10%;top:9px;height:2px;background:#2f3880}
+.track:after{background:var(--red);right:auto;width:var(--p,0%);transition:width .7s ease}
+.step{text-align:center;color:#8890c4;font-weight:600;font-size:15px;transition:color .3s;cursor:pointer;background:none;border:0;font-family:inherit}
+.step i{display:block;width:20px;height:20px;border-radius:50%;background:var(--ink);border:2px solid #4750a0;margin:0 auto 14px;position:relative;z-index:1;transition:.3s}
+.step.on{color:#fff}.step.on i{background:var(--red);border-color:var(--red)}
+.step.now i{box-shadow:0 0 0 8px rgba(218,36,48,.25)}
+.detail{min-height:28px;text-align:center;margin-top:20px;color:#fff;font-size:17px}
+section{padding:104px 0}
+.lead{color:var(--grey);font-size:19px;max-width:60ch;margin-top:18px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:46px 0 0;border-bottom:2px solid var(--line)}
+.tabs button{background:none;border:0;font:700 17px "Schibsted Grotesk",system-ui,sans-serif;padding:16px 22px;color:var(--grey);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--red)}
+.panel{display:none;grid-template-columns:1.25fr 1fr;gap:0;background:var(--mist)}
+.panel.on{display:grid;animation:wipe .6s ease}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.panel .pic{min-height:430px;background:var(--navy) center/cover}
+.panel .txt{padding:52px 46px}
+.panel ul{list-style:none;margin:26px 0 30px}.panel li{padding:13px 0;border-bottom:1px solid var(--line);font-weight:600}
+.clients{background:var(--navy);color:#fff}
+.logos{display:grid;grid-template-columns:repeat(8,1fr);gap:1px;background:#343e8f;margin-top:50px;border:1px solid #343e8f}
+.logos div{background:var(--navy);height:108px;display:flex;align-items:center;justify-content:center;padding:18px;transition:background .25s}
+.logos div:hover{background:#2a3699}.logos img{max-height:54px;max-width:100%;object-fit:contain}
+.cases{margin-top:52px;border-top:2px solid var(--ink)}
+.case{display:grid;grid-template-columns:120px 1.2fr 1.3fr 220px;gap:30px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+.case span{font-weight:700;color:var(--red);font-size:14px}.case p{color:var(--grey)}
+.case .ph{height:136px;width:220px;object-fit:cover;filter:saturate(.25);transition:filter .4s,transform .4s}
+.case:hover .ph{filter:saturate(1);transform:scale(1.04)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:56px}
+.facts b{display:block;font:800 clamp(48px,6vw,86px)/1 "Schibsted Grotesk",system-ui,sans-serif;color:var(--navy);letter-spacing:-.04em}
+.facts p{margin-top:10px;color:var(--grey);border-top:3px solid var(--red);padding-top:12px}
+.quote{background:var(--mist)}.quote blockquote{font:600 clamp(24px,2.8vw,38px)/1.35 "Schibsted Grotesk",system-ui,sans-serif;max-width:30ch;letter-spacing:-.015em}
+.quote cite{display:block;margin-top:28px;font-style:normal;color:var(--grey)}
+.cta{background:var(--red);color:#fff;padding:84px 0}.cta .w{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.cta .btn{background:#fff;color:var(--ink)}
+footer{background:var(--ink);color:#aab1e0;padding:66px 0 30px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+footer b{color:#fff;display:block;margin-bottom:10px}footer a{text-decoration:none}
+footer small{display:block;margin-top:46px;border-top:1px solid #2a3270;padding-top:22px}
+.phead{background:var(--ink);color:#fff;padding:88px 0}.phead p{color:#c5cbee;max-width:58ch;font-size:20px;margin-top:22px}
+.svc{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.svc a{display:block;text-decoration:none;padding:30px 26px 30px 0;border-bottom:1px solid var(--line);transition:padding .25s,background .25s}
+.svc a:hover{background:var(--mist);padding-left:22px}.svc p{color:var(--grey);margin-top:8px;font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.two img{width:100%;height:520px;object-fit:cover}
+details{border-bottom:1px solid var(--line);padding:20px 0}summary{font:700 20px "Schibsted Grotesk",system-ui,sans-serif;cursor:pointer}details p{color:var(--grey);margin-top:12px}
+.phase{display:grid;grid-template-columns:70px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
+.phase b{font:800 40px/1 "Schibsted Grotesk",system-ui,sans-serif;color:var(--red)}
+form{display:grid;gap:16px}input,textarea,select{font:inherit;padding:15px;border:1.5px solid var(--line);border-radius:4px;width:100%}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.offices div{padding:18px 0;border-bottom:1px solid var(--line)}
+@media(max-width:1020px){.logos{grid-template-columns:repeat(4,1fr)}.case{grid-template-columns:1fr 200px}.case span,.case p{grid-column:1}.case .ph{grid-column:2;grid-row:1/span 3;width:200px}}
+@media(max-width:820px){
+ .hgrid{grid-template-columns:1fr;gap:36px}.hwin{height:340px;border-radius:170px 170px 6px 6px}.hero{padding-top:52px}
+ .burger{display:block}nav{display:none;position:absolute;left:0;right:0;top:76px;background:#fff;flex-direction:column;padding:20px;border-bottom:1px solid var(--line)}nav.open{display:flex}
+ section{padding:68px 0}.panel.on,.two,.svc,footer .cols{grid-template-columns:1fr}.panel .pic{min-height:240px}.panel .txt{padding:32px 22px}
+ .facts{grid-template-columns:1fr 1fr}.logos{grid-template-columns:repeat(2,1fr)}
+ .case{display:block}.case .ph{width:100%;height:180px;margin-top:14px}
+ .track{grid-template-columns:repeat(5,1fr)}.step{font-size:11px;line-height:1.3}
+ .two img{height:300px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style></head><body>
+<div class="note">Design concept by Bello Tech Solutions. This is not the official AWC Software website.</div>
+<header><div class="w"><a href="index.html"><img src="https://www.awcsoftware.com/assets/Awc_Logo-BWamx7Es.png" alt="AWC Software"></a><button class="burger" aria-expanded="false">Menu</button><nav><a href="index.html" aria-current=page>Home</a><a href="services.html">Services</a><a href="sap.html">SAP</a><a href="work.html">Work</a><a href="about.html">About</a><a href="plan.html">For the AWC team</a><a class="btn" href="contact.html">Talk to us</a></nav></div></header>
+<div class="hero"><canvas aria-hidden="true"></canvas><div class="w"><div class="hgrid"><div><h1>Enterprise systems that keep your work moving.</h1><p>Oracle, SAP, ServiceNow, Salesforce, Microsoft and low code, implemented and supported by a CMMI Level 3 appraised company.</p><div class="acts"><a class="btn" href="contact.html">Talk to a specialist</a><a class="btn ghost" href="work.html">See our work</a></div></div><div class="hwin"><figure class="on"><img src="https://awc-s3-bucket.s3.ap-south-1.amazonaws.com/website-assets/HomeBanner/aws-banner-6.webp" alt="Oracle Fusion"><figcaption>Oracle Fusion</figcaption></figure><figure class=""><img src="https://awc-s3-bucket.s3.ap-south-1.amazonaws.com/website-assets/HomeBanner/sap-webp.webp" alt="SAP Center of Excellence"><figcaption>SAP Center of Excellence</figcaption></figure><figure class=""><img src="https://awc-s3-bucket.s3.ap-south-1.amazonaws.com/website-assets/HomeBanner/Digital-final1.webp" alt="Digital transformation"><figcaption>Digital transformation</figcaption></figure><figure class=""><img src="https://awc-s3-bucket.s3.ap-south-1.amazonaws.com/website-assets/HomeBanner/aws-banner-2.avif" alt="Microsoft technologies"><figcaption>Microsoft technologies</figcaption></figure></div></div><div class="flow"><p class="lbl">How an accounts payable workflow moves once it is automated. Press any step.</p><div class="track"><button class="step"><i></i>Received</button><button class="step"><i></i>Read</button><button class="step"><i></i>Matched</button><button class="step"><i></i>Approved</button><button class="step"><i></i>Posted</button></div><p class="detail" aria-live="polite"></p></div></div></div>
+<section><div class="w"><h2>Choose the platform you run.</h2><p class="lead">Pick one to see what AWC does with it.</p><div class="tabs" role="tablist"><button role="tab" data-t="p-oracle" aria-selected="true">Oracle</button><button role="tab" data-t="p-sap" aria-selected="false">SAP</button><button role="tab" data-t="p-now" aria-selected="false">ServiceNow</button><button role="tab" data-t="p-sf" aria-selected="false">Salesforce</button><button role="tab" data-t="p-ms" aria-selected="false">Microsoft</button><button role="tab" data-t="p-lcnc" aria-selected="false">Low code</button></div><div class="panel on" id="p-oracle"><div class="pic" style="background-image:url(https://awc-s3-bucket.s3.ap-south-1.amazonaws.com/website-assets/HomeBanner/aws-banner-6.webp)" role="img" aria-label="Oracle services"></div><div class="txt"><h3>Oracle</h3><p class="lead">Delivering Oracle Fusion Applications that are future-ready, with precision and intelligence.</p><ul><li>Oracle Fusion Applications</li><li>Oracle E-Business Suite</li><li>Upgrades and off-hours support</li></ul><a class="btn" href="contact.html">Ask about Oracle</a></div></div><div class="panel" id="p-sap"><div class="pic" style="background-image:url(https://awc-s3-bucket.s3.ap-south-1.amazonaws.com/website-assets/HomeBanner/sap-webp.webp)" role="img" aria-label="SAP services"></div><div class="txt"><h3>SAP</h3><p class="lead">SAP solutions that streamline operations, increase visibility and accelerate growth.</p><ul><li>Consulting and roadmap planning</li><li>Implementation and integration</li><li>Support and managed services</li></ul><a class="btn" href="sap.html">See SAP services</a></div></div><div class="panel" id="p-now"><div class="pic" style="background-image:url(https://awc-s3-bucket.s3.ap-south-1.amazonaws.com/website-assets/HomeBanner/servicenow-jpg.jpeg)" role="img" aria-label="ServiceNow services"></div><div class="txt"><h3>ServiceNow</h3><p class="lead">ServiceNow implementation, from first workflow to day-to-day support.</p><ul><li>Implementation</li><li>Workflow design</li><li>Support</li></ul><a class="btn" href="contact.html">Ask about ServiceNow</a></div></div><div class="panel" id="p-sf"><div class="pic" style="background-image:url(https://awc-s3-bucket.s3.ap-south-1.amazonaws.com/website-assets/servicespage/sale-services/aws-sale-hero.avif)" role="img" aria-label="Salesforce services"></div><div class="txt"><h3>Salesforce</h3><p class="lead">Sales efficiency through structured automation and intelligent data processes.</p><ul><li>Sales workflow automation</li><li>Data processes</li><li>Salesforce integration</li></ul><a class="btn" href="contact.html">Ask about Salesforce</a></div></div><div class="panel" id="p-ms"><div class="pic" style="background-image:url(https://awc-s3-bucket.s3.ap-south-1.amazonaws.com/website-assets/HomeBanner/aws-banner-2.avif)" role="img" aria-label="Microsoft services"></div><div class="txt"><h3>Microsoft</h3><p class="lead">A Center of Excellence for Microsoft technologies, including Dynamics.</p><ul><li>Dynamics automation</li><li>Cloud applications</li><li>Product engineering</li></ul><a class="btn" href="contact.html">Ask about Microsoft</a></div></div><div class="panel" id="p-lcnc"><div class="pic" style="background-image:url(https://awc-s3-bucket.s3.ap-south-1.amazonaws.com/website-assets/HomeBanner/lcnc-final.webp)" role="img" aria-label="Low code services"></div><div class="txt"><h3>Low code</h3><p class="lead">Low code and no code solutions, including Newgen based business workflows.</p><ul><li>Newgen solutions</li><li>BPM and workflow</li><li>Integration with Oracle, SAP and Baan</li></ul><a class="btn" href="contact.html">Ask about Low code</a></div></div></div></section>
+<section class="clients"><div class="w"><h2>Trusted by teams you know.</h2><div class="logos"><div><img src="https://www.awcsoftware.com/assets/AirtelWhite%201-CB6V3uZ4.svg" alt="Airtel" loading="lazy"></div><div><img src="https://www.awcsoftware.com/assets/PWCWhite-CjbrnvhD.svg" alt="PwC" loading="lazy"></div><div><img src="https://www.awcsoftware.com/assets/EYWhite-BaYGhMli.svg" alt="EY" loading="lazy"></div><div><img src="https://www.awcsoftware.com/assets/DelloitteWhite-DtQ2pZdz.svg" alt="Deloitte" loading="lazy"></div><div><img src="https://www.awcsoftware.com/assets/Indigo-B7vXNPmd.png" alt="IndiGo" loading="lazy"></div><div><img src="https://www.awcsoftware.com/assets/Honda-D7rcRqPn.png" alt="Honda" loading="lazy"></div><div><img src="https://www.awcsoftware.com/assets/WiproWhite%201-Dz2Sc2wz.svg" alt="Wipro" loading="lazy"></div><div><img src="https://www.awcsoftware.com/assets/ThermaxWhite%201-BkXarUSK.svg" alt="Thermax" loading="lazy"></div><div><img src="https://www.awcsoftware.com/assets/GenpactWhite-BCK2bxby.svg" alt="Genpact" loading="lazy"></div><div><img src="https://www.awcsoftware.com/assets/MothersonSumiWhite-BUc_jsdR.svg" alt="Motherson Sumi" loading="lazy"></div><div><img src="https://www.awcsoftware.com/assets/BajajFinservWhite-DvDFbNBA.svg" alt="Bajaj Finserv" loading="lazy"></div><div><img src="https://www.awcsoftware.com/assets/PeopleStrongWhite%201-CRXx1jj3.svg" alt="PeopleStrong" loading="lazy"></div><div><img src="https://www.awcsoftware.com/assets/ReNewWhite-aFY1rljX.svg" alt="ReNew" loading="lazy"></div><div><img src="https://www.awcsoftware.com/assets/CoforgeWhite-gNSiu1_y.svg" alt="Coforge" loading="lazy"></div><div><img src="https://www.awcsoftware.com/assets/EXLWhite-DSxbvqEe.svg" alt="EXL" loading="lazy"></div><div><img src="https://www.awcsoftware.com/assets/OracleWhite-C4Wn2uP5.svg" alt="Oracle" loading="lazy"></div></div></div></section>
+<section><div class="w"><h2>Work that changed how a team operates.</h2><div class="cases"><article class="case"><span>Microsoft</span><h3>AP automation with Microsoft Dynamics</h3><p>A complete transformation of the accounts payable process through intelligent workflow automation.</p><img class="ph" src="https://images.unsplash.com/photo-1560250056-07ba64664864?w=1200&auto=format&fit=crop&q=70" alt="" loading="lazy"></article><article class="case"><span>SAP</span><h3>Transforming SAP HANA operations</h3><p>Stability, speed and cost efficiency through a fully managed SAP HANA service model.</p><img class="ph" src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&auto=format&fit=crop&q=70" alt="" loading="lazy"></article><article class="case"><span>Workflow</span><h3>Automated e-billing for large-scale logistics</h3><p>Billing, delivery and customer acknowledgments brought into one digital system.</p><img class="ph" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&auto=format&fit=crop&q=70" alt="" loading="lazy"></article><article class="case"><span>Salesforce</span><h3>Salesforce sales workflow transformation</h3><p>Sales efficiency raised through structured automation and intelligent data processes.</p><img class="ph" src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1200&auto=format&fit=crop&q=70" alt="" loading="lazy"></article></div></div></section>
+<section style="padding-top:0"><div class="w"><h2>The size of the team behind you.</h2><div class="facts"><div><b>18+</b><p>years delivering technology solutions</p></div><div><b>700+</b><p>consultants, developers and techies</p></div><div><b>80+</b><p>active client accounts</p></div><div><b>3</b><p>countries with offices: India, the UAE and the USA</p></div></div></div></section>
+<section class="quote"><div class="w"><blockquote>“AWC's commitment, quality resources, and consistent Sr. Management interaction for last 8 yrs has kept them much ahead of other competitors.”</blockquote><cite>Satya Prakash, Head of ERP Practice, Path Infotech Ltd</cite></div></section>
+<div class="cta"><div class="w"><h2>Tell us what is slowing you down.</h2><a class="btn" href="contact.html">Talk to a specialist</a></div></div>
+<footer><div class="w"><div class="cols"><div><b>India</b>Noida (head office), Gurugram, Pune<br><a href="tel:+919717447766">+91 9717447766</a><br><a href="mailto:sales@awcsoftware.com">sales@awcsoftware.com</a></div><div><b>UAE and GCC</b>Business Bay, Dubai<br><a href="tel:+971563847113">+971 563847113</a><br><a href="mailto:dsales@awcsoftware.com">dsales@awcsoftware.com</a></div><div><b>USA</b>Princeton, New Jersey<br><a href="mailto:contact@awcsoftware.com">contact@awcsoftware.com</a></div></div>
+<small>Design concept by Bello Tech Solutions. Text, logos and images belong to AWC Software or their owners and are taken from awcsoftware.com for this preview.</small></div></footer>
+<script>
+var b=document.querySelector('.burger');if(b)b.onclick=function(){var n=document.querySelector('nav');n.classList.toggle('open');b.setAttribute('aria-expanded',n.classList.contains('open'))};
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var st=[].slice.call(document.querySelectorAll('.step'));
+if(st.length){var D=['An invoice arrives by email, scan or upload.','The key details are read from the page.','It is matched to the purchase order.','The right person approves it.','It is posted to the ERP, ready for payment.'],i=0,t;
+ var show=function(k){i=k;st.forEach(function(s,n){s.classList.toggle('on',n<=k);s.classList.toggle('now',n===k)});document.querySelector('.track').style.setProperty('--p',(k*20)+'%');document.querySelector('.detail').textContent=D[k]};
+ st.forEach(function(s,n){s.onclick=function(){clearInterval(t);show(n)}});show(0);if(!rm)t=setInterval(function(){show((i+1)%5)},2200)}
+var tb=[].slice.call(document.querySelectorAll('.tabs button'));
+tb.forEach(function(x){x.onclick=function(){tb.forEach(function(y){y.setAttribute('aria-selected',y===x)});document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id===x.dataset.t)})}});
+var hf=document.querySelectorAll('.hwin figure'),hi=0;if(hf.length&&!rm)setInterval(function(){hf[hi].classList.remove('on');hi=(hi+1)%hf.length;hf[hi].classList.add('on')},4200);
+var c=document.querySelector('.hero canvas');
+if(c){var g=c.getContext('2d'),W,H,T=0;var size=function(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight};size();addEventListener('resize',function(){size();draw()});
+ var draw=function(){g.clearRect(0,0,W,H);var cx=W*.82,cy=H*.34;for(var r=0;r<5;r++){var rx=150+r*92,ry=58+r*38;g.save();g.translate(cx,cy);g.rotate(-.42);g.strokeStyle=r===2?'rgba(218,36,48,.55)':'rgba(110,128,235,.26)';g.lineWidth=1.3;g.beginPath();g.ellipse(0,0,rx,ry,0,0,7);g.stroke();var a=T*(.6-r*.08)+r*1.7;g.fillStyle=r===2?'#ff4a55':'#9aa8ff';g.beginPath();g.arc(Math.cos(a)*rx,Math.sin(a)*ry,r===2?6:3.5,0,7);g.fill();g.restore()}};
+ draw();if(!rm){(function loop(){T+=.008;draw();requestAnimationFrame(loop)})()}}
+var f=document.querySelector('form');if(f)f.onsubmit=function(e){e.preventDefault();document.querySelector('#sent').textContent='This is a design concept, so nothing was sent. On the live site this goes to your sales team.'};
+</script></body></html>

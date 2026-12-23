@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>First observations for AWC Software</title><meta name="description" content="What we noticed on awcsoftware.com and how we would rebuild it.">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700;800&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet"><style>
+:root{--ink:#0e1330;--navy:#1b2470;--blue:#3346c9;--red:#da2430;--mist:#eef1fb;--line:#d9ddef;--grey:#565d7e}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font:400 17px/1.65 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit}
+h1,h2,h3{font-family:"Schibsted Grotesk",system-ui,sans-serif;line-height:1.04;letter-spacing:-.025em;font-weight:800}
+h1{font-size:clamp(42px,6.4vw,92px)}h2{font-size:clamp(32px,4vw,56px)}h3{font-size:24px;letter-spacing:-.01em}
+.w{width:min(1240px,100% - 40px);margin:0 auto}
+.note{background:var(--ink);color:#cfd4f5;font-size:12.5px;text-align:center;padding:7px 16px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:76px}
+header img{height:42px}
+nav{display:flex;gap:28px;align-items:center;font-size:15px;font-weight:600}
+nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}nav a[aria-current],nav a:hover{border-color:var(--red)}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:15px 28px;border-radius:4px;border:0;font-size:16px;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:#b41a25;transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:4px;padding:9px 14px;font:600 14px "Instrument Sans",system-ui,sans-serif;color:var(--ink)}
+.hero{position:relative;background:var(--ink);color:#fff;overflow:hidden;padding:84px 0 0}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.75}
+.hero .w{position:relative}
+.hero h1{font-size:clamp(42px,5.4vw,76px)}
+.hero p{max-width:56ch;color:#c5cbee;font-size:20px;margin:26px 0 34px}
+.acts{display:flex;gap:14px;flex-wrap:wrap}
+.hero .flow p{max-width:none;margin:0 0 22px}.hero .flow p.detail{margin:20px 0 0;color:#fff;font-size:17px}
+.hgrid{display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center}
+.hwin{position:relative;height:500px;border-radius:220px 220px 6px 6px;overflow:hidden;border:1px solid #39428c;background:#1b2470}
+.hwin figure{position:absolute;inset:0;opacity:0;transition:opacity 1.1s}
+.hwin figure.on{opacity:1}.hwin img{width:100%;height:100%;object-fit:cover}
+.hwin figure.on img{animation:drift 6s ease-out both}
+@keyframes drift{from{transform:scale(1.14)}to{transform:scale(1)}}
+.hwin figcaption{position:absolute;left:0;bottom:0;right:0;padding:60px 24px 20px;background:linear-gradient(transparent,rgba(14,19,48,.92));font:700 22px "Schibsted Grotesk",system-ui,sans-serif}
+.flow{position:relative;margin-top:70px;border-top:1px solid #2a3270;padding:30px 0 34px}
+.flow .lbl{color:#9aa3d8;font-size:14px;margin-bottom:22px}
+.track{display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.track:before,.track:after{content:"";position:absolute;left:10%;right:10%;top:9px;height:2px;background:#2f3880}
+.track:after{background:var(--red);right:auto;width:var(--p,0%);transition:width .7s ease}
+.step{text-align:center;color:#8890c4;font-weight:600;font-size:15px;transition:color .3s;cursor:pointer;background:none;border:0;font-family:inherit}
+.step i{display:block;width:20px;height:20px;border-radius:50%;background:var(--ink);border:2px solid #4750a0;margin:0 auto 14px;position:relative;z-index:1;transition:.3s}
+.step.on{color:#fff}.step.on i{background:var(--red);border-color:var(--red)}
+.step.now i{box-shadow:0 0 0 8px rgba(218,36,48,.25)}
+.detail{min-height:28px;text-align:center;margin-top:20px;color:#fff;font-size:17px}
+section{padding:104px 0}
+.lead{color:var(--grey);font-size:19px;max-width:60ch;margin-top:18px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:46px 0 0;border-bottom:2px solid var(--line)}
+.tabs button{background:none;border:0;font:700 17px "Schibsted Grotesk",system-ui,sans-serif;padding:16px 22px;color:var(--grey);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--red)}
+.panel{display:none;grid-template-columns:1.25fr 1fr;gap:0;background:var(--mist)}
+.panel.on{display:grid;animation:wipe .6s ease}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.panel .pic{min-height:430px;background:var(--navy) center/cover}
+.panel .txt{padding:52px 46px}
+.panel ul{list-style:none;margin:26px 0 30px}.panel li{padding:13px 0;border-bottom:1px solid var(--line);font-weight:600}
+.clients{background:var(--navy);color:#fff}
+.logos{display:grid;grid-template-columns:repeat(8,1fr);gap:1px;background:#343e8f;margin-top:50px;border:1px solid #343e8f}
+.logos div{background:var(--navy);height:108px;display:flex;align-items:center;justify-content:center;padding:18px;transition:background .25s}
+.logos div:hover{background:#2a3699}.logos img{max-height:54px;max-width:100%;object-fit:contain}
+.cases{margin-top:52px;border-top:2px solid var(--ink)}
+.case{display:grid;grid-template-columns:120px 1.2fr 1.3fr 220px;gap:30px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+.case span{font-weight:700;color:var(--red);font-size:14px}.case p{color:var(--grey)}
+.case .ph{height:136px;width:220px;object-fit:cover;filter:saturate(.25);transition:filter .4s,transform .4s}
+.case:hover .ph{filter:saturate(1);transform:scale(1.04)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:56px}
+.facts b{display:block;font:800 clamp(48px,6vw,86px)/1 "Schibsted Grotesk",system-ui,sans-serif;color:var(--navy);letter-spacing:-.04em}
+.facts p{margin-top:10px;color:var(--grey);border-top:3px solid var(--red);padding-top:12px}
+.quote{background:var(--mist)}.quote blockquote{font:600 clamp(24px,2.8vw,38px)/1.35 "Schibsted Grotesk",system-ui,sans-serif;max-width:30ch;letter-spacing:-.015em}
+.quote cite{display:block;margin-top:28px;font-style:normal;color:var(--grey)}
+.cta{background:var(--red);color:#fff;padding:84px 0}.cta .w{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.cta .btn{background:#fff;color:var(--ink)}
+footer{background:var(--ink);color:#aab1e0;padding:66px 0 30px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+footer b{color:#fff;display:block;margin-bottom:10px}footer a{text-decoration:none}
+footer small{display:block;margin-top:46px;border-top:1px solid #2a3270;padding-top:22px}
+.phead{background:var(--ink);color:#fff;padding:88px 0}.phead p{color:#c5cbee;max-width:58ch;font-size:20px;margin-top:22px}
+.svc{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.svc a{display:block;text-decoration:none;padding:30px 26px 30px 0;border-bottom:1px solid var(--line);transition:padding .25s,background .25s}
+.svc a:hover{background:var(--mist);padding-left:22px}.svc p{color:var(--grey);margin-top:8px;font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.two img{width:100%;height:520px;object-fit:cover}
+details{border-bottom:1px solid var(--line);padding:20px 0}summary{font:700 20px "Schibsted Grotesk",system-ui,sans-serif;cursor:pointer}details p{color:var(--grey);margin-top:12px}
+.phase{display:grid;grid-template-columns:70px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
+.phase b{font:800 40px/1 "Schibsted Grotesk",system-ui,sans-serif;color:var(--red)}
+form{display:grid;gap:16px}input,textarea,select{font:inherit;padding:15px;border:1.5px solid var(--line);border-radius:4px;width:100%}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.offices div{padding:18px 0;border-bottom:1px solid var(--line)}
+@media(max-width:1020px){.logos{grid-template-columns:repeat(4,1fr)}.case{grid-template-columns:1fr 200px}.case span,.case p{grid-column:1}.case .ph{grid-column:2;grid-row:1/span 3;width:200px}}
+@media(max-width:820px){
+ .hgrid{grid-template-columns:1fr;gap:36px}.hwin{height:340px;border-radius:170px 170px 6px 6px}.hero{padding-top:52px}
+ .burger{display:block}nav{display:none;position:absolute;left:0;right:0;top:76px;background:#fff;flex-direction:column;padding:20px;border-bottom:1px solid var(--line)}nav.open{display:flex}
+ section{padding:68px 0}.panel.on,.two,.svc,footer .cols{grid-template-columns:1fr}.panel .pic{min-height:240px}.panel .txt{padding:32px 22px}
+ .facts{grid-template-columns:1fr 1fr}.logos{grid-template-columns:repeat(2,1fr)}
+ .case{display:block}.case .ph{width:100%;height:180px;margin-top:14px}
+ .track{grid-template-columns:repeat(5,1fr)}.step{font-size:11px;line-height:1.3}
+ .two img{height:300px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style></head><body>
+<div class="note">Design concept by Bello Tech Solutions. This is not the official AWC Software website.</div>
+<header><div class="w"><a href="index.html"><img src="https://www.awcsoftware.com/assets/Awc_Logo-BWamx7Es.png" alt="AWC Software"></a><button class="burger" aria-expanded="false">Menu</button><nav><a href="index.html">Home</a><a href="services.html">Services</a><a href="sap.html">SAP</a><a href="work.html">Work</a><a href="about.html">About</a><a href="plan.html" aria-current=page>For the AWC team</a><a class="btn" href="contact.html">Talk to us</a></nav></div></header>
+<div class="phead"><div class="w"><h1>First observations.</h1><p>You asked applicants for initial observations. These were checked on awcsoftware.com on 23 December 2026.</p></div></div>
+<section><div class="w"><h2>What we noticed</h2>
+<details open><summary>Client logos carry other companies' names</summary><p>In the hidden text that screen readers and search engines use, IndiGo is labelled “Walmart”, Thermax is “Metro Hospitals”, Honda and Wipro are both “BEL”, Airtel is “ReNew” and PeopleStrong is “Fortis”. This design labels each one correctly.</p></details>
+<details><summary>Every page first arrives looking like the home page</summary><p>Before scripts run, the SAP, ServiceNow and other pages all send the same title and description, with no page text. Link previews and some crawlers only see that first version. Pages built in advance, like these, avoid it.</p></details>
+<details><summary>Made-up addresses answer as real pages</summary><p>A mistyped address returns “200 OK” instead of “404 Not found”, which can let search engines index empty pages.</p></details>
+<h2 style="margin-top:70px">How we would deliver it</h2>
+<div class="phase"><b>1</b><div><h3>Structure and content</h3><p>Page map, content move list and redirects so current rankings are protected.</p></div></div>
+<div class="phase"><b>2</b><div><h3>Design</h3><p>Figma screens and a clickable prototype, shaped by your brand guidelines.</p></div></div>
+<div class="phase"><b>3</b><div><h3>Build</h3><p>A content system your team can edit, forms, analytics and speed work.</p></div></div>
+<div class="phase"><b>4</b><div><h3>Test, launch and support</h3><p>Device testing, launch, documentation and handover.</p></div></div>
+<p class="lead">A milestone quotation and timeline follow once the page list and CMS choice are agreed.</p></div></section>
+<div class="cta"><div class="w"><h2>Tell us what is slowing you down.</h2><a class="btn" href="contact.html">Talk to a specialist</a></div></div>
+<footer><div class="w"><div class="cols"><div><b>India</b>Noida (head office), Gurugram, Pune<br><a href="tel:+919717447766">+91 9717447766</a><br><a href="mailto:sales@awcsoftware.com">sales@awcsoftware.com</a></div><div><b>UAE and GCC</b>Business Bay, Dubai<br><a href="tel:+971563847113">+971 563847113</a><br><a href="mailto:dsales@awcsoftware.com">dsales@awcsoftware.com</a></div><div><b>USA</b>Princeton, New Jersey<br><a href="mailto:contact@awcsoftware.com">contact@awcsoftware.com</a></div></div>
+<small>Design concept by Bello Tech Solutions. Text, logos and images belong to AWC Software or their owners and are taken from awcsoftware.com for this preview.</small></div></footer>
+<script>
+var b=document.querySelector('.burger');if(b)b.onclick=function(){var n=document.querySelector('nav');n.classList.toggle('open');b.setAttribute('aria-expanded',n.classList.contains('open'))};
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var st=[].slice.call(document.querySelectorAll('.step'));
+if(st.length){var D=['An invoice arrives by email, scan or upload.','The key details are read from the page.','It is matched to the purchase order.','The right person approves it.','It is posted to the ERP, ready for payment.'],i=0,t;
+ var show=function(k){i=k;st.forEach(function(s,n){s.classList.toggle('on',n<=k);s.classList.toggle('now',n===k)});document.querySelector('.track').style.setProperty('--p',(k*20)+'%');document.querySelector('.detail').textContent=D[k]};
+ st.forEach(function(s,n){s.onclick=function(){clearInterval(t);show(n)}});show(0);if(!rm)t=setInterval(function(){show((i+1)%5)},2200)}
+var tb=[].slice.call(document.querySelectorAll('.tabs button'));
+tb.forEach(function(x){x.onclick=function(){tb.forEach(function(y){y.setAttribute('aria-selected',y===x)});document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id===x.dataset.t)})}});
+var hf=document.querySelectorAll('.hwin figure'),hi=0;if(hf.length&&!rm)setInterval(function(){hf[hi].classList.remove('on');hi=(hi+1)%hf.length;hf[hi].classList.add('on')},4200);
+var c=document.querySelector('.hero canvas');
+if(c){var g=c.getContext('2d'),W,H,T=0;var size=function(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight};size();addEventListener('resize',function(){size();draw()});
+ var draw=function(){g.clearRect(0,0,W,H);var cx=W*.82,cy=H*.34;for(var r=0;r<5;r++){var rx=150+r*92,ry=58+r*38;g.save();g.translate(cx,cy);g.rotate(-.42);g.strokeStyle=r===2?'rgba(218,36,48,.55)':'rgba(110,128,235,.26)';g.lineWidth=1.3;g.beginPath();g.ellipse(0,0,rx,ry,0,0,7);g.stroke();var a=T*(.6-r*.08)+r*1.7;g.fillStyle=r===2?'#ff4a55':'#9aa8ff';g.beginPath();g.arc(Math.cos(a)*rx,Math.sin(a)*ry,r===2?6:3.5,0,7);g.fill();g.restore()}};
+ draw();if(!rm){(function loop(){T+=.008;draw();requestAnimationFrame(loop)})()}}
+var f=document.querySelector('form');if(f)f.onsubmit=function(e){e.preventDefault();document.querySelector('#sent').textContent='This is a design concept, so nothing was sent. On the live site this goes to your sales team.'};
+</script></body></html>
