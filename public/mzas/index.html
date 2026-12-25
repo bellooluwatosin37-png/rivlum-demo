@@ -114,7 +114,7 @@ header{padding:10px var(--pad)}header .logo img{width:84px;height:40px}header na
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 [hidden]{display:none!important}
 @media(min-width:821px){.grid button:nth-child(3n+2):last-child{grid-column:span 2;aspect-ratio:16/8}}
-</style></head><body><div style="background:#111;color:#fff;text-align:center;font-size:13px;padding:7px 14px">Design preview by Unlikely Technology. This is not the official studio website.</div>
+</style></head><body><div id="pv" style="background:#111;color:#fff;text-align:center;font-size:13px;padding:7px 14px">Design preview by Unlikely Technology. This is not the official studio website.</div>
 <div id="intro"><canvas aria-hidden="true"></canvas><p class="cap">Illustrative plan, made for this preview.</p><button type="button">Skip</button></div>
 <header><a class="logo" href="#/"><img src="https://framerusercontent.com/images/AITHEBn6F8q1F70JjNYqEUJkRGU.png?scale-down-to=512" alt="MZAS Studio Architecture"></a><nav aria-label="Main"><a href="#/work">Projects</a><a href="#/studio">Studio</a><a href="#/contact">Contact</a></nav></header>
 <main>
@@ -231,4 +231,6 @@ if(dive>.45)box.style.opacity=1-(dive-.45)/.55;
 if(t>5.85){end();return}requestAnimationFrame(frame)}
 requestAnimationFrame(frame);setTimeout(end,9000);
 })();
+
+(()=>{const n=document.getElementById('pv'),h=document.querySelector('header');const f=()=>{h.style.top=Math.max(0,n.getBoundingClientRect().bottom)+'px'};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();setTimeout(f,400)})();
 </script></body></html>

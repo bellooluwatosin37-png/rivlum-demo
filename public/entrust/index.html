@@ -182,7 +182,7 @@ footer a{color:#fff;display:block;text-decoration:none;padding:2px 0}
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const B='https://Entrusttefl.b-cdn.net/wp-content/uploads/';
 const vids=[['2024/04/vid1-1.webp','XnfMEDr1ppg','Teacher training'],['2024/04/vid2.webp','kkc_lF3UcH8','Certification week'],['2024/04/vid3.webp','a1-c7KGcaQw','Jungle trip']];
-$$('.vids').forEach(v=>v.innerHTML=vids.map(x=>`<a href="https://youtu.be/${x[1]}" target="_blank" rel="noopener"><img src="$https://Entrusttefl.b-cdn.net/wp-content/uploads/${x[0]}" alt="Video: ${x[2]}" loading="lazy"><span>${x[2]}</span></a>`).join(''));
+$$('.vids').forEach(v=>v.innerHTML=vids.map(x=>`<a href="https://youtu.be/${x[1]}" target="_blank" rel="noopener"><img src="${B}${x[0]}" alt="Video: ${x[2]}" loading="lazy"><span>${x[2]}</span></a>`).join(''));
 const weeks=[['Course orientation','Classroom management','Teaching methods','Lesson structure and practice','Pronunciation and intonation','How students learn','Learner motivation','Error correction','Vocabulary','Thai language lesson','First graded peer teaching'],
 ['The 12 verb tenses','The eight parts of speech','Grammar and word order','Reading and listening','Writing and speaking','Business English','Teaching online','Maths and science','Course outline project','Test preparation project','Second and third graded peer teaching','Teacher administration'],
 ['Teaching practice at a real school','Preparing for your school','English camp planning','Theory and practical exam','Job placement and contract signing','Transport to your employing school']];
