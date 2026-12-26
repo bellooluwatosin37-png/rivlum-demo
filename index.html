@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Signlab LED screens, landing page concept</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;600;700&display=swap"><style>*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}img{display:block;max-width:100%}body{overflow-x:hidden}a{color:inherit}
+.utnote{background:#000;color:#fff;text-align:center;font:12.5px/1.45 system-ui,sans-serif;padding:6px 12px}
+.rv{transition:opacity .7s ease,transform .7s ease}.js .rv:not(.in){opacity:0;transform:translateY(22px)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv:not(.in){opacity:1;transform:none}}
+:root{--n:#06101a;--n2:#0c1c2c;--a:#ffb21c;--c:#3ed6ff;--w:#eef5fa;--m:#9fb3c4}
+body{background:var(--n);color:var(--w);font:17px/1.65 'Instrument Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.025em;line-height:1.04}
+h1{font-size:clamp(36px,6vw,76px)}h2{font-size:clamp(29px,4.2vw,52px);margin-bottom:14px}h3{font-size:21px;margin-bottom:6px}
+.w{max-width:1180px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:9;background:#06101aee;border-bottom:1px solid #ffffff14}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:10px;height:62px}
+header img{height:30px;width:auto;background:#fff;border-radius:6px;padding:3px 6px}
+header nav{display:flex;gap:18px;font-size:14.5px}header nav a{text-decoration:none}
+.btn{display:inline-block;background:var(--a);color:#1a1000;font:700 16px 'Instrument Sans',system-ui,sans-serif;padding:13px 22px;border-radius:8px;text-decoration:none;border:0;cursor:pointer}
+.btn.l{background:none;color:var(--w);border:1px solid #ffffff55}
+.hero{padding:44px 0 30px}.hero p{color:var(--m);max-width:56ch;margin:18px 0 24px;font-size:19px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.screen{margin-top:34px;border:10px solid #1b2b3a;border-radius:14px;background:#000;box-shadow:0 0 0 1px #ffffff1c,0 30px 90px -20px #3ed6ff44;overflow:hidden}
+canvas{display:block;width:100%;height:auto}
+.pole{width:18px;height:46px;background:linear-gradient(90deg,#14222f,#27394a,#14222f);margin:0 auto}
+section{padding:66px 0}
+.chooser{background:var(--n2);border:1px solid #ffffff14;border-radius:18px;padding:26px;display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:center}
+input[type=range]{width:100%;accent-color:var(--a);height:34px}
+.big{font:800 clamp(44px,8vw,86px)/1 'Bricolage Grotesque',system-ui,sans-serif;color:var(--a)}
+.small{font-size:13.5px;color:var(--m)}
+.tabs{display:flex;gap:8px;margin:18px 0}.tabs button{font:600 15px 'Instrument Sans',system-ui,sans-serif;padding:10px 20px;border-radius:30px;border:1px solid #ffffff33;background:none;color:var(--w);cursor:pointer}.tabs button.on{background:var(--w);color:var(--n)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.gal[hidden]{display:none}
+figure{position:relative;border-radius:12px;overflow:hidden;background:var(--n2)}figure img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s}figure:hover img{transform:scale(1.05)}
+figcaption{padding:10px 14px;font-weight:600;font-size:15px}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:0 34px}.why div{border-top:2px solid #ffffff22;padding:18px 0 26px;color:var(--m)}.why h3{color:var(--w)}
+.ads{background:#eef5fa;color:#06101a;border-radius:18px;padding:30px}
+.ads .g{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.ad{background:#fff;border-radius:12px;padding:18px;border:1px solid #06101a1a}.ad b{display:block;color:#1a0dab;font-size:18px;line-height:1.3}.ad small{display:block;font-size:13px;margin-bottom:4px}.ad p{font-size:14.5px;color:#3c4550;margin-top:6px}
+.kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.kw span{background:#06101a;color:#fff;border-radius:20px;padding:5px 12px;font-size:13.5px}.kw.no span{background:none;color:#06101a;border:1px solid #06101a55;text-decoration:line-through}
+details{border-bottom:1px solid #ffffff22;padding:16px 0}summary{cursor:pointer;font-weight:700;font-size:18px}details p{color:var(--m);margin-top:8px}
+.quote{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+form{background:var(--n2);padding:24px;border-radius:16px;display:grid;gap:12px}
+input:not([type=range]),select,textarea{width:100%;font:16px 'Instrument Sans',system-ui,sans-serif;padding:13px;border-radius:8px;border:1px solid #ffffff2b;background:#06101a;color:var(--w)}
+.fix{display:fixed;left:0;right:0;bottom:0;display:none}
+@media(max-width:820px){header nav{display:none}.chooser,.quote,.ads .g{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr;gap:9px}.why{grid-template-columns:1fr}.ads{padding:20px}.screen{border-width:6px}figcaption{font-size:13px;padding:8px 10px}}
+</style></head><body><script>document.documentElement.classList.add('js');addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG')(t.closest('figure')||t).style.display='none'},true)</script>
+<div class="utnote">Design concept by Unlikely Technology: <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline;display:inline-block;padding:4px 0">michael-unlikelytechnology.web.app</a></div>
+<header><div class="w"><img src="https://signlab.com.au/images/signlab-logo.png" alt="Signlab"><nav><a href="#choose">Which screen?</a><a href="#work">Our screens</a><a href="#faq">Questions</a></nav><a class="btn" href="#quote">Get a quote</a></div></header>
+<div class="w hero">
+<h1>LED screens that put your business where people look.</h1>
+<p>Outdoor and indoor LED screens, designed, framed and installed by our own crew from Port Road, Alberton. Signage makers since 1992.</p>
+<div class="cta"><a class="btn" href="#quote">Price my screen</a><a class="btn l" href="#choose">Which screen suits me?</a></div>
+<div class="screen"><canvas id="led" width="960" height="330" aria-label="Animated LED screen showing sample messages"></canvas></div><div class="pole"></div>
+</div>
+<section id="choose"><div class="w"><h2>How far away is your customer?</h2><p class="small" style="margin-bottom:18px">Pixel pitch is the gap between the lights. Smaller gap, sharper picture up close.</p>
+<div class="chooser rv"><div><label for="d">Viewing distance: <b id="dv">6</b> metres</label><input id="d" type="range" min="1" max="15" value="6"><div class="big" id="pt">P5</div><p id="adv"></p><p class="small">A rule of thumb only (about 1 mm of pitch per metre). Come to the showroom and compare the pitches side by side before you decide.</p></div>
+<div class="screen" style="margin:0"><canvas id="pc" width="600" height="360"></canvas></div></div></div></section>
+<section id="work" style="padding-top:10px"><div class="w"><h2>Screens we have put up</h2><div class="tabs"><button class="on" data-t="o">Outdoor</button><button data-t="i">Indoor</button></div>
+<div class="gal" id="o"><figure class="rv"><img loading="lazy" src="https://signlab.com.au/media/admin-uploads/chicken-hub-big-screen-22PY6Pl5UleWoXtbkL3YKzrFdKcZMQ.jpg" alt="Chicken Hub by Signlab"><figcaption>Chicken Hub</figcaption></figure><figure class="rv"><img loading="lazy" src="https://signlab.com.au/media/admin-uploads/woodleigh-pylon-sign-screen-aI3CWhVAkv8LecMn7k4cfzXeX51xWK.jpg" alt="Woodleigh pylon sign by Signlab"><figcaption>Woodleigh pylon sign</figcaption></figure><figure class="rv"><img loading="lazy" src="https://signlab.com.au/media/admin-uploads/torrens-valley-led-screen-DZuKoHNmOvu3hyEQvVgz1rLsMD5JTJ.jpg" alt="Torrens Valley by Signlab"><figcaption>Torrens Valley</figcaption></figure><figure class="rv"><img loading="lazy" src="https://signlab.com.au/media/admin-uploads/school-led-screen-signlab-OSn4XhrC5WKqdiVgIZ5rVzXVmLv1ug.jpg" alt="School screen by Signlab"><figcaption>School screen</figcaption></figure><figure class="rv"><img loading="lazy" src="https://signlab.com.au/media/wp-imports/2026/04/Loreto-College-LED-Screen.jpg" alt="Loreto College by Signlab"><figcaption>Loreto College</figcaption></figure><figure class="rv"><img loading="lazy" src="https://signlab.com.au/media/wp-imports/2026/04/19-Grenfell-LED-Screen.jpg" alt="19 Grenfell by Signlab"><figcaption>19 Grenfell</figcaption></figure></div><div class="gal" id="i" hidden><figure class="rv"><img loading="lazy" src="https://signlab.com.au/media/admin-uploads/adam-led-wall-signlab-PY62y0QFpgS56H6GjPKqb15vBpxmUL.jpg" alt="Indoor LED wall by Signlab"><figcaption>Indoor LED wall</figcaption></figure><figure class="rv"><img loading="lazy" src="https://signlab.com.au/media/admin-uploads/kookabura-video-wall-signlab-b1fkrfOWFuKt4ID3o21Hm8Zf31XTww.jpg" alt="Video wall by Signlab"><figcaption>Video wall</figcaption></figure><figure class="rv"><img loading="lazy" src="https://signlab.com.au/media/admin-uploads/vw-pro-series-led-wall-tkUBwu8AlFUBJACKCLhQ2S8tihG08D.jpg" alt="Pro series wall by Signlab"><figcaption>Pro series wall</figcaption></figure><figure class="rv"><img loading="lazy" src="https://signlab.com.au/media/admin-uploads/led-video-wall-screen-FJX2txeXqZ3UHBsuF7LLs9vQghCmIi.jpg" alt="Retail video wall by Signlab"><figcaption>Retail video wall</figcaption></figure></div></div></section>
+<section><div class="w"><h2>Why businesses give the job to us</h2><div class="why">
+<div class="rv"><h3>Our own installers</h3>No subcontractors. The people who build your sign are the people who put it up.</div>
+<div class="rv"><h3>Frames made in-house</h3>The frame or pylon is made by us, to fit your site.</div>
+<div class="rv"><h3>Content design included</h3>Free design of your screen content comes with every screen.</div>
+<div class="rv"><h3>Approval help</h3>A private certifier can be an alternative to waiting on council approval.</div>
+<div class="rv"><h3>See it first</h3>Visit the showroom and compare pixel pitches with your own eyes.</div>
+<div class="rv"><h3>Trained at the source</h3>Trained by our LED supplier in China.</div></div></div></section>
+<div class="credit" style="text-align:center;padding:26px 20px;border-top:1px dashed #8886;border-bottom:1px dashed #8886;background:#fff;color:#102426;font:600 16px/1.6 system-ui,sans-serif">Like this design? See more of our work: <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline;display:inline-block;padding:4px 0">michael-unlikelytechnology.web.app</a></div>
+<section id="ads"><div class="w"><div class="ads"><h2>Your Google Ads, ready for 2027</h2><p>Two separate campaigns, so an outdoor buyer and an indoor buyer each land on a page about their screen. Sample wording below; budgets and search volumes get set inside your Google Ads account.</p>
+<div class="g"><div class="ad rv"><small>Sponsored &middot; signlab.com.au/outdoor-led-screens</small><b>Outdoor LED Screens Adelaide | Installed By Our Own Crew</b><p>Signage makers since 1992. Frames made in-house. Free content design. Ask for a quote.</p><div class="kw"><span>outdoor led screen adelaide</span><span>digital sign for business</span><span>led pylon sign</span><span>school led sign</span></div></div>
+<div class="ad rv"><small>Sponsored &middot; signlab.com.au/indoor-led-screens</small><b>Indoor LED Video Walls Adelaide | See Them In Our Showroom</b><p>Compare pixel pitches in person before you buy. Designed and installed by Signlab.</p><div class="kw"><span>indoor led screen adelaide</span><span>led video wall</span><span>shop window led screen</span><span>church led wall</span></div></div></div>
+<p style="margin-top:20px;font-weight:700">Searches to block, so you do not pay for them</p><div class="kw no"><span>jobs</span><span>second hand</span><span>diy</span><span>tv repair</span><span>free</span></div></div></div></section>
+<section id="faq"><div class="w" style="max-width:860px"><h2>Questions buyers ask</h2>
+<details open><summary>What pixel pitch do you offer?</summary><p>From P1.2 up to P10. The right one depends on how close people stand.</p></details>
+<details><summary>Do you design what goes on the screen?</summary><p>Yes. Content design is included free with every screen.</p></details>
+<details><summary>Who installs it?</summary><p>Our own team. We do not subcontract the install.</p></details>
+<details><summary>Do I need approval?</summary><p>Many outdoor screens need approval. We can talk you through council or private certifier options.</p></details>
+<details><summary>Can I see a screen before buying?</summary><p>Yes, at the showroom at 222 Port Road, Alberton.</p></details></div></section>
+<section id="quote"><div class="w quote"><div><h2>Get a price without leaving this page</h2><p style="color:var(--m)">Today the quote buttons on your LED pages send visitors to the home page. Here the form is right where they are reading.</p><p style="margin-top:20px"><a class="btn l" href="tel:+61882400925">Call 08 8240 0925</a></p><p style="margin-top:14px;color:var(--m)">222 Port Road, Alberton SA<br>enquiries@signlab.com.au</p></div>
+<form onsubmit="return false"><select disabled aria-label="Screen type"><option>Outdoor LED screen</option></select><input disabled placeholder="Rough size (width x height)"><input disabled placeholder="Your name"><input disabled placeholder="Phone or email"><button class="btn" type="button" disabled>Send my quote request</button><p class="small">Preview only. The form is switched off and nothing is collected.</p></form></div></section>
+<div style="text-align:center;padding:18px 20px;background:#000;color:#fff;font:14px/1.6 system-ui,sans-serif">Designed by Unlikely Technology: <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline;display:inline-block;padding:4px 0">michael-unlikelytechnology.web.app</a></div><script>const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const msgs=[['OPEN TODAY','#ffb21c'],['YOUR NEW SPECIAL','#3ed6ff'],['ENROL FOR 2027','#7dff9b'],['SEEN FROM THE ROAD','#ffffff']];
+function paint(cv,text,color,cell,off){const x=cv.getContext('2d'),W=cv.width,H=cv.height,t=document.createElement('canvas');t.width=Math.ceil(W/cell);t.height=Math.ceil(H/cell);const g=t.getContext('2d');let words=text.split(' '),lines=words.length>2?[words.slice(0,Math.ceil(words.length/2)).join(' '),words.slice(Math.ceil(words.length/2)).join(' ')]:[text];let fs=t.height/(lines.length+.5);g.font='800 '+fs+'px sans-serif';const mw=Math.max(...lines.map(l=>g.measureText(l).width));if(mw>t.width*.9)fs*=t.width*.9/mw;g.font='800 '+fs+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';lines.forEach((l,i)=>g.fillText(l,t.width/2,t.height/2+(i-(lines.length-1)/2)*fs*1.05));const d=g.getImageData(0,0,t.width,t.height).data;x.fillStyle='#000';x.fillRect(0,0,W,H);for(let j=0;j<t.height;j++)for(let i=0;i<t.width;i++){const on=d[(j*t.width+i)*4+3]>110&&i<=off;x.fillStyle=on?color:'#0e1620';x.beginPath();x.arc(i*cell+cell/2,j*cell+cell/2,cell*.38,0,7);x.fill()}}
+const L=document.getElementById('led');let m=0,off=0;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function step(){const c=Math.ceil(960/7);off+=6;paint(L,msgs[m][0],msgs[m][1],7,still?c:off);if(off>c+40){off=0;m=(m+1)%msgs.length}if(!still)setTimeout(step,70)}step();
+const P=document.getElementById('pc'),d=document.getElementById('d');const pitches=[1.2,2,2.5,2.9,4,5,6,8,10];
+function upd(){const v=+d.value;let p=pitches.filter(q=>q<=v+.2).pop()||1.2;document.getElementById('dv').textContent=v;document.getElementById('pt').textContent='P'+p;document.getElementById('adv').textContent=v<=3?'Reception, shop counter or boardroom: choose a fine pitch.':v<=7?'Footpath and shopfront viewing: a mid pitch.':'Road-facing signs: a wider pitch reads well.';paint(P,'SALE ON NOW','#ffb21c',3+p*1.5,999)}d.oninput=upd;upd();
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(k=>k.classList.toggle('on',k===b));['o','i'].forEach(i=>document.getElementById(i).hidden=i!==b.dataset.t);document.querySelectorAll('#'+b.dataset.t+' .rv').forEach(e=>e.classList.add('in'))});
+</script></body></html>
