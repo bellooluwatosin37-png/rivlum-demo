@@ -1,0 +1,103 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Bristol &amp; West Construction — homepage concept</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#061226;--blue:#0252b3;--sky:#4d9bff;--white:#fff;--mist:#eef2f7;--stone:#e6d9bb;--ink:#14203a;--grey:#51607a}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Archivo,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.55;font-size:17px;overflow-x:hidden}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.ribbon{display:block;background:var(--stone);color:var(--navy);text-align:center;font-size:14px;padding:11px 14px;text-decoration:none}.ribbon u{font-weight:700}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid #1a2b4a}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;gap:14px}
+header img{height:58px;width:auto;min-width:118px}
+nav{display:none;gap:28px}nav a{text-decoration:none;font-size:15px;padding:12px 0}nav a:hover{color:var(--sky)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;font:700 16px/1 Archivo,system-ui,sans-serif;text-decoration:none;border:2px solid var(--blue);background:var(--blue);color:#fff;border-radius:3px;cursor:pointer}
+.btn.line{background:transparent;border-color:#5b7090}.btn:hover{filter:brightness(1.12)}
+header .btn{min-height:44px;padding:0 16px;font-size:14px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.hero{background:var(--navy);color:#fff;padding:36px 0 46px}
+h1,h2{font-stretch:118%;font-weight:750;line-height:1.08;letter-spacing:-.01em}
+h1{font-size:clamp(32px,8.6vw,58px)}h2{font-size:clamp(27px,6.6vw,42px);margin-bottom:14px}
+.hero p.lead{color:#c3cfe2;margin:16px 0 24px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:10px}.cta .btn{flex:1 1 auto;padding:0 10px;font-size:15px;white-space:nowrap}@media(min-width:860px){.cta .btn{flex:0 0 auto;padding:0 26px}}
+.draw{margin-top:30px}.draw svg{width:100%;height:auto}
+.pick{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.pick button{flex:1 1 90px;min-height:46px;background:transparent;border:1px solid #3a507a;color:#fff;font:600 15px Archivo,system-ui,sans-serif;border-radius:3px;cursor:pointer}
+.pick button[aria-pressed=true]{background:#fff;color:var(--navy);border-color:#fff}
+.say{color:var(--stone);font-size:15px;margin-top:12px;min-height:3.1em}
+.w{opacity:0;transition:opacity .35s}.w.on{opacity:1}.w .f{fill:var(--blue);fill-opacity:.55}
+.w .d{fill:none;stroke:var(--sky);stroke-width:5;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}.w .thick{stroke-width:12}
+.w.on .d{animation:draw 1.3s ease forwards}.w .dash{stroke:#fff;stroke-width:3;stroke-dasharray:8 9;fill:none}
+@keyframes draw{to{stroke-dashoffset:0}}
+section{padding:56px 0}
+details{border-bottom:1px solid #d5dce8}details:first-of-type{border-top:1px solid #d5dce8}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;cursor:pointer;min-height:66px;font-size:clamp(20px,4.6vw,28px);font-weight:700;font-stretch:112%}
+summary::-webkit-details-marker{display:none}
+summary i{width:18px;height:18px;flex:none;background:linear-gradient(var(--blue),var(--blue)) center/18px 3px no-repeat,linear-gradient(var(--blue),var(--blue)) center/3px 18px no-repeat}
+details[open] summary i{background:linear-gradient(var(--blue),var(--blue)) center/18px 3px no-repeat}
+details p{color:var(--grey);padding:0 0 20px;max-width:36em}
+.stages{background:var(--mist)}
+.tabs{display:flex;margin:22px 0 0;border:2px solid var(--navy);border-radius:3px}
+.tabs button{flex:1;min-height:48px;border:0;background:#fff;color:var(--navy);font:700 15px Archivo,system-ui,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--navy);color:#fff}
+.room{display:none;width:100%;height:auto;margin-top:12px}.room.on{display:block;animation:in .45s ease}@keyframes in{from{opacity:.2}}
+.note{font-size:14px;color:var(--grey);margin-top:12px}
+.photos{display:grid;gap:14px;margin-top:26px}
+figure{position:relative;overflow:hidden;background:#1b2a47;aspect-ratio:4/3;border-radius:3px}
+figure img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}figure:hover img{transform:scale(1.04)}
+figcaption{position:absolute;left:0;bottom:0;background:var(--navy);color:#fff;font-size:14px;padding:8px 14px}
+.mid{background:var(--blue);color:#fff;padding:30px 0;text-align:center}.mid a{display:inline-block;padding:8px 0;font-weight:700;word-break:break-word}
+.areas ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;margin-top:18px;border-top:2px solid var(--navy)}
+.areas li{padding:16px 4px;border-bottom:1px solid #d5dce8;font-weight:700}
+.reviews{background:var(--navy);color:#fff}.reviews .slot{border:2px dashed #3a507a;padding:30px 22px;margin-top:18px;border-radius:3px}
+.stars{color:var(--stone);font-size:26px;letter-spacing:4px}.reviews p{color:#c3cfe2}
+.insta{display:inline-flex;align-items:center;min-height:48px;margin-top:20px;font-weight:700}
+form{display:grid;gap:14px;margin-top:20px}label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,select{min-height:50px;border:1px solid #9aa8c0;border-radius:3px;padding:0 12px;font:400 16px Archivo,system-ui,sans-serif;width:100%;background:#fff}
+#msg{font-size:15px;color:var(--blue);min-height:1.5em}
+footer{background:var(--navy);color:#c3cfe2;padding:44px 0 120px;font-size:15px}footer img{height:74px;width:auto;min-width:150px;margin-bottom:18px}
+footer a{display:inline-block;padding:9px 0}.by{border-top:1px solid #24365a;margin-top:22px;padding-top:18px}
+.bar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;z-index:30}
+.bar a{min-height:56px;display:flex;align-items:center;justify-content:center;font-weight:800;text-decoration:none;color:#fff;background:var(--blue)}.bar a+a{background:#0b7a46}
+@media(min-width:860px){nav{display:flex}.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center}.hero{padding:64px 0 72px}.draw{margin-top:0}
+.two{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}.photos{grid-template-columns:1fr 1fr}.areas ul{grid-template-columns:repeat(4,1fr)}form{grid-template-columns:1fr 1fr}form .btn,#msg{grid-column:1/-1}.bar{display:none}footer{padding-bottom:44px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.w.on .d{stroke-dashoffset:0}}
+</style></head><body>
+<a class="ribbon" href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">Design concept for Bristol &amp; West by Unlikely Technology. <u>See our website</u></a>
+<header><div class="wrap"><img src="https://www.bristolwestconstruction.co.uk/assets/logo_transparent_83cf298c.png" alt="Bristol &amp; West Construction Limited"><nav><a href="#services">Services</a><a href="#projects">Projects</a><a href="#areas">Areas</a><a href="#reviews">Reviews</a><a href="#quote">Contact</a></nav><a class="btn" href="#quote">Free quote</a></div></header>
+<div class="hero"><div class="wrap">
+<div><h1>Extensions, lofts and renovations in Bristol and Bath</h1><p class="lead">One local team, from the first drawing to the final sweep up.</p><div class="cta"><a class="btn" href="#quote">Get a free quote</a><a class="btn line" href="tel:01172510771">Call 0117 251 0771</a></div></div>
+<div class="draw"><svg viewBox="0 0 560 440" role="img" aria-label="Drawing of a stone terrace house showing the new building work in blue">
+<path d="M0 410H560" stroke="#5b7090" stroke-width="3"/>
+<rect x="276" y="62" width="30" height="80" fill="#b9a982"/><rect x="270" y="54" width="42" height="12" fill="#cdbf9e"/>
+<path d="M44 180L190 76L336 180Z" fill="#33415c"/><path d="M34 184L190 70L346 184" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+<rect x="60" y="180" width="260" height="230" fill="#e6d9bb"/>
+<path d="M60 204H320M60 300H320" stroke="#cdbf9e" stroke-width="3"/>
+<rect x="88" y="218" width="56" height="66" fill="#0d2342" stroke="#fff" stroke-width="4"/><path d="M88 251.0H144M116.0 218V284" stroke="#fff" stroke-width="2"/><rect x="82" y="284" width="68" height="7" fill="#cdbf9e"/><rect x="162" y="218" width="56" height="66" fill="#0d2342" stroke="#fff" stroke-width="4"/><path d="M162 251.0H218M190.0 218V284" stroke="#fff" stroke-width="2"/><rect x="156" y="284" width="68" height="7" fill="#cdbf9e"/><rect x="236" y="218" width="56" height="66" fill="#0d2342" stroke="#fff" stroke-width="4"/><path d="M236 251.0H292M264.0 218V284" stroke="#fff" stroke-width="2"/><rect x="230" y="284" width="68" height="7" fill="#cdbf9e"/>
+<rect x="90" y="322" width="62" height="60" fill="#0d2342" stroke="#fff" stroke-width="4"/><path d="M90 352.0H152M121.0 322V382" stroke="#fff" stroke-width="2"/><rect x="84" y="382" width="74" height="7" fill="#cdbf9e"/><rect x="228" y="322" width="62" height="60" fill="#0d2342" stroke="#fff" stroke-width="4"/><path d="M228 352.0H290M259.0 322V382" stroke="#fff" stroke-width="2"/><rect x="222" y="382" width="74" height="7" fill="#cdbf9e"/>
+<rect x="170" y="318" width="40" height="92" fill="#0252b3"/><circle cx="200" cy="366" r="3" fill="#fff"/>
+<g class="w on" data-w="ext"><rect class="f" x="320" y="286" width="190" height="124"/><path class="d" pathLength="1" d="M320 410V286H510V410M314 286H518"/><path class="d" pathLength="1" d="M338 410V312H492V410M376 312V410M415 312V410M454 312V410"/><path class="d" pathLength="1" d="M370 286L384 270H446L460 286"/></g>
+<g class="w" data-w="loft"><path class="f" d="M132 122H248V166H132Z"/><path class="d" pathLength="1" d="M132 168V122H248V168M124 122H256"/><path class="d" pathLength="1" d="M146 134H184V158H146ZM196 134H234V158H196Z"/></g>
+<g class="w" data-w="open"><rect class="f" x="72" y="312" width="236" height="98"/><path class="d thick" pathLength="1" d="M70 312H310"/><path class="d" pathLength="1" d="M72 312V410M308 312V410"/><path class="dash" d="M190 320V406"/></g>
+</svg><div class="pick" role="group" aria-label="Choose a type of work"><button aria-pressed="true" data-p="ext">Extension</button><button aria-pressed="false" data-p="loft">Loft</button><button aria-pressed="false" data-p="open">Open plan</button></div><p class="say" aria-live="polite">A new kitchen and dining space, opening onto the garden.</p></div>
+</div></div>
+<section id="services"><div class="wrap two"><div><h2>What we build</h2></div><div><details open><summary>Extensions<i aria-hidden="true"></i></summary><p>Rear, side and wraparound. More room without moving house.</p></details><details><summary>Loft conversions<i aria-hidden="true"></i></summary><p>A bedroom or office in the space above your head.</p></details><details><summary>Renovations<i aria-hidden="true"></i></summary><p>Whole houses and single rooms, stripped back and rebuilt.</p></details><details><summary>Structural alterations<i aria-hidden="true"></i></summary><p>Walls out, steels in, signed off by building control.</p></details><details><summary>Kitchens and bathrooms<i aria-hidden="true"></i></summary><p>Planned, plumbed and fitted by one team.</p></details><details><summary>General building<i aria-hidden="true"></i></summary><p>Repairs, maintenance and outdoor work.</p></details></div></div></section>
+<section class="stages" id="projects"><div class="wrap"><h2>Before, during, after</h2><p>Tap to follow one wall coming down.</p>
+<div class="two"><div><div class="tabs" role="group" aria-label="Project stage"><button aria-pressed="true" data-s="0">Before</button><button aria-pressed="false" data-s="1">During</button><button aria-pressed="false" data-s="2">After</button></div><p class="note">These are drawings. Your own site photos go in the same three places.</p></div><div><svg class="room on" viewBox="0 0 600 380" role="img" aria-label="Drawing of a kitchen split by a wall"><rect width="600" height="380" fill="#dfe6ef"/><path d="M0 0L70 50V310L0 380ZM600 0L530 50V310L600 380Z" fill="#c6d1df"/><path d="M0 380L70 310H530L600 380Z" fill="#a7876a"/><rect x="70" y="50" width="460" height="260" fill="#eef2f7"/><rect x="292" y="50" width="30" height="260" fill="#b8c3d2"/><rect x="200" y="140" width="92" height="170" fill="#6d5a48"/><circle cx="276" cy="228" r="4" fill="#eee"/><rect x="110" y="110" width="66" height="70" fill="#7ea3c9" stroke="#fff" stroke-width="6"/><rect x="352" y="220" width="160" height="90" fill="#8b96a8"/><path d="M352 220H512M406 220V310M460 220V310" stroke="#6f7a8c" stroke-width="3"/></svg><svg class="room" viewBox="0 0 600 380" role="img" aria-label="Drawing of the wall removed with props and a steel beam"><rect width="600" height="380" fill="#dfe6ef"/><path d="M0 0L70 50V310L0 380ZM600 0L530 50V310L600 380Z" fill="#c6d1df"/><path d="M0 380L70 310H530L600 380Z" fill="#a7876a"/><rect x="70" y="50" width="460" height="260" fill="#eef2f7"/><rect x="82" y="66" width="436" height="22" fill="#0252b3"/><path d="M82 66H518M82 88H518" stroke="#023a80" stroke-width="4"/><g stroke="#d8a31a" stroke-width="10"><path d="M170 92V322M430 92V322"/></g><path d="M150 92H190M410 92H450M150 322H190M410 322H450" stroke="#7a5b0d" stroke-width="8"/><path d="M230 310L262 262L330 278L392 310Z" fill="#c9cfd8"/><path d="M294 50V66M294 88V310" stroke="#8592a8" stroke-width="3" stroke-dasharray="10 10"/><path d="M240 345h120" stroke="#e9d9bf" stroke-width="18"/></svg><svg class="room" viewBox="0 0 600 380" role="img" aria-label="Drawing of the finished open kitchen"><rect width="600" height="380" fill="#dfe6ef"/><path d="M0 0L70 50V310L0 380ZM600 0L530 50V310L600 380Z" fill="#c6d1df"/><path d="M0 380L70 310H530L600 380Z" fill="#a7876a"/><rect x="70" y="50" width="460" height="260" fill="#eef2f7"/><rect x="70" y="50" width="460" height="34" fill="#fff"/><g fill="#9cc4e8" stroke="#1c2940" stroke-width="7"><rect x="330" y="112" width="46" height="198"/><rect x="376" y="112" width="46" height="198"/><rect x="422" y="112" width="46" height="198"/><rect x="468" y="112" width="46" height="198"/></g><rect x="86" y="120" width="190" height="70" fill="#14305a"/><path d="M149 120V190M213 120V190" stroke="#2c4c7d" stroke-width="3"/><g stroke="#1c2940" stroke-width="3"><path d="M205 84V150M295 84V150"/></g><path d="M190 165Q205 138 220 165ZM280 165Q295 138 310 165Z" fill="#1c2940"/><rect x="150" y="254" width="200" height="92" fill="#14305a"/><rect x="140" y="242" width="220" height="16" fill="#fff"/><g stroke="#1c2940" stroke-width="5"><path d="M380 300V346M420 300V346"/></g><path d="M366 300H396M406 300H436" stroke="#1c2940" stroke-width="9"/></svg></div></div>
+<div class="photos"><figure><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80" alt="Sample photo of a modern house exterior" loading="lazy"><figcaption>Sample photo, to be replaced by your work</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1565183997392-2f6f122e5912?auto=format&fit=crop&w=1200&q=80" alt="Sample photo of a kitchen" loading="lazy"><figcaption>Sample photo, to be replaced by your work</figcaption></figure></div></div></section>
+<div class="mid"><div class="wrap">This homepage was designed by Unlikely Technology.<br><a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">michael-unlikelytechnology.web.app</a></div></div>
+<section class="areas" id="areas"><div class="wrap"><h2>Where we work</h2><ul><li>Bristol</li><li>Bath</li><li>North Somerset</li><li>Chew Valley</li></ul><p class="note">In the full website, each area gets its own page so local people can find you on Google.</p></div></section>
+<section class="reviews" id="reviews"><div class="wrap"><h2>What homeowners say</h2><div class="slot"><div class="stars" aria-hidden="true">☆☆☆☆☆</div><p>Your Google reviews appear here, in your customers' own words.</p></div><a class="insta" href="https://www.instagram.com/bristolwestconstruction" target="_blank" rel="noopener">See our latest work on Instagram</a></div></section>
+<section id="quote"><div class="wrap two"><div><h2>Tell us about your project</h2><p>Four answers are enough to start.</p></div>
+<form onsubmit="return false"><label>Your name<input autocomplete="off"></label><label>Phone<input type="tel" autocomplete="off"></label><label>Postcode<input autocomplete="off"></label><label>Type of work<select><option>Extension</option><option>Loft conversion</option><option>Renovation</option><option>Structural alteration</option><option>Something else</option></select></label><button type="button" class="btn" id="send">Request my free quote</button><p id="msg" aria-live="polite"></p></form></div></section>
+<footer><div class="wrap"><img src="https://www.bristolwestconstruction.co.uk/assets/logo_transparent_83cf298c.png" alt="Bristol &amp; West Construction Limited"><div><a href="tel:01172510771">0117 251 0771</a></div><div><a href="mailto:info@bristolwestconstruction.co.uk">info@bristolwestconstruction.co.uk</a></div><div class="by">Design concept by <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener"><b>Unlikely Technology</b></a><br>Not the official website of Bristol &amp; West Construction Ltd.</div></div></footer>
+<div class="bar"><a href="tel:01172510771">Call</a><a href="https://wa.me/447577976625" target="_blank" rel="noopener">WhatsApp</a></div>
+<script>
+var say={ext:"A new kitchen and dining space, opening onto the garden.",loft:"An extra bedroom or office, with daylight from the dormer.",open:"One big ground floor, held up by a new steel beam."},auto;
+function pick(k){document.querySelectorAll('.w').forEach(function(g){g.classList.toggle('on',g.dataset.w===k)});document.querySelectorAll('[data-p]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p===k)});document.querySelector('.say').textContent=say[k]}
+document.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){clearInterval(auto);pick(b.dataset.p)}});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var o=['ext','loft','open'],n=0;auto=setInterval(function(){n=(n+1)%3;pick(o[n])},3600)}
+document.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-s]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.querySelectorAll('.room').forEach(function(r,i){r.classList.toggle('on',i==b.dataset.s)})}});
+document.getElementById('send').onclick=function(){document.getElementById('msg').textContent='This is a design concept, so nothing was sent.'};
+</script></body></html>
