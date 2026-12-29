@@ -1,79 +1,90 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Homepage concept for a fund operations platform (unofficial)</title>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Aithon homepage concept (unofficial)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0b1830;--mut:#56627a;--bg:#f5f7fa;--line:#dde2ec;--blue:#2340d9;--amber:#a85400;--amberbg:#fff1dc;--green:#0d6e4f;--greenbg:#e2f4ec}
+:root{--bg:#0f0b09;--ink:#fbf8f5;--mut:#b8aca2;--o1:#f2460d;--o2:#fca636;--line:rgba(255,255,255,.12);--grad:linear-gradient(100deg,#f2460d,#fca636)}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{font:400 17px/1.6 'Instrument Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
-.note{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:8px 16px}
-.w{max-width:1180px;margin:auto;padding:0 24px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:16px}
-.brand{font-weight:700;font-size:21px;letter-spacing:-.02em}
-nav ul{display:flex;gap:30px;list-style:none;font-size:15px}a{color:inherit;text-decoration:none}
-.btn{display:inline-block;background:var(--blue);color:#fff;border:0;border-radius:6px;padding:13px 22px;font:600 15px 'Instrument Sans',sans-serif;cursor:pointer}
-.btn.q{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-h1{font-size:clamp(38px,6.2vw,76px);line-height:1.02;letter-spacing:-.035em;font-weight:600;max-width:15ch}
-h2{font-size:clamp(28px,3.8vw,46px);line-height:1.1;letter-spacing:-.025em;font-weight:600;max-width:20ch}
-h3{font-size:21px;letter-spacing:-.01em;line-height:1.3}
-.lead{color:var(--mut);max-width:56ch;font-size:19px;margin:22px 0 28px}
-header{padding:56px 0 30px}.acts{display:flex;gap:12px;flex-wrap:wrap}
-.app{margin-top:52px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 40px 80px -40px rgba(11,24,48,.35);overflow:hidden}
-.bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line);font-size:14px}
-.bar b{font-weight:600}.pill{border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap}
-.a{background:var(--amberbg);color:var(--amber)}.g{background:var(--greenbg);color:var(--green)}
-.cols{display:grid;grid-template-columns:1.15fr 1fr}
-.cols>div{padding:20px;min-width:0}.cols>div+div{border-left:1px solid var(--line);background:#fafbfd}
-.row{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 10px;font:inherit;font-size:15px;color:inherit;cursor:pointer}
-.row[aria-pressed=true]{background:#eef1ff;box-shadow:inset 3px 0 0 var(--blue)}
-.doc{border:1px solid var(--line);background:#fff;border-radius:6px;padding:16px;font-size:14px;margin:10px 0 14px}
-mark{background:#ffe7a8;padding:1px 4px;border-radius:2px}
-.ans{border-left:2px solid var(--blue);padding-left:14px;font-size:15px}
-.ans button{margin-top:12px}
-.cap{font-size:13px;color:var(--mut);margin-top:10px}
-section{padding:96px 0}.white{background:#fff;border-block:1px solid var(--line)}
-.flow{margin-top:48px}
-.step{display:grid;grid-template-columns:200px 1fr 1fr;gap:32px;padding:34px 0;border-top:1px solid var(--line);align-items:start}
-.step strong{font-size:34px;letter-spacing:-.02em;font-weight:600}.step p{color:var(--mut)}
-.ex{font-size:14px;background:var(--bg);border-radius:8px;padding:14px 16px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 26px}
-.tabs button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 18px;font:500 15px 'Instrument Sans',sans-serif;cursor:pointer;color:var(--ink)}
-.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.role{display:grid;grid-template-columns:1fr 1fr;gap:48px}.role p{color:var(--mut);margin-top:12px}
-.role ul{list-style:none}.role li{padding:14px 0;border-bottom:1px solid var(--line)}
-.dark{background:var(--ink);color:#fff}.dark p{color:#b9c3da}
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:44px}
-.three div{border-top:1px solid #33425f;padding-top:18px}.three h3{margin-bottom:8px}
+body{font:300 17px/1.7 Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+.w{max-width:1240px;margin:auto;padding:0 28px}
+.note{font-size:12px;text-align:center;padding:7px 14px;background:#000;color:var(--mut)}
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(15,11,9,.6);border-bottom:1px solid var(--line)}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:78px;gap:12px}nav img{height:42px}
+nav ul{display:flex;gap:36px;list-style:none;font-size:14px;color:var(--mut)}nav ul a:hover{color:#fff}
+.btn{display:inline-block;background:var(--grad);color:#1a0c04;font:500 15px Poppins,sans-serif;border:0;border-radius:99px;padding:14px 28px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px -10px rgba(242,70,13,.7)}
+.ghost{background:none;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.hero{position:relative;padding:110px 0 80px;isolation:isolate;overflow:hidden}
+.hero>.bgi{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;opacity:.42;animation:zoom 24s ease-out both}
+.hero:after{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(70% 50% at 82% 18%,rgba(242,70,13,.42),transparent 70%),linear-gradient(180deg,rgba(15,11,9,.55),rgba(15,11,9,.8) 55%,var(--bg))}
+@keyframes zoom{from{transform:scale(1.18)}to{transform:scale(1)}}
+h1{font-size:clamp(44px,7.6vw,108px);line-height:1;letter-spacing:-.045em;font-weight:500;max-width:13ch}
+h1 em,.g{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(32px,4.8vw,62px);line-height:1.08;letter-spacing:-.035em;font-weight:500;max-width:17ch}
+h3{font-size:clamp(22px,2.4vw,30px);font-weight:500;letter-spacing:-.02em;line-height:1.3}
+.lead{font-size:19px;color:#d9cfc7;max-width:54ch;margin:30px 0 36px}
+.acts{display:flex;gap:14px;flex-wrap:wrap}
+.stage{perspective:1800px;margin-top:80px}
+.app{background:#fff;color:#1d1612;border-radius:18px;overflow:hidden;box-shadow:0 70px 140px -40px rgba(0,0,0,.9),0 0 0 8px rgba(255,255,255,.07);transform:rotateX(9deg);transform-origin:50% 0;transition:transform .9s cubic-bezier(.2,.7,.2,1);font-weight:400}
+.app.flat{transform:none}
+.bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:16px 24px;border-bottom:1px solid #eee5de;font-size:14px}
+.pill{border-radius:99px;padding:3px 12px;font-size:12px;font-weight:500;white-space:nowrap}.pill.a{background:#ffeadb;color:#b03a05}.pill.g{background:#e1f3ea;color:#11704b;-webkit-text-fill-color:currentColor}
+.cols{display:grid;grid-template-columns:1.15fr 1fr}.cols>div{padding:24px;min-width:0}.cols>div+div{background:#faf6f3;border-left:1px solid #eee5de}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:14px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #eee5de;padding:18px 14px;font:inherit;font-size:15px;color:inherit;cursor:pointer;align-items:center}
+.row b{font-weight:500}.row[aria-pressed=true]{background:#fff2e8;box-shadow:inset 3px 0 0 var(--o1)}
+.doc{background:#fff;border:1px solid #eee5de;border-radius:10px;padding:16px;font-size:14px;margin:12px 0 16px}mark{background:#ffe2a8;padding:1px 4px;border-radius:3px}
+.ans{font-size:15px;border-left:3px solid var(--o1);padding-left:14px}.ans button{margin-top:14px;padding:10px 20px;font-size:13px}
+.cap{font-size:13px;color:var(--mut);text-align:center;margin-top:18px}
+.marq{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:22px 0;color:var(--mut);font-size:22px}
+.marq div{display:inline-block;animation:run 34s linear infinite}.marq span{margin:0 34px}.marq span:after{content:"";display:inline-block;width:7px;height:7px;border-radius:9px;background:var(--o1);margin-left:68px;vertical-align:middle}
+@keyframes run{to{transform:translateX(-50%)}}
+section{padding:140px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:70px;border-top:1px solid var(--line)}
+.stats div{padding:34px 0}.stats b{display:block;font-size:clamp(46px,7vw,100px);font-weight:500;line-height:1;letter-spacing:-.04em}
+.stats span{color:var(--mut);font-size:14px}
+.stack{margin-top:80px}
+.card{position:sticky;top:110px;display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;background:#fbf8f5;color:#1d1612;border-radius:26px;padding:56px;margin-bottom:60px;min-height:520px;box-shadow:0 -30px 60px -30px rgba(0,0,0,.7)}
+.card:nth-child(2){top:130px}.card:nth-child(3){top:150px}.card:nth-child(4){top:170px}
+.card p{color:#62564e;margin-top:16px;font-weight:400;font-size:16px}.card h3 small{display:block;font-size:15px;color:#c2410c;margin-bottom:8px;letter-spacing:0}
+.card img{width:100%;max-height:430px;object-fit:contain}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.photo{border-radius:26px;overflow:hidden;background:#e9e9e9}.photo img{width:100%}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 26px}.tabs button{font:400 14px Poppins,sans-serif;background:none;color:#fff;border:1px solid var(--line);border-radius:99px;padding:9px 18px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--grad);border-color:transparent;color:#1a0c04}
+.people ul{list-style:none;margin-top:18px}.people li{border-bottom:1px solid var(--line);padding:13px 0}.people p{color:var(--mut);margin-top:10px}
+.globe{position:relative;isolation:isolate;overflow:hidden;padding:170px 0}.globe>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.globe:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bg),rgba(15,11,9,.35) 45%,var(--bg))}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:64px}
+.three div{background:rgba(20,14,11,.66);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:34px}.three p{color:var(--mut);margin-top:12px;font-size:15px}
+.badges{display:flex;gap:36px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:40px}.badges img{height:96px;background:#fff;border-radius:16px;padding:6px}
 .end{text-align:center}.end h2,.end .lead{margin-inline:auto}
-footer{border-top:1px solid var(--line);padding:30px 0;font-size:14px;color:var(--mut)}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-@media(max-width:860px){nav ul{display:none}.cols,.role,.three{grid-template-columns:1fr}.cols>div+div{border-left:0;border-top:1px solid var(--line)}.step{grid-template-columns:1fr;gap:10px}section{padding:64px 0}header{padding-top:30px}nav .btn{padding:9px 14px;font-size:13px}.row{grid-template-columns:1fr auto;gap:6px 10px}.row span:nth-child(2){grid-row:2;color:var(--mut)}}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mut);font-size:13px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+:focus-visible{outline:3px solid var(--o2);outline-offset:2px}
+@media(max-width:900px){nav ul{display:none}nav img{height:34px}nav .btn{padding:9px 16px;font-size:12px}.hero{padding:64px 0 50px}.cols,.people,.three,.card{grid-template-columns:1fr}.cols>div+div{border-left:0}.app{transform:none}.row{grid-template-columns:1fr auto;gap:4px 8px}.row span:nth-child(2){grid-row:2;color:#776a61}.stats{grid-template-columns:1fr}.stats div{border-bottom:1px solid var(--line)}section{padding:84px 0}.card{position:static;padding:30px 22px;min-height:0;gap:26px}.globe{padding:100px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style></head><body>
-<div class="note">Unofficial design concept prepared for Aithon Solutions. Not Aithon's website. All figures are sample data.</div>
-<div class="w"><nav><div class="brand">Aithon <span style="font-weight:400;color:var(--mut)">concept</span></div>
-<ul><li><a href="#products">Products</a></li><li><a href="#roles">Who it serves</a></li><li><a href="#start">How we start</a></li></ul>
-<a class="btn" href="#demo">See the product</a></nav>
-<header><h1>Know why the NAV moved before anyone asks.</h1>
-<p class="lead">For fund operations teams in hedge funds, private equity and private credit. Read the documents, check the numbers and trace every exception back to its source, on top of the systems you already run.</p>
-<div class="acts"><a class="btn" href="#demo">Trace an exception</a><a class="btn q" href="#start">Start with one problem</a></div>
-<div class="app" id="demo"><div class="bar"><span><b>Sample Credit Fund II</b> &nbsp;NAV review, month end</span><span class="pill a" id="count">3 exceptions to review</span></div>
-<div class="cols"><div id="rows"></div>
-<div aria-live="polite"><h3 id="t"></h3><div class="doc" id="d"></div><div class="ans" id="s"></div></div></div></div>
-<p class="cap">Try it: pick a line, read the source, then decide. The copilot points to evidence; a person signs off.</p>
-</header></div>
-<section class="white" id="products"><div class="w"><h2>One path from a PDF to a signed-off number.</h2><div class="flow">
-<div class="step"><strong>Frame</strong><div><h3>Turns documents into data</h3><p>Agreements, deal papers and transaction notices become structured fields, each one linked to the page it came from.</p></div><div class="ex">Interest notice, page 2<br>Rate: <mark>11.25%</mark><br>Effective: <mark>15 March</mark></div></div>
-<div class="step"><strong>Validus</strong><div><h3>Checks the numbers against your rules</h3><p>Configurable workflows compare books, statements and documents, then show only what does not agree.</p></div><div class="ex">Accrual in books: 93,750<br>Expected from notice: 98,437<br><span class="pill a">Difference 4,687</span></div></div>
-<div class="step"><strong>Athena</strong><div><h3>Says what needs attention, and why</h3><p>A copilot across both that cites its sources, so reviewers spend their time deciding and not searching.</p></div><div class="ex">"The rate changed on 15 March. The books still use the old rate. See notice, page 2."</div></div>
-</div></div></section>
-<section id="roles"><div class="w"><h2>What each person opens it for.</h2><div class="tabs" role="tablist"></div><div class="role"><div><h3 id="rh"></h3><p id="rp"></p></div><ul id="rl"></ul></div></div></section>
-<section class="dark" id="start"><div class="w"><h2>Start with one problem. Keep your systems.</h2><div class="three">
-<div><h3>Pick the pain</h3><p>Choose one process that eats the close: a document type, a reconciliation or a control.</p></div>
-<div><h3>Prove it on your files</h3><p>Run it next to the current process and compare the results line by line.</p></div>
-<div><h3>Widen when ready</h3><p>Add the next workflow only after the first one has earned the team's trust.</p></div></div></div></section>
-<section class="end"><div class="w"><h2>See your own exception traced.</h2><p class="lead">Bring one process from your last close. We will show how it looks in the platform.</p><a class="btn" href="#demo">Run the sample again</a></div></section>
-<footer><div class="w">Concept page only. No data is collected. Product descriptions are drawn from public information and need the company's approval.</div></footer>
+<div class="note">Unofficial design concept for Aithon Solutions. Not Aithon's website. Panel figures are sample data.</div>
+<nav><div class="w"><a href="#top"><img src="https://aithonsolutions.com/wp-content/uploads/2026/01/Site-logo.png" alt="Aithon"></a><ul><li><a href="#products">Products</a></li><li><a href="#teams">Who it serves</a></li><li><a href="#start">How we start</a></li></ul><a class="btn" href="#demo">See it work</a></div></nav>
+<header class="hero" id="top"><img class="bgi" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=2000&q=75" alt=""><div class="w">
+<h1>Know why the NAV moved <em>before anyone asks.</em></h1>
+<p class="lead">AI for fund operations in hedge funds, private equity and private credit. Read every document, check every number and trace each exception to its source, on top of the systems you already run.</p>
+<div class="acts"><a class="btn" href="#demo">Trace an exception</a><a class="btn ghost" href="#products">Explore the platform</a></div>
+<div class="stage" id="demo"><div class="app"><div class="bar"><span><b>Sample Credit Fund II</b>&nbsp; NAV review, month end</span><span class="pill a" id="count">3 exceptions to review</span></div><div class="cols"><div id="rows"></div><div aria-live="polite"><h3 id="t"></h3><div class="doc" id="d"></div><div class="ans" id="s"></div></div></div></div></div>
+<p class="cap">Pick a line, read the source, then decide. The copilot shows evidence and a person signs off.</p></div></header>
+<div class="marq" aria-hidden="true"><div><span>Capital calls</span><span>Investor statements</span><span>Fund agreements</span><span>Financial reports</span><span>Invoices</span><span>NAV packs</span><span>Capital calls</span><span>Investor statements</span><span>Fund agreements</span><span>Financial reports</span><span>Invoices</span><span>NAV packs</span></div></div>
+<section><div class="w"><h2 class="rv">Built by people who have <span class="g">closed the books</span> themselves.</h2>
+<div class="stats rv"><div><b><i class="g" data-n="50">50</i><i class="g">+</i></b><span>years of combined experience</span></div><div><b><i class="g">$1T+</i></b><span>assets under management supported</span></div><div><b><i class="g" data-n="100">100</i><i class="g">+</i></b><span>funds managed</span></div></div><p class="cap">Figures as published on aithonsolutions.com.</p></div></section>
+<section id="products" style="padding-top:20px"><div class="w"><h2 class="rv">From a stack of PDFs to a number you can sign.</h2><div class="stack">
+<article class="card"><div><h3><small>Frame</small>Documents become data</h3><p>Capital calls, investor statements, fund agreements and financial reports flow into your systems without retyping.</p></div><img src="https://aithonsolutions.com/wp-content/uploads/2026/03/Frame-1536x566.png" alt="Frame data extraction flow"></article>
+<article class="card"><div><h3><small>Validus</small>Only the breaks reach your team</h3><p>Compares sources, applies your rules and brings up the exceptions that need a person.</p></div><img src="https://aithonsolutions.com/wp-content/uploads/2026/03/Validus.png" alt="Validus validation engine"></article>
+<article class="card"><div><h3><small>Kube</small>A memory for your operations</h3><p>History across periods, sources and entities, so this month can be read against every month before it.</p></div><img src="https://aithonsolutions.com/wp-content/uploads/2026/03/Kube.png" alt="Kube data infrastructure"></article>
+<article class="card"><div><h3><small>Athena</small>Ask instead of running reports</h3><p>A plain-language layer inside every product. Question a document, chase an exception or explore a trend.</p></div><img src="https://aithonsolutions.com/wp-content/uploads/2026/03/Athena-1.png" alt="Athena natural language layer"></article></div></div></section>
+<section id="teams"><div class="w people"><div class="photo rv"><img src="https://aithonsolutions.com/wp-content/uploads/2025/05/slider-1-img-min-1438x1400.png" alt="Two colleagues reviewing figures on a tablet"></div><div class="rv"><h2>What each person opens it for.</h2><div class="tabs" role="tablist"></div><h3 id="rh"></h3><p id="rp"></p><ul id="rl"></ul></div></div></section>
+<section class="globe" id="start"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=2000&q=75" alt="" loading="lazy"><div class="w"><h2 class="rv">Start with one problem. <span class="g">Keep your systems.</span></h2><div class="three rv">
+<div><h3>Pick the pain</h3><p>One document type, reconciliation or control that eats your close.</p></div><div><h3>Prove it on your files</h3><p>Run it beside the current process and compare line by line.</p></div><div><h3>Widen when ready</h3><p>Add the next workflow once the first has earned your team's trust.</p></div></div></div></section>
+<section class="end"><div class="w"><h2 class="rv">Bring one problem from your last close.</h2><p class="lead rv">We will show you how it looks inside the platform.</p><a class="btn" href="#demo">Run the sample again</a><div class="badges rv"><img src="https://aithonsolutions.com/wp-content/uploads/2025/05/soc2-badge.png" alt="SOC 2"><img src="https://aithonsolutions.com/wp-content/uploads/2025/05/iso27001-badge.png" alt="ISO 27001"><img src="https://aithonsolutions.com/wp-content/uploads/2025/05/nvidia-inception.png" alt="NVIDIA Inception"></div></div></section>
+<footer><div class="w">Concept page only. No data is collected. Aithon logo, product graphics, photo and badges belong to their owners and are shown to illustrate the redesign. Other imagery from Unsplash.</div></footer>
 <script>
 const E=[
 ["Loan interest accrual","Difference 4,687","Interest notice, page 2","The rate on this facility moves from 10.75% to <mark>11.25%</mark> from <mark>15 March</mark>.","The books still use 10.75% after 15 March. That accounts for the difference."],
@@ -86,9 +97,9 @@ s.innerHTML='<b>Athena:</b> '+E[i][4]+'<br><button class="btn">'+(done.has(i)?'U
 s.querySelector('button').onclick=()=>{done.has(i)?done.delete(i):done.add(i);const l=3-done.size;count.textContent=l?l+(l>1?' exceptions':' exception')+' to review':'All exceptions reviewed';count.className='pill '+(l?'a':'g');show(cur)}}
 E.forEach((e,i)=>{const b=document.createElement('button');b.className='row';b.innerHTML='<b>'+e[0]+'</b><span>'+e[1]+'</span><span></span>';b.onclick=()=>show(i);R.appendChild(b)});
 const t=document.getElementById('t'),d=document.getElementById('d'),s=document.getElementById('s'),count=document.getElementById('count');show(0);
-const P={"CFO":["A number you can defend","See what moved, why it moved and who checked it, before the investor call.",["Open exceptions by fund","Evidence attached to each adjustment","A record of every sign-off"]],
-"COO":["A close that does not depend on heroes","See where the work is stuck and which steps repeat every month.",["Workflow status across funds","Repeat breaks grouped by cause","Room to add funds without rebuilding the process"]],
-"Controller":["Fewer spreadsheets to tie out","Start with the differences and leave the matching lines alone.",["Books against statements","Calculations against agreements","One click to the source page"]],
-"Head of fund operations":["A team that reviews instead of retypes","Documents arrive as data, ready for checking.",["Notices and agreements read for you","Rules your team can adjust","Handover that survives staff changes"]]};
+
+const P={"CFO":["A number you can defend","See what moved, why, and who checked it.",["Open exceptions by fund","Evidence attached to each adjustment","A record of every sign-off"]],"COO":["A close that does not depend on heroes","See where work is stuck and what repeats.",["Workflow status across funds","Repeat breaks grouped by cause","More funds without rebuilding the process"]],"Controller":["Fewer spreadsheets to tie out","Start with the differences.",["Books against statements","Calculations against agreements","One click to the source page"]],"Head of fund operations":["A team that reviews instead of retypes","Documents arrive as data.",["Notices and agreements read for you","Rules your team can adjust","Knowledge that survives staff changes"]]};
 const T=document.querySelector('.tabs');Object.keys(P).forEach((k,i)=>{const b=document.createElement('button');b.textContent=k;b.setAttribute('role','tab');b.onclick=()=>{[...T.children].forEach(x=>x.setAttribute('aria-selected',x==b));rh.textContent=P[k][0];rp.textContent=P[k][1];rl.innerHTML=P[k][2].map(x=>'<li>'+x+'</li>').join('')};T.appendChild(b);if(!i)setTimeout(()=>b.click())});
+const app=document.querySelector('.app');addEventListener('scroll',()=>app.classList.toggle('flat',scrollY>160),{passive:true});app.addEventListener('pointerenter',()=>app.classList.add('flat'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);e.target.querySelectorAll('[data-n]').forEach(n=>{const to=+n.dataset.n,t0=performance.now();const f=t=>{const p=Math.min((t-t0)/1400,1);n.textContent=Math.round(to*(1-Math.pow(1-p,3)));p<1&&requestAnimationFrame(f)};requestAnimationFrame(f)})}),{threshold:.12});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 </script></body></html>
