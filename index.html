@@ -43,7 +43,7 @@ section{padding:140px 0}
 .stats div{padding:34px 0}.stats b{display:block;font-size:clamp(46px,7vw,100px);font-weight:500;line-height:1;letter-spacing:-.04em}
 .stats span{color:var(--mut);font-size:14px}
 .stack{margin-top:80px}
-.card{position:sticky;top:110px;display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;background:#fbf8f5;color:#1d1612;border-radius:26px;padding:56px;margin-bottom:60px;min-height:520px;box-shadow:0 -30px 60px -30px rgba(0,0,0,.7)}
+.card{position:sticky;top:110px;display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;background:#fbf8f5;color:#1d1612;border-radius:26px;padding:48px 56px;margin-bottom:60px;min-height:440px;box-shadow:0 -30px 60px -30px rgba(0,0,0,.7)}
 .card:nth-child(2){top:130px}.card:nth-child(3){top:150px}.card:nth-child(4){top:170px}
 .card p{color:#62564e;margin-top:16px;font-weight:400;font-size:16px}.card h3 small{display:block;font-size:15px;color:#c2410c;margin-bottom:8px;letter-spacing:0}
 .card img{width:100%;max-height:430px;object-fit:contain}
@@ -97,6 +97,7 @@ s.innerHTML='<b>Athena:</b> '+E[i][4]+'<br><button class="btn">'+(done.has(i)?'U
 s.querySelector('button').onclick=()=>{done.has(i)?done.delete(i):done.add(i);const l=3-done.size;count.textContent=l?l+(l>1?' exceptions':' exception')+' to review':'All exceptions reviewed';count.className='pill '+(l?'a':'g');show(cur)}}
 E.forEach((e,i)=>{const b=document.createElement('button');b.className='row';b.innerHTML='<b>'+e[0]+'</b><span>'+e[1]+'</span><span></span>';b.onclick=()=>show(i);R.appendChild(b)});
 const t=document.getElementById('t'),d=document.getElementById('d'),s=document.getElementById('s'),count=document.getElementById('count');show(0);
+
 
 const P={"CFO":["A number you can defend","See what moved, why, and who checked it.",["Open exceptions by fund","Evidence attached to each adjustment","A record of every sign-off"]],"COO":["A close that does not depend on heroes","See where work is stuck and what repeats.",["Workflow status across funds","Repeat breaks grouped by cause","More funds without rebuilding the process"]],"Controller":["Fewer spreadsheets to tie out","Start with the differences.",["Books against statements","Calculations against agreements","One click to the source page"]],"Head of fund operations":["A team that reviews instead of retypes","Documents arrive as data.",["Notices and agreements read for you","Rules your team can adjust","Knowledge that survives staff changes"]]};
 const T=document.querySelector('.tabs');Object.keys(P).forEach((k,i)=>{const b=document.createElement('button');b.textContent=k;b.setAttribute('role','tab');b.onclick=()=>{[...T.children].forEach(x=>x.setAttribute('aria-selected',x==b));rh.textContent=P[k][0];rp.textContent=P[k][1];rl.innerHTML=P[k][2].map(x=>'<li>'+x+'</li>').join('')};T.appendChild(b);if(!i)setTimeout(()=>b.click())});
