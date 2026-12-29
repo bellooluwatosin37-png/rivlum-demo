@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Homepage concept for a fund operations platform (unofficial)</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b1830;--mut:#56627a;--bg:#f5f7fa;--line:#dde2ec;--blue:#2340d9;--amber:#a85400;--amberbg:#fff1dc;--green:#0d6e4f;--greenbg:#e2f4ec}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font:400 17px/1.6 'Instrument Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+.note{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:8px 16px}
+.w{max-width:1180px;margin:auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:16px}
+.brand{font-weight:700;font-size:21px;letter-spacing:-.02em}
+nav ul{display:flex;gap:30px;list-style:none;font-size:15px}a{color:inherit;text-decoration:none}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:0;border-radius:6px;padding:13px 22px;font:600 15px 'Instrument Sans',sans-serif;cursor:pointer}
+.btn.q{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+h1{font-size:clamp(38px,6.2vw,76px);line-height:1.02;letter-spacing:-.035em;font-weight:600;max-width:15ch}
+h2{font-size:clamp(28px,3.8vw,46px);line-height:1.1;letter-spacing:-.025em;font-weight:600;max-width:20ch}
+h3{font-size:21px;letter-spacing:-.01em;line-height:1.3}
+.lead{color:var(--mut);max-width:56ch;font-size:19px;margin:22px 0 28px}
+header{padding:56px 0 30px}.acts{display:flex;gap:12px;flex-wrap:wrap}
+.app{margin-top:52px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 40px 80px -40px rgba(11,24,48,.35);overflow:hidden}
+.bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line);font-size:14px}
+.bar b{font-weight:600}.pill{border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.a{background:var(--amberbg);color:var(--amber)}.g{background:var(--greenbg);color:var(--green)}
+.cols{display:grid;grid-template-columns:1.15fr 1fr}
+.cols>div{padding:20px;min-width:0}.cols>div+div{border-left:1px solid var(--line);background:#fafbfd}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 10px;font:inherit;font-size:15px;color:inherit;cursor:pointer}
+.row[aria-pressed=true]{background:#eef1ff;box-shadow:inset 3px 0 0 var(--blue)}
+.doc{border:1px solid var(--line);background:#fff;border-radius:6px;padding:16px;font-size:14px;margin:10px 0 14px}
+mark{background:#ffe7a8;padding:1px 4px;border-radius:2px}
+.ans{border-left:2px solid var(--blue);padding-left:14px;font-size:15px}
+.ans button{margin-top:12px}
+.cap{font-size:13px;color:var(--mut);margin-top:10px}
+section{padding:96px 0}.white{background:#fff;border-block:1px solid var(--line)}
+.flow{margin-top:48px}
+.step{display:grid;grid-template-columns:200px 1fr 1fr;gap:32px;padding:34px 0;border-top:1px solid var(--line);align-items:start}
+.step strong{font-size:34px;letter-spacing:-.02em;font-weight:600}.step p{color:var(--mut)}
+.ex{font-size:14px;background:var(--bg);border-radius:8px;padding:14px 16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 26px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 18px;font:500 15px 'Instrument Sans',sans-serif;cursor:pointer;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.role{display:grid;grid-template-columns:1fr 1fr;gap:48px}.role p{color:var(--mut);margin-top:12px}
+.role ul{list-style:none}.role li{padding:14px 0;border-bottom:1px solid var(--line)}
+.dark{background:var(--ink);color:#fff}.dark p{color:#b9c3da}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:44px}
+.three div{border-top:1px solid #33425f;padding-top:18px}.three h3{margin-bottom:8px}
+.end{text-align:center}.end h2,.end .lead{margin-inline:auto}
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:14px;color:var(--mut)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(max-width:860px){nav ul{display:none}.cols,.role,.three{grid-template-columns:1fr}.cols>div+div{border-left:0;border-top:1px solid var(--line)}.step{grid-template-columns:1fr;gap:10px}section{padding:64px 0}header{padding-top:30px}nav .btn{padding:9px 14px;font-size:13px}.row{grid-template-columns:1fr auto;gap:6px 10px}.row span:nth-child(2){grid-row:2;color:var(--mut)}}
+</style></head><body>
+<div class="note">Unofficial design concept prepared for Aithon Solutions. Not Aithon's website. All figures are sample data.</div>
+<div class="w"><nav><div class="brand">Aithon <span style="font-weight:400;color:var(--mut)">concept</span></div>
+<ul><li><a href="#products">Products</a></li><li><a href="#roles">Who it serves</a></li><li><a href="#start">How we start</a></li></ul>
+<a class="btn" href="#demo">See the product</a></nav>
+<header><h1>Know why the NAV moved before anyone asks.</h1>
+<p class="lead">For fund operations teams in hedge funds, private equity and private credit. Read the documents, check the numbers and trace every exception back to its source, on top of the systems you already run.</p>
+<div class="acts"><a class="btn" href="#demo">Trace an exception</a><a class="btn q" href="#start">Start with one problem</a></div>
+<div class="app" id="demo"><div class="bar"><span><b>Sample Credit Fund II</b> &nbsp;NAV review, month end</span><span class="pill a" id="count">3 exceptions to review</span></div>
+<div class="cols"><div id="rows"></div>
+<div aria-live="polite"><h3 id="t"></h3><div class="doc" id="d"></div><div class="ans" id="s"></div></div></div></div>
+<p class="cap">Try it: pick a line, read the source, then decide. The copilot points to evidence; a person signs off.</p>
+</header></div>
+<section class="white" id="products"><div class="w"><h2>One path from a PDF to a signed-off number.</h2><div class="flow">
+<div class="step"><strong>Frame</strong><div><h3>Turns documents into data</h3><p>Agreements, deal papers and transaction notices become structured fields, each one linked to the page it came from.</p></div><div class="ex">Interest notice, page 2<br>Rate: <mark>11.25%</mark><br>Effective: <mark>15 March</mark></div></div>
+<div class="step"><strong>Validus</strong><div><h3>Checks the numbers against your rules</h3><p>Configurable workflows compare books, statements and documents, then show only what does not agree.</p></div><div class="ex">Accrual in books: 93,750<br>Expected from notice: 98,437<br><span class="pill a">Difference 4,687</span></div></div>
+<div class="step"><strong>Athena</strong><div><h3>Says what needs attention, and why</h3><p>A copilot across both that cites its sources, so reviewers spend their time deciding and not searching.</p></div><div class="ex">"The rate changed on 15 March. The books still use the old rate. See notice, page 2."</div></div>
+</div></div></section>
+<section id="roles"><div class="w"><h2>What each person opens it for.</h2><div class="tabs" role="tablist"></div><div class="role"><div><h3 id="rh"></h3><p id="rp"></p></div><ul id="rl"></ul></div></div></section>
+<section class="dark" id="start"><div class="w"><h2>Start with one problem. Keep your systems.</h2><div class="three">
+<div><h3>Pick the pain</h3><p>Choose one process that eats the close: a document type, a reconciliation or a control.</p></div>
+<div><h3>Prove it on your files</h3><p>Run it next to the current process and compare the results line by line.</p></div>
+<div><h3>Widen when ready</h3><p>Add the next workflow only after the first one has earned the team's trust.</p></div></div></div></section>
+<section class="end"><div class="w"><h2>See your own exception traced.</h2><p class="lead">Bring one process from your last close. We will show how it looks in the platform.</p><a class="btn" href="#demo">Run the sample again</a></div></section>
+<footer><div class="w">Concept page only. No data is collected. Product descriptions are drawn from public information and need the company's approval.</div></footer>
+<script>
+const E=[
+["Loan interest accrual","Difference 4,687","Interest notice, page 2","The rate on this facility moves from 10.75% to <mark>11.25%</mark> from <mark>15 March</mark>.","The books still use 10.75% after 15 March. That accounts for the difference."],
+["Management fee","Difference 1,250","Fund agreement, clause 6.2","After the investment period, the fee applies to <mark>invested capital</mark> and not commitments.","The fee was calculated on commitments. Check the date the investment period ended."],
+["Cash balance","Difference 12,000","Bank statement, line 41","Wire received <mark>12,000</mark>, reference <mark>distribution</mark>, dated month end.","The receipt is on the statement but not yet booked in the ledger."]];
+const R=document.getElementById('rows'),done=new Set();let cur=0;
+function show(i){cur=i;[...R.children].forEach((b,n)=>{b.setAttribute('aria-pressed',n==i);const p=b.lastElementChild;p.className='pill '+(done.has(n)?'g':'a');p.textContent=done.has(n)?'Reviewed':'Review'});
+t.textContent=E[i][0];d.innerHTML='<b>'+E[i][2]+'</b><br>'+E[i][3];
+s.innerHTML='<b>Athena:</b> '+E[i][4]+'<br><button class="btn">'+(done.has(i)?'Undo review':'Mark as reviewed')+'</button>';
+s.querySelector('button').onclick=()=>{done.has(i)?done.delete(i):done.add(i);const l=3-done.size;count.textContent=l?l+(l>1?' exceptions':' exception')+' to review':'All exceptions reviewed';count.className='pill '+(l?'a':'g');show(cur)}}
+E.forEach((e,i)=>{const b=document.createElement('button');b.className='row';b.innerHTML='<b>'+e[0]+'</b><span>'+e[1]+'</span><span></span>';b.onclick=()=>show(i);R.appendChild(b)});
+const t=document.getElementById('t'),d=document.getElementById('d'),s=document.getElementById('s'),count=document.getElementById('count');show(0);
+const P={"CFO":["A number you can defend","See what moved, why it moved and who checked it, before the investor call.",["Open exceptions by fund","Evidence attached to each adjustment","A record of every sign-off"]],
+"COO":["A close that does not depend on heroes","See where the work is stuck and which steps repeat every month.",["Workflow status across funds","Repeat breaks grouped by cause","Room to add funds without rebuilding the process"]],
+"Controller":["Fewer spreadsheets to tie out","Start with the differences and leave the matching lines alone.",["Books against statements","Calculations against agreements","One click to the source page"]],
+"Head of fund operations":["A team that reviews instead of retypes","Documents arrive as data, ready for checking.",["Notices and agreements read for you","Rules your team can adjust","Handover that survives staff changes"]]};
+const T=document.querySelector('.tabs');Object.keys(P).forEach((k,i)=>{const b=document.createElement('button');b.textContent=k;b.setAttribute('role','tab');b.onclick=()=>{[...T.children].forEach(x=>x.setAttribute('aria-selected',x==b));rh.textContent=P[k][0];rp.textContent=P[k][1];rl.innerHTML=P[k][2].map(x=>'<li>'+x+'</li>').join('')};T.appendChild(b);if(!i)setTimeout(()=>b.click())});
+</script></body></html>
