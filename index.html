@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>XO Footwear website concept (unofficial)</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1f3a;--navy2:#12335d;--blue:#2b5390;--or:#ff6a1a;--paper:#f3f5f8;--ink:#0a1626;--mut:#5b6b80;--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font:400 17px/1.65 "DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-x:clip}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.w{max-width:1260px;margin:auto;padding:0 28px}
+.hd{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;letter-spacing:-.03em;line-height:1}
+.note{background:#050e1b;color:#9fb0c7;font-size:12.5px;text-align:center;padding:8px 14px}.note a{color:#ffa56b;text-decoration:underline;text-underline-offset:3px}
+nav{position:sticky;top:0;z-index:30;background:rgba(11,31,58,.92);backdrop-filter:blur(14px);color:#fff}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
+.logo{background:#fff;border-radius:10px;padding:5px 12px}.logo img{height:38px;width:auto}
+nav ul{display:flex;gap:34px;list-style:none;font-size:15px;color:#c3d0e2}nav ul a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;background:var(--or);color:#fff;font:700 15px "DM Sans",sans-serif;padding:15px 28px;border-radius:6px;border:0;cursor:pointer;transition:transform .2s,background .2s}.btn:hover{background:#ff7f3a;transform:translateY(-2px)}
+.btn.o{background:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.hero{position:relative;color:#fff;isolation:isolate;overflow:hidden;padding:130px 0 0;background:var(--navy)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.55}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(11,31,58,.97) 18%,rgba(11,31,58,.55) 62%,rgba(11,31,58,.25))}
+.hero h1{font-size:clamp(46px,8.2vw,124px);max-width:11ch}
+.hero h1 em{font-style:normal;color:var(--or)}
+.hero p.l{font-size:clamp(17px,1.6vw,21px);color:#d3deec;max-width:52ch;margin:30px 0 38px}
+.acts{display:flex;gap:14px;flex-wrap:wrap}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);margin-top:110px;border-top:1px solid var(--line)}
+.strip div{padding:30px 24px 34px 0}.strip b{display:block;font:800 clamp(32px,4vw,54px)/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.03em}.strip span{font-size:14px;color:#aebfd6}
+section{padding:130px 0}
+h2{font-size:clamp(34px,5vw,68px);max-width:16ch}
+.sub{color:var(--mut);max-width:56ch;margin-top:22px;font-size:18px}
+/* enquiry paths */
+.paths{background:#fff}
+.pt{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;margin-top:60px;align-items:start}
+.tabs{display:flex;flex-direction:column;border-top:1px solid #dde3ec}
+.tabs button{display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;font:700 clamp(21px,2.3vw,30px)/1.2 Archivo,sans-serif;font-stretch:108%;letter-spacing:-.02em;background:none;border:0;border-bottom:1px solid #dde3ec;padding:26px 6px;cursor:pointer;color:#8795a9;transition:color .2s,padding .25s}
+.tabs button:after{content:"\2192";font-size:24px;color:transparent;transition:color .2s}
+.tabs button[aria-selected=true]{color:var(--navy);padding-left:18px;box-shadow:inset 4px 0 0 var(--or)}.tabs button[aria-selected=true]:after{color:var(--or)}
+.pane{background:var(--navy);color:#fff;border-radius:18px;padding:44px;min-height:430px}
+.pane h3{font:800 clamp(26px,3vw,40px)/1.1 Archivo,sans-serif;font-stretch:108%;letter-spacing:-.025em}
+.pane p{color:#b9c8dc;margin:16px 0 26px}
+.pane ul{list-style:none;margin-bottom:34px}.pane li{padding:13px 0;border-top:1px solid var(--line);display:flex;gap:14px}.pane li:before{content:"";width:8px;height:8px;margin-top:10px;background:var(--or);flex:none}
+/* brands */
+.brand{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:70px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px -40px rgba(11,31,58,.5)}
+.brand:nth-of-type(even) .bt{order:2}
+.bt{padding:56px}.bt h3{font:800 clamp(34px,4vw,56px)/1 Archivo,sans-serif;font-stretch:115%;letter-spacing:-.035em}.bt p{color:var(--mut);margin:18px 0 28px}
+.bt a{font-weight:700;color:var(--blue);border-bottom:2px solid var(--or);padding-bottom:3px}
+.bi{background:linear-gradient(145deg,#e6ecf5,#fff);display:grid;place-items:center;padding:30px;min-height:420px}.bi img{max-height:420px;width:auto;object-fit:contain;mix-blend-mode:multiply}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 28px 26px;margin:0 -28px;-webkit-overflow-scrolling:touch}
+.rail img{height:360px;width:360px;object-fit:cover;border-radius:16px;scroll-snap-align:start;flex:none;background:#dde3ec}
+/* dark sections */
+.dk{background:var(--navy);color:#fff}
+.mf{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
+.mf .ph{border-radius:20px;overflow:hidden;aspect-ratio:1;position:relative}.mf .ph img{width:100%;height:100%;object-fit:cover}
+.rows{margin-top:40px}.rows div{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:20px 0;border-top:1px solid var(--line)}.rows b{font:800 28px/1 Archivo,sans-serif;font-stretch:112%;color:var(--or)}.rows span{color:#bfcde1}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:64px}
+.step{position:relative;border-radius:18px;overflow:hidden;min-height:440px;color:#fff;display:flex;align-items:flex-end;background:#000}
+.step img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8;transition:transform .8s}.step:hover img{transform:scale(1.05)}
+.step:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,14,27,.92),transparent 62%)}
+.step div{position:relative;z-index:1;padding:28px}.step b{font:800 14px Archivo,sans-serif;color:var(--or)}.step h3{font:800 28px/1.1 Archivo,sans-serif;font-stretch:108%;margin:6px 0 8px}.step p{font-size:15px;color:#cbd7e8}
+.pr{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:60px}
+.pr div{background:#fff;border-radius:16px;padding:32px;border-top:4px solid var(--or)}.pr b{font:800 22px Archivo,sans-serif;font-stretch:108%;display:block;margin-bottom:10px}.pr p{color:var(--mut);font-size:15.5px}
+.lg{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:90px}
+.lg img{border-radius:18px;width:100%}
+.cert{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.cert span{border:1px solid #c9d3e2;border-radius:99px;padding:8px 16px;font-size:14px;background:#fff}
+.ct{background:linear-gradient(120deg,var(--navy2),var(--navy));color:#fff}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px;max-width:860px}
+.form label{display:grid;gap:6px;font-size:14px;color:#b9c8dc}.form .f{grid-column:1/-1}
+.form input,.form select,.form textarea{font:inherit;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:14px;width:100%}
+.form select option{color:#000}.form textarea{min-height:110px}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--or);outline-offset:1px}
+#toast{margin-top:18px;color:#ffc9a6;min-height:1.6em}
+.by{padding:36px 0;text-align:center;font-size:clamp(18px,2.2vw,24px);color:#9fb0c7;background:#050e1b}.by a.me{color:#fff;font-weight:700;border-bottom:2px solid var(--or)}.by a.url{display:block;margin-top:6px;font-size:15px;color:#ffa56b;text-decoration:underline;text-underline-offset:3px}
+.mid{background:#fff;text-align:center;padding:38px 14px;font-size:clamp(18px,2.2vw,24px);color:var(--mut)}.mid a.me{color:var(--navy);font-weight:700;border-bottom:2px solid var(--or)}.mid a.url{display:block;margin-top:6px;font-size:15px;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+footer{background:#050e1b;color:#7f90a8;font-size:13px;padding:0 0 40px}footer .w{border-top:1px solid #16263c;padding-top:26px}
+:focus-visible{outline:3px solid #ffa56b;outline-offset:2px}
+@media(max-width:900px){nav ul{display:none}.logo img{height:30px}nav .btn{padding:11px 16px;font-size:13px}.hero{padding-top:72px}.strip{grid-template-columns:1fr 1fr;margin-top:64px}.strip div{padding:22px 12px 24px 0}section{padding:80px 0}.pt,.brand,.mf,.lg,.steps,.pr{grid-template-columns:1fr;gap:28px}.brand:nth-of-type(even) .bt{order:0}.bt{padding:32px 24px}.bi{min-height:300px}.bi img{max-height:300px}.pane{padding:28px 22px;min-height:0}.rows div{grid-template-columns:110px 1fr}.step{min-height:340px}.form{grid-template-columns:1fr}.rail img{height:260px;width:260px}.w{padding:0 20px}.rail{padding:8px 20px 22px;margin:0 -20px}.acts .btn{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<div class="note">Designed by <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">Michael, Unlikely Technology</a> · <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">michael-unlikelytechnology.web.app</a> · Unofficial concept for XO Footwear, not their website</div>
+<nav><div class="w"><a class="logo" href="#top"><img src="https://xofootwear.com/wp-content/uploads/2024/01/logo-xo-2.png" alt="XO Footwear" width="132" height="38"></a>
+<ul><li><a href="#paths">Enquiry paths</a></li><li><a href="#brands">Brands</a></li><li><a href="#factories">Manufacturing</a></li><li><a href="#partners">Partners</a></li></ul><a class="btn" href="#enquire">Start an enquiry</a></div></nav>
+<header class="hero" id="top"><img src="https://xofootwear.com/wp-content/uploads/2024/01/set-your-pace_t20_nmn22K-scaled-1.jpg" alt=""><div class="w">
+<h1 class="hd">Footwear for brands that ship <em>by the million.</em></h1>
+<p class="l">Eight factories across Northern India. More than 12 million pairs a year. Private label, institutional and export orders, made to your specification and delivered on time.</p>
+<div class="acts"><a class="btn" href="#paths">Find your enquiry path</a><a class="btn o" href="#brands">See the brands</a></div>
+<div class="strip"><div><b>12M+</b><span>pairs a year of capacity</span></div><div><b>8</b><span>factories across Northern India</span></div><div><b>20+</b><span>years of leadership experience</span></div><div><b>3</b><span>own brands: Fuel, Fuel Industrial, Myau</span></div></div></div></header>
+
+<section class="paths" id="paths"><div class="w"><h2 class="hd">Tell us who you are. We will ask the right questions.</h2>
+<p class="sub">Export buyers, Indian distributors and institutional buyers need different things from a factory. Each gets its own short path.</p>
+<div class="pt"><div class="tabs" role="tablist"></div><div class="pane" id="pane" aria-live="polite"></div></div></div></section>
+
+<section id="brands"><div class="w"><h2 class="hd">Three brands. One factory floor.</h2>
+<p class="sub">Shop them online, or build your own range on the same production lines.</p>
+<article class="brand"><div class="bt"><h3>Fuel</h3><p>Durable, water resistant sneakers, sandals and slippers for men and women. Our main brand.</p><a href="#enquire">Enquire about Fuel</a></div><div class="bi"><img src="https://fuelshoes.com/cdn/shop/files/shoes.webp" alt="Fuel sneaker" loading="lazy"></div></article>
+<div class="rail" aria-label="Fuel range"><img src="https://fuelshoes.com/cdn/shop/files/2_942f7327-b245-46ed-bf50-7ec60082746d.webp" alt="" loading="lazy"><img src="https://fuelshoes.com/cdn/shop/files/sandal.webp" alt="" loading="lazy"><img src="https://fuelshoes.com/cdn/shop/files/slip_on.webp" alt="" loading="lazy"><img src="https://fuelshoes.com/cdn/shop/files/flipflop.webp" alt="" loading="lazy"><img src="https://fuelshoes.com/cdn/shop/files/slider.webp" alt="" loading="lazy"><img src="https://fuelshoes.com/cdn/shop/files/crocs_61a6c16a-e53b-4054-8436-582276c896b7.webp" alt="" loading="lazy"></div>
+<article class="brand"><div class="bt"><h3>Fuel Industrial</h3><p>India's most comprehensive safety shoe line, built for work sites and designed for comfort.</p><a href="#enquire">Enquire about safety footwear</a></div><div class="bi"><img src="https://xofootwear.com/wp-content/uploads/2024/01/Fuel_Industrial-768x768.jpg" alt="Fuel Industrial safety shoe" loading="lazy"></div></article>
+<article class="brand"><div class="bt"><h3>Myau</h3><p>Colourful, high quality sneakers and slip-on loafers for young feet.</p><a href="#enquire">Enquire about Myau</a></div><div class="bi"><img src="https://xofootwear.com/wp-content/uploads/2024/01/Myau_Brand-1-768x768.jpg" alt="Myau kids shoe" loading="lazy"></div></article></div></section>
+
+<section class="dk" id="factories"><div class="w"><div class="mf"><div><h2 class="hd">Capacity you can plan a season around.</h2>
+<p class="sub" style="color:#b9c8dc">Men's, women's, kids' and safety shoes, made in house with modern production technology.</p>
+<div class="rows"><div><b>12M+</b><span>pairs a year across the group</span></div><div><b>8</b><span>factories in Northern India</span></div><div><b>3 soles</b><span>Phylon, EVA and PU, produced in house</span></div><div><b>SAI</b><span>Factories certified by Social Accountability International</span></div></div></div>
+<div class="ph"><img src="https://xofootwear.com/wp-content/uploads/2024/01/Manufacturing2.jpg" alt="Manufacturing" loading="lazy"></div></div>
+<div class="steps"><div class="step"><img src="https://xofootwear.com/wp-content/uploads/2024/01/sneaker-design-2048x1366-1.jpg" alt="" loading="lazy"><div><b>Step 1</b><h3>Design</h3><p>Your brief or ours, turned into a sample.</p></div></div>
+<div class="step"><img src="https://xofootwear.com/wp-content/uploads/2024/01/shoe-modeling.jpg" alt="" loading="lazy"><div><b>Step 2</b><h3>Pattern and craft</h3><p>Hands-on pattern making before a single pair is cut.</p></div></div>
+<div class="step"><img src="https://xofootwear.com/wp-content/uploads/2024/01/Institutional-sales4.jpg" alt="" loading="lazy"><div><b>Step 3</b><h3>Production and dispatch</h3><p>Built on schedule and shipped to your market.</p></div></div></div></div></section>
+
+<div class="mid">Concept by <a class="me" href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">Michael, Unlikely Technology</a><a class="url" href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">michael-unlikelytechnology.web.app</a></div>
+
+<section id="partners"><div class="w"><h2 class="hd">Trusted to make shoes for names you know.</h2>
+<p class="sub">Partners have written to XO Footwear about the quality, product development and timely delivery.</p>
+<div class="pr"><div><b>Khadim's</b><p>Thanked XO for supporting its rise to the third most trusted footwear brand in India.</p></div><div><b>Bata</b><p>Thanked XO as a manufacturing partner for new product development, quality and timely delivery.</p></div><div><b>TOMS</b><p>Called XO one of its favourite India partners and thanked the team for the partnership.</p></div></div>
+<div class="lg"><img src="https://xofootwear.com/wp-content/uploads/2024/01/clients4.png" alt="Retail partners" loading="lazy"><div><h2 class="hd" style="font-size:clamp(30px,4vw,52px)">Leadership with 20 years on the factory floor.</h2><p class="sub">The people who lead XO have spent more than 20 years in shoe manufacturing. The owners' story, in their own words, goes here.</p>
+<div class="cert"><span>Social Accountability International</span><span>Green Label standards</span><span>Environmental Management Systems</span><span>National Award</span><span>Rashtriya Udhyog Ratan Award</span></div></div></div></div></section>
+
+<section class="ct" id="enquire"><div class="w"><h2 class="hd">Tell us what you are making.</h2><p class="sub" style="color:#c3d0e2">Share the basics and the right person replies. This is a concept form: nothing is sent or stored.</p>
+<form class="form" id="f" novalidate><label>Your name<input placeholder="Full name"></label><label>Company<input placeholder="Company"></label>
+<label>I am a<select id="who"><option>Export buyer</option><option>Distributor in India</option><option>Institutional or private label buyer</option></select></label><label>Product type<select><option>Sneakers and sports</option><option>Sandals and slippers</option><option>Safety shoes</option><option>Kids footwear</option></select></label>
+<label class="f">Annual volume and market<textarea placeholder="For example: pairs per year and destination"></textarea></label>
+<div class="f"><button class="btn" type="submit">Send enquiry</button><div id="toast" role="status"></div></div></form></div></section>
+
+<div class="by">Concept designed by <a class="me" href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">Michael, Unlikely Technology</a><a class="url" href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">michael-unlikelytechnology.web.app</a></div>
+<footer><div class="w">Concept page only. No data is collected. XO Footwear logo, product photos and factory images belong to XO Footwear and are shown to illustrate the redesign.</div></footer>
+<script>
+const P={"Export buyers":["Shipping to your market","XO Footwear is an experienced international exporter. Start with the basics and we take it from there.",["Destination country and port","Styles and quantities per order","Packaging and labelling needs","Delivery window you need to hit"],"Start an export enquiry","Export buyer"],
+"Distributors in India":["Stocking Fuel, Fuel Industrial or Myau","Pick the brand and range you want to carry in your territory.",["Which brand and range","Your territory","Expected monthly volume","Retail or institutional channel"],"Become a distributor","Distributor in India"],
+"Institutional and private label":["Your brand, our factories","Partners such as Khadim's, Bata and TOMS have trusted XO with their footwear.",["Product type: sports, school, safety or kids","Your design or one of ours","Annual volume","Branding and packaging requirements"],"Discuss private label","Institutional or private label buyer"]};
+const T=document.querySelector('.tabs'),pane=document.getElementById('pane');
+Object.keys(P).forEach((k,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.textContent=k;b.onclick=()=>{[...T.children].forEach(x=>x.setAttribute('aria-selected',x==b));const d=P[k];pane.innerHTML='<h3>'+d[0]+'</h3><p>'+d[1]+'</p><ul>'+d[2].map(x=>'<li>'+x+'</li>').join('')+'</ul><a class="btn" href="#enquire" data-w="'+d[4]+'">'+d[3]+'</a>';pane.querySelector('a').onclick=e=>{document.getElementById('who').value=e.target.dataset.w}};T.appendChild(b);if(!i)b.click()});
+document.getElementById('f').onsubmit=e=>{e.preventDefault();document.getElementById('toast').textContent='This is a concept. Nothing was sent or stored.'};
+</script></body></html>
