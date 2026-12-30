@@ -14,7 +14,7 @@ header{position:sticky;top:0;z-index:50;height:var(--h);display:grid;grid-templa
 .logo{font-family:'Cormorant',serif;font-size:clamp(22px,2.4vw,30px);font-weight:600;letter-spacing:.2em;white-space:nowrap}
 nav{display:flex;gap:26px;white-space:nowrap;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 nav a{padding:6px 0;border-bottom:1px solid transparent}nav a:hover,nav a.on{border-color:var(--ink)}
-.rt{display:flex;justify-content:flex-end;gap:26px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.rt{display:flex;justify-content:flex-end;gap:26px;white-space:nowrap;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .burger{display:none}
 @media(max-width:1120px){header{grid-template-columns:auto 1fr auto}.logo{grid-column:2;text-align:center}nav{position:fixed;inset:var(--h) 0 auto 0;flex-direction:column;gap:0;background:var(--bg);padding:6px 20px 20px;visibility:hidden;opacity:0;transition:.2s;border-bottom:1px solid var(--line)}nav.open{visibility:visible;opacity:1}nav a{padding:16px 0;font-size:15px;border-bottom:1px solid var(--line)}.burger{display:block;grid-column:1;grid-row:1;justify-self:start;font-size:13px;letter-spacing:.08em;text-transform:uppercase}.rt{grid-column:3}.rt .hide{display:none}}
 .w{max-width:1360px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
@@ -84,6 +84,7 @@ footer{background:var(--ink);color:#e9e1d6;padding:60px 0 30px;margin-top:40px}.
 .dim{position:fixed;inset:0;background:#0005;z-index:90;opacity:0;visibility:hidden;transition:.4s}.dim.open{opacity:1;visibility:visible}
 .ci{display:grid;grid-template-columns:70px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14px}.ci img{width:70px;height:90px;object-fit:cover}.ci button{font-size:12px;text-decoration:underline;color:var(--mut)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:13px 24px;font-size:13px;letter-spacing:.06em;z-index:120;transition:.4s}.toast.on{transform:translate(-50%,0)}
+@media(max-width:400px){.logo{font-size:19px;letter-spacing:.1em}header{padding:0 12px}.burger,.rt{font-size:11px}}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .9s,transform .9s}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}}
 </style></head><body>
