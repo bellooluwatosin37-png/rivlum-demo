@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taste of Love Tantra | WordPress rebuild sample page (concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2b1a0f;--bg2:#241509;--tx:#e8dcc8;--br:#5a3a26;--gold:#d9b46a;--gold2:#f0d89a;--cream:#f3e6c8;--nav:52px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--tx);font-family:'Source Sans 3',system-ui,sans-serif;font-weight:300;font-size:19px;line-height:1.75;padding-bottom:var(--nav)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.1}
+.sans{font-family:'Source Sans 3',sans-serif}
+
+/* note */
+.note{background:#1a0f07;font-size:13.5px;text-align:center;padding:9px 14px;color:#bda98a;font-weight:400;position:relative;z-index:30}
+.note a{color:var(--gold2);font-weight:600;border-bottom:1px solid rgba(240,216,154,.4)}
+
+/* bottom nav */
+.bn{position:fixed;left:0;right:0;bottom:0;height:var(--nav);background:var(--cream);color:var(--br);z-index:40;display:flex;justify-content:center;align-items:center;gap:clamp(14px,3.4vw,52px);box-shadow:0 -6px 24px rgba(0,0,0,.3);padding:0 12px;overflow:hidden}
+.bn a{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(12px,1.05vw,15px);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;padding:6px 2px;position:relative}
+.bn a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--br);transform:scaleX(0);transition:transform .4s}
+.bn a:hover:after,.bn a.act:after{transform:scaleX(1)}
+
+/* hero */
+.hero{--H:calc(100svh - var(--nav) - 36px);position:relative;height:max(560px,var(--H));overflow:hidden;background:#c98b4a;isolation:isolate}
+.scene{position:absolute;bottom:0;left:50%;width:max(100vw,calc(max(560px,var(--H))*1.6));aspect-ratio:1440/900;transform:translateX(-50%)}
+.L{position:absolute;pointer-events:none;will-change:transform}
+.L img{width:100%;height:auto}
+.L.mid{transition:transform .25s ease-out}
+.sky{left:0;top:-12.5%;width:100%;z-index:0}
+.eth{left:-16.5%;top:-9.4%;width:133%;mix-blend-mode:screen;opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+.sun{left:61.2%;top:4.2%;width:47.7%;mix-blend-mode:screen;opacity:.7;animation:rot 160s linear infinite}
+.hor{left:-5%;top:3.8%;width:110%;mix-blend-mode:screen;opacity:.8}
+.rock{left:0;top:0;width:100%}
+.lg{left:0;top:14.1%;width:45.6%}
+.stu{left:68.3%;top:12.4%;width:29.7%}
+.msk{left:83%;top:29.4%;width:22%}
+.rec{left:58%;top:42.6%;width:32%}
+.halo{left:10.2%;top:-8.9%;width:79.6%;mix-blend-mode:screen;opacity:.8;animation:pulse 7s ease-in-out infinite}
+@keyframes drift{to{transform:translateX(3%) scale(1.03)}}
+@keyframes rot{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{opacity:.5;transform:scale(1.04)}}
+.heart{left:41.7%;top:7.5%;width:16.7%;animation:zoomin 1.6s .3s cubic-bezier(.2,.8,.2,1) both;z-index:3}
+.heart img{animation:shim 5s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(255,200,110,.7))}
+@keyframes zoomin{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes shim{50%{filter:drop-shadow(0 0 34px rgba(255,220,140,.95)) brightness(1.1)}}
+.tri{left:37.5%;top:21.3%;width:25%;height:22.5%;z-index:3}
+.tri svg{width:100%;height:100%;overflow:visible}
+.tri polygon{fill:none;stroke:#e8cf8c;stroke-width:3;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:dash 2.6s .6s ease forwards;filter:drop-shadow(0 0 6px rgba(240,210,130,.7))}
+@keyframes dash{to{stroke-dashoffset:0}}
+.wolf{left:41.8%;top:23.8%;width:16.5%;height:6.6%;z-index:4}
+.wolf img{position:absolute;height:auto}
+.wolf .wl{left:6.5%;top:23%;width:20%}.wolf .wr{left:73.5%;top:23%;width:20%}.wolf .wh{left:32%;top:10%;width:35%;animation:flt 6s ease-in-out infinite}
+@keyframes flt{50%{transform:translateY(-4%)}}
+.gem{left:46.1%;top:30.4%;width:7.7%;z-index:3;animation:pulse 5s ease-in-out infinite}
+.cb{position:absolute;width:15%;aspect-ratio:1;z-index:5;display:grid;place-items:center;text-align:center;background:url(https://www.tasteoflove.com.au/static/img/hero/l14-circle-button-blank-nobg.webp) center/100% 100% no-repeat;transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .5s;animation:fl 7s ease-in-out infinite alternate;color:#4a3f35}
+.cb:hover{transform:scale(1.09);filter:brightness(1.12) drop-shadow(0 0 22px rgba(255,214,130,.85))}
+.cb img{width:20%;margin:0 auto 6%}
+.cb span{display:block;font-family:'Source Sans 3';font-weight:600;font-size:clamp(7px,1.17vw,17px);letter-spacing:.06em;text-transform:uppercase}
+.cb.a{left:26.5%;top:23.4%;animation-delay:-1s}.cb.b{left:58.5%;top:23.4%;animation-delay:-3s}.cb.c{left:42.5%;top:42.8%;animation-delay:-5s}
+@keyframes fl{to{translate:0 -1.1%}}
+.ttl{position:absolute;left:0;right:0;top:calc(var(--tt,0px) + 4.5%);text-align:center;z-index:6;font-family:'Cormorant Garamond',serif;font-weight:500;color:var(--br);font-size:clamp(26px,5.55vw,92px);letter-spacing:.15em;padding-left:.15em;line-height:1.05;text-transform:uppercase;text-shadow:0 2px 24px rgba(255,230,170,.55)}
+.ttl .ch{display:inline-block;opacity:0;transform:translateY(24px);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.tag{position:absolute;left:0;right:0;bottom:3.2%;text-align:center;z-index:6;font-weight:600;color:var(--tx);font-size:clamp(9.5px,1.22vw,19px);letter-spacing:.3em;text-transform:uppercase;text-shadow:0 2px 14px rgba(0,0,0,.7);padding:0 12px;line-height:1.7}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(0deg,rgba(43,26,15,.65),transparent);z-index:5;pointer-events:none}
+.tag{z-index:7}
+.hero .dots{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,40%),rgba(255,214,130,.22),transparent 38%)}
+
+/* sections */
+.sec{padding:clamp(70px,10vw,140px) 0;position:relative}
+.w{width:min(980px,100% - 44px);margin-inline:auto}
+.wide{width:min(1180px,100% - 44px);margin-inline:auto}
+.k{font-family:'Source Sans 3';font-weight:600;font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:block}
+h1.pg,h2.hd{font-size:clamp(36px,5.2vw,74px);letter-spacing:.02em;color:var(--cream)}
+.sec p{margin-top:22px;max-width:62ch}
+.sec p.lede{font-family:'Cormorant Garamond';font-size:clamp(24px,2.7vw,36px);line-height:1.35;font-style:italic;color:var(--cream);max-width:34ch}
+.rv{opacity:0;transform:translateY(36px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.orn{display:flex;align-items:center;gap:18px;justify-content:center;color:var(--gold);margin:0 auto;padding:18px 0}
+.orn:before,.orn:after{content:"";height:1px;width:min(26vw,220px);background:linear-gradient(90deg,transparent,var(--gold))}
+.orn:after{transform:scaleX(-1)}
+.orn img{width:34px;animation:shim 5s infinite}
+.about{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.portrait{position:relative;border-radius:200px 200px 18px 18px;overflow:hidden;aspect-ratio:2/3;border:1px solid rgba(217,180,106,.5);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.portrait img{position:absolute;inset:-6%;width:112%;max-width:none;height:112%;object-fit:cover}
+.sig{margin-top:28px;font-family:'Cormorant Garamond';font-size:28px;color:var(--gold2)}
+.sig small{display:block;font-family:'Source Sans 3';font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--tx);font-weight:400;margin-top:4px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
+.card{background:linear-gradient(160deg,#3a2415,#2b1a0f);border:1px solid rgba(217,180,106,.25);border-radius:20px;padding:34px 28px;transition:transform .5s,border-color .5s,box-shadow .5s}
+.card:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.card h3{font-size:34px;color:var(--cream)}
+.card p{font-size:17px;margin-top:14px}
+.band{background:var(--bg2);border-block:1px solid rgba(217,180,106,.18)}
+.poem p{margin:0;max-width:none;font-family:'Cormorant Garamond';font-size:clamp(24px,3.1vw,42px);line-height:1.45;color:rgba(232,220,200,.28);transition:color .6s}
+.poem p.on{color:var(--cream)}
+.fest{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.fest .pic{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#000;border:1px solid rgba(217,180,106,.4)}
+.fest .pic .im{position:absolute;inset:0;background:url(https://www.tasteoflove.com.au/static/img/hero/l1-sky-desktop.webp) center/cover;animation:kb 20s ease-in-out infinite alternate}
+.fest .pic img{position:absolute;left:0;bottom:0;width:100%}
+@keyframes kb{to{transform:scale(1.15)}}
+.fest .pic .t{position:absolute;left:18px;bottom:16px;z-index:2;font-family:'Cormorant Garamond';font-size:34px;color:var(--cream);text-shadow:0 2px 14px #000}
+.since{font-family:'Cormorant Garamond';font-size:clamp(70px,10vw,150px);line-height:.9;color:var(--gold);font-weight:500}
+.btn{display:inline-block;margin-top:34px;font-weight:600;font-size:13px;letter-spacing:.26em;text-transform:uppercase;padding:18px 34px;border-radius:99px;border:1px solid var(--gold);color:var(--gold2);transition:all .4s}
+.btn:hover{background:var(--gold);color:#2b1a0f;box-shadow:0 10px 40px rgba(217,180,106,.35)}
+.btn.s{background:var(--gold);color:#2b1a0f}
+.btn.s:hover{background:var(--gold2)}
+.bb{text-align:center;padding:34px 16px;background:#1a0f07;font-size:15px}
+.bb a{color:var(--gold2);font-weight:600;letter-spacing:.06em;border-bottom:1px solid rgba(240,216,154,.4)}
+footer{padding:46px 0 20px;text-align:center;font-size:14px;color:#bda98a;font-weight:400;letter-spacing:.08em}
+footer a{color:var(--gold2);border-bottom:1px solid rgba(240,216,154,.35)}
+
+/* form pages */
+.pgh{padding:clamp(60px,9vw,110px) 0 20px}
+.frm{background:linear-gradient(160deg,#3a2415,#2b1a0f);border:1px solid rgba(217,180,106,.28);border-radius:24px;padding:clamp(24px,4vw,52px);margin-top:36px}
+.frm label{display:block;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--gold);margin:0 0 8px}
+.frm input,.frm textarea,.frm select{width:100%;padding:15px 17px;border-radius:12px;border:1px solid rgba(232,220,200,.25);background:rgba(0,0,0,.25);color:var(--tx);font:inherit;font-size:18px}
+.frm input:focus,.frm textarea:focus,.frm select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,180,106,.2)}
+.frm .err{border-color:#ff8f7a}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.fld{margin-bottom:20px}
+.ok{text-align:center;padding:40px 10px}
+.ok svg{width:100px;height:100px;margin:0 auto 20px;display:block}
+.ok circle,.ok path{stroke-dasharray:300;stroke-dashoffset:300;animation:dr 1.2s forwards}
+.ok path{animation-delay:.6s}
+@keyframes dr{to{stroke-dashoffset:0}}
+.ethic{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:40px}
+.ethic .card h3{font-size:26px}
+
+#wipe{position:fixed;inset:0;background:radial-gradient(circle at 50% 50%,#f0d89a,#d9b46a 40%,#5a3a26);z-index:90;opacity:0;pointer-events:none}
+#wipe.go{animation:fade 1s ease}
+@keyframes fade{0%{opacity:0}40%,55%{opacity:1}100%{opacity:0}}
+
+@media(max-width:860px){
+ .about,.fest,.three,.g2,.ethic{grid-template-columns:1fr}
+ .portrait{max-width:340px;margin-inline:auto}
+ .bn{gap:12px}.bn a{letter-spacing:.08em;font-size:11px}
+ .bn a.hm{display:none}
+ .ttl{letter-spacing:.1em;top:calc(var(--tt,0px) + 5%);font-size:clamp(24px,7.2vw,52px);padding:0 10px}
+ .tag{letter-spacing:.14em;font-size:10px}
+}
+@media(max-width:480px){.bn a{font-size:10px;letter-spacing:.04em}.bn{gap:9px;padding:0 6px}.bn a.hm,.bn a.ab{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="wipe"></div>
+<div class="note">Sample page for the Taste of Love WordPress rebuild, by <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">Michael, Unlikely Technology</a>. Same look, images and words as your live site. Forms here are demos.</div>
+<main id="app"></main>
+<nav class="bn" aria-label="Main">
+ <a href="#/" class="hm" data-r="">Home</a><a href="#/about" class="ab" data-r="about">About</a><a href="#/mailing-list" data-r="mailing-list">Mailing list</a><a href="#/book-session" data-r="book-session">Book a session</a><a href="#/book-workshop" data-r="book-workshop">Book a workshop</a>
+</nav>
+
+<script>
+const S='https://www.tasteoflove.com.au/static/img/';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const BRAND='<a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">Michael, Unlikely Technology</a>';
+const split=t=>[...t].map((c,i)=>c===' '?' ':`<span class="ch" style="animation-delay:${.4+i*.06}s">${c}</span>`).join('');
+const orn=`<div class="orn"><img src="${S}emblem/l10-heart-mandala-desktop.webp" alt=""></div>`;
+const bb=`<div class="bb">Website sample by ${BRAND} · <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">michael-unlikelytechnology.web.app</a></div>`;
+const foot=`<footer>© 2026 TASTE OF LOVE TANTRA · Concept sample by ${BRAND}</footer>`;
+
+const R={};
+R['']=()=>`
+<section class="hero" id="hero"><div class="dots"></div>
+ <div class="scene" id="scene">
+  <div class="L sky" data-d="0.01"><img src="${S}hero/l1-sky-desktop.webp" alt=""></div>
+  <div class="L eth" data-d="0.015"><img src="${S}hero/m-10-nobg-desktop.webp" alt=""></div>
+  <div class="L sun" data-d="0.02"><img src="${S}hero/m-08-nobg-desktop.webp" alt=""></div>
+  <div class="L hor" data-d="0.02"><img src="${S}hero/m-02-horizon-glow-desktop.webp" alt=""></div>
+  <div class="L rock" data-d="0.03"><img src="${S}hero/l3-rock-formations-desktop.webp" alt=""></div>
+  <div class="L halo" data-d="0.02"><img src="${S}hero/m-01-nobg-desktop.webp" alt=""></div>
+  <div class="L lg" data-d="0.05"><img src="${S}hero/l4-left-group-bushes-desktop.webp" alt="Marion among the bushes"></div>
+  <div class="L stu" data-d="0.035"><img src="${S}hero/l5-stupa-building-desktop.webp" alt=""></div>
+  <div class="L msk" data-d="0.06"><img src="${S}hero/l7-masked-figure-desktop.webp" alt=""></div>
+  <div class="L rec" data-d="0.06"><img src="${S}hero/l8-reclining-woman-desktop.webp" alt=""></div>
+  <div class="L heart" data-d="0.01"><img src="${S}emblem/l10-heart-mandala-desktop.webp" alt="Taste of Love Tantra heart mandala"></div>
+  <div class="L tri"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="50,9 93,91 6.5,91" vector-effect="non-scaling-stroke"/></svg></div>
+  <div class="L wolf" data-d="0.015"><img class="wl" src="${S}emblem/l13-left-wing-desktop.webp" alt=""><img class="wr" src="${S}emblem/l13-right-wing-desktop.webp" alt=""><img class="wh" src="${S}emblem/l13-wolf-head-desktop.webp" alt=""></div>
+  <div class="L gem"><img src="${S}emblem/l12-gem-stack-desktop.webp" alt=""></div>
+  <a href="#/about" class="cb a" aria-label="Festivals"><div><img src="${S}icons/l14-festivals-icon.webp" alt=""><span>Festivals</span></div></a>
+  <a href="#/book-workshop" class="cb b" aria-label="Workshops"><div><img src="${S}icons/l15-workshops-icon.webp" alt=""><span>Workshops</span></div></a>
+  <a href="#/book-session" class="cb c" aria-label="Sessions"><div><img src="${S}icons/l16-sessions-icon.webp" alt=""><span>Sessions</span></div></a>
+ </div>
+ <h1 class="ttl" aria-label="Taste of Love Tantra">${split('TASTE OF LOVE TANTRA')}</h1>
+ <p class="tag">Embodied Living • Sacred Relating • Tantric Wisdom</p>
+</section>
+${ABOUT()}`;
+
+const ABOUT=()=>`
+<section class="sec" id="about"><div class="wide about">
+ <div class="rv"><span class="k">About Taste of Love Tantra</span>
+  <p class="lede" style="margin-top:0">For more than two decades I have been exploring one central question. What would it feel like to truly come home to yourself?</p>
+  <p>And to feel deeply embraced in that place, and to live and relate from your deepest truth? Not simply happier or more successful, but deeply connected to ourselves, to others, and to life itself.</p>
+  <p>My work brings together ancient wisdom traditions and contemporary therapeutic approaches to support genuine transformation, not through adopting new beliefs, but through direct experience.</p>
+  <div class="sig">Marion Ellyard (Miriam)<small>Embodied Living • Alchemy of Relating • Tantric Wisdom</small></div>
+ </div>
+ <div class="portrait rv"><img src="${S}pages/marion-headshot-tablet.webp" alt="Marion Ellyard" data-par="0.05"></div>
+</div></section>
+<section class="sec band"><div class="w poem" id="poem">
+ <p>At the heart of everything I offer is a simple understanding.</p>
+ <p>When the body feels safe, the heart naturally opens.</p>
+ <p>When awareness deepens, relationships transform.</p>
+ <p>When we reconnect with our authentic nature, life begins to flow with greater clarity, intimacy and purpose.</p>
+</div></section>
+<section class="sec"><div class="w rv"><span class="k">What is Tantra?</span><h2 class="hd">Tan to weave. Tra that which liberates.</h2>
+ <p>The word Tantra comes from the ancient Sanskrit roots tan ("to weave" or "expand") and tra ("that which liberates"). Originally, Tantra did not describe a set of techniques. It described a way of experiencing life, a state of consciousness in which we recognise the interconnectedness of all things.</p>
+ <p>At Taste of Love Tantra, these timeless teachings are integrated with modern trauma-informed understanding, creating experiences that are both deeply transformative and accessible to contemporary life.</p>
+</div>
+<div class="wide three">
+ <div class="card rv"><h3>Embodied Living</h3><p>Transformation begins in the body. Through breath, movement, meditation, mindfulness, nervous system awareness and somatic practices, we learn to reconnect with ourselves beyond the stories of the mind.</p></div>
+ <div class="card rv"><h3>Alchemy of Relating</h3><p>Through conscious communication, authentic expression, healthy boundaries, polarity, consent practices and heart-centred connection, relationships become a path of awakening.</p></div>
+ <div class="card rv"><h3>Tantric Wisdom</h3><p>Tantra invites us to embrace the fullness of life. Stillness and movement. Masculine and feminine. Light and shadow. Spirit and matter. Everything belongs.</p></div>
+</div></section>
+${orn}
+<section class="sec"><div class="wide fest">
+ <div class="pic rv"><div class="im"></div><img src="${S}hero/l4-left-group-bushes-desktop.webp" alt=""><span class="t">Festivals</span></div>
+ <div class="rv"><span class="k">Taste of Love Tantra Festivals</span><div class="since">2014</div>
+  <p>Founded in 2014, the Taste of Love Tantra Festivals have grown into Australia's longest-running Tantra Festival and one of the country's largest gatherings dedicated to embodiment, conscious relating and tantric wisdom.</p>
+  <p>Whether you are completely new or have many years of experience, you are warmly welcome to participate at your own pace and choose your own adventure.</p>
+  <a class="btn" href="#/book-workshop">Book a workshop</a></div>
+</div></section>
+<div class="bb">${BRAND} · <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">michael-unlikelytechnology.web.app</a></div>
+<section class="sec band"><div class="w rv"><span class="k">One-to-One Sessions &amp; Workshops</span><h2 class="hd">Individual attention, shared in community.</h2>
+ <p>While festivals create powerful collective experiences, profound transformation often happens through individual attention. My private sessions provide a personalised space to explore the unique challenges and opportunities in your life.</p>
+ <p>Workshops allow these same principles to be explored within the richness of community, where learning becomes experiential and connection itself becomes part of the healing process.</p>
+ <a class="btn s" href="#/book-session">Book a session</a></div></section>
+<section class="sec"><div class="w rv" style="text-align:center"><span class="k">An Invitation</span>
+ <p class="lede" style="margin-inline:auto">Ultimately, everything I offer is an invitation to live more fully. To inhabit your body. To open your heart.</p>
+ <p style="margin-inline:auto">And to discover that transformation is not about becoming someone else. It is about remembering who you already are.</p></div></section>
+<section class="sec band"><div class="w rv" style="text-align:center"><span class="k">International Facilitation</span><h2 class="hd">Marion is available worldwide.</h2>
+ <p style="margin-inline:auto">Marion is available for international workshops, conferences, and retreat facilitation.</p>
+ <a class="btn" href="#/contact">Enquire about collaboration</a></div></section>
+${foot}`;
+
+R['about']=()=>`<div class="pgh"></div>${ABOUT()}`;
+
+const form=(key,title,intro,fields,btn)=>()=>`
+<div class="w pgh"><span class="k">${title.k}</span><h1 class="pg">${title.h}</h1><p style="margin-top:20px;max-width:56ch">${intro}</p>
+<form class="frm" id="f" novalidate>
+ <div class="g2"><div><label for="n">Name</label><input id="n" autocomplete="name"></div><div><label for="e">Email</label><input id="e" type="email" autocomplete="email"></div></div>
+ ${fields}
+ <button class="btn s" type="submit" style="margin-top:6px">${btn}</button>
+</form></div>${bb}${foot}`;
+R['mailing-list']=form('m',{k:'Mailing List',h:'Stay in the flow.'},'Join the mailing list for festival news and offerings.','',' Join the list');
+R['book-session']=form('s',{k:'Book a session',h:'A space made for you.'},'Tell us a little about what you would like to explore, and we will reply with the next steps.','<div class="fld"><label for="w">Preferred times</label><input id="w" placeholder="e.g. weekday mornings"></div><div class="fld"><label for="x">What would you like to explore?</label><textarea id="x" rows="4"></textarea></div>','Request a session');
+R['book-workshop']=form('w',{k:'Book a workshop',h:'Come and learn together.'},'Let us know which workshop or festival you are interested in.','<div class="fld"><label for="w">Workshop or festival</label><input id="w"></div><div class="fld"><label for="x">Questions</label><textarea id="x" rows="4"></textarea></div>','Send request');
+R['contact']=form('c',{k:'Contact',h:'Enquire about collaboration.'},'International workshops, conferences and retreat facilitation. Marion would love to hear from you.','<div class="fld"><label for="x">Your message</label><textarea id="x" rows="5"></textarea></div>','Send message');
+
+const app=$('#app');let cur=null;
+function route(first){
+ const h=(location.hash.replace(/^#\/?/,'')||'');const k=R[h]?h:'';
+ const go=()=>{app.innerHTML=R[k]();scrollTo(0,0);$$('.bn a').forEach(a=>a.classList.toggle('act',a.dataset.r===k));fx(k)};
+ if(first||cur===null){cur=k;go();return}
+ if(cur===k){if(k==='about'||k==='')go();return}
+ cur=k;const w=$('#wipe');w.classList.remove('go');void w.offsetWidth;w.classList.add('go');setTimeout(go,420);
+}
+addEventListener('hashchange',()=>route());
+let io;
+function fx(k){
+ io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+ $$('.rv').forEach(e=>io.observe(e));
+ const hero=$('#hero');
+ if(hero){
+  const L=$$('.L[data-d]',hero);
+  hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;hero.style.setProperty('--mx',(x+.5)*100+'%');hero.style.setProperty('--my',(y+.5)*100+'%');L.forEach(l=>{const d=+l.dataset.d*1000;l.style.transform=`translate(${-x*d}px,${-y*d*.6}px)`})});
+ }
+ const poem=$('#poem');
+ if(k==='f'){}
+ const f=$('#f');
+ if(f)f.onsubmit=e=>{e.preventDefault();let ok=true;const n=$('#n'),m=$('#e');[n,m].forEach(x=>x.classList.remove('err'));if(!n.value.trim()){n.classList.add('err');ok=false}if(!/^\S+@\S+\.\S+$/.test(m.value)){m.classList.add('err');ok=false}if(ok)f.innerHTML='<div class="ok"><svg viewBox="0 0 120 120" fill="none" stroke="#d9b46a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="48"/><path d="M38 62l16 16 30-34"/></svg><h2 class="hd" style="font-size:40px">Thank you.</h2><p style="margin-inline:auto">This is a demo, so nothing was sent. On the live site your message goes straight to Marion.</p></div>'};
+ onS();
+}
+function onS(){
+ const vh=innerHeight;
+ $$('#poem p').forEach(p=>{const r=p.getBoundingClientRect();p.classList.toggle('on',r.top<vh*.72)});
+ const h=$('#hero');if(h){const s=scrollY;h.style.setProperty('--tt',(-s*.12)+'px')}
+ $$('[data-par]').forEach(i=>{const r=i.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;i.style.transform=`translateY(${(r.top+r.height/2-vh/2)*-+i.dataset.par}px)`});
+}
+addEventListener('scroll',onS,{passive:true});
+route(true);
+</script>
+</body>
+</html>
