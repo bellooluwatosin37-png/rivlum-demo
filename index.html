@@ -4,7 +4,7 @@
 <title>Adversity.com refresh concept: newsletter, Share Your Story, Adversity Works</title>
 <meta name="description" content="Unofficial refresh concept for Adversity.com with a newsletter signup, a guided Share Your Story interview and an Adversity Works section.">
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Epilogue:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--grey:#dad9d9;--ink:#282828;--red:#e90202;--black:#000;--white:#fff;--soft:#c9c8c8;--e:cubic-bezier(.2,.7,.2,1)}
@@ -152,12 +152,95 @@ footer a{color:#fff}
  table,thead,tbody,tr,th,td{display:block}thead{display:none}td{border:0;padding:3px 14px}tr{border-bottom:2px solid #ddd;padding:10px 0}
 }
 @media(max-width:360px){.logo img{height:24px}.btn{padding:13px 22px;font-size:18px}.hero h1{font-size:42px}}
+
+/* ===== v2 premium motion ===== */
+body{cursor:auto}
+header{transition:background .4s,box-shadow .4s}
+header.sc{background:rgba(0,0,0,.92);backdrop-filter:blur(10px);box-shadow:0 10px 40px -20px #000}
+.hero2{position:relative;min-height:min(92vh,900px);display:flex;align-items:flex-end;background:#000;color:#fff;overflow:hidden;isolation:isolate}
+.hero2 .kb{position:absolute;inset:-8%;background:url(https://images.squarespace-cdn.com/content/v1/67942351ae895d233fd11a8e/066114a7-5c14-4f78-9548-379b4a5bd018/adversity_gibson_video_image.png) center/cover;animation:kb 24s ease-in-out infinite alternate;opacity:.85;z-index:-3}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.14) translate(-2%,1.5%)}}
+.hero2 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s;z-index:-2}
+.hero2 video.on{opacity:1}
+.hero2 .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.6) 0,rgba(0,0,0,.25) 38%,rgba(0,0,0,.9) 100%),linear-gradient(90deg,rgba(0,0,0,.65),transparent 70%)}
+.hero2 .glow{position:absolute;inset:0;z-index:-1;background:radial-gradient(420px circle at var(--mx,70%) var(--my,30%),rgba(233,2,2,.28),transparent 60%);pointer-events:none}
+.hero2 .w{position:relative;width:100%;padding-top:120px;padding-bottom:84px}
+.hero2 h1{font-size:clamp(46px,8.2vw,128px);max-width:1000px;line-height:.98}
+.hero2 .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-right:.22em}
+.hero2 .wd>span{display:inline-block;transform:translateY(112%);animation:wup .95s var(--e) forwards;animation-delay:calc(var(--i)*.09s + .25s)}
+.hero2 .wd.r>span{color:var(--red)}
+@keyframes wup{to{transform:none}}
+.hero2 p.lead{max-width:560px;font-size:20px;color:#e8e8e8;margin:26px 0 34px;opacity:0;animation:fadeup .9s 1.35s var(--e) forwards}
+.hero2 .cta{opacity:0;animation:fadeup .9s 1.6s var(--e) forwards}
+@keyframes fadeup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.crack{position:absolute;right:6%;top:18%;width:min(26vw,320px);aspect-ratio:1;z-index:0;pointer-events:none}
+.crack path{fill:none;stroke:var(--red);stroke-width:5;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.4s .6s var(--e) forwards}
+.crack path.mv{animation:draw 2.4s .6s var(--e) forwards,out 3.2s 3s var(--e) infinite alternate}
+@keyframes draw{to{stroke-dashoffset:0}}
+.vctl{position:absolute;right:20px;bottom:20px;display:flex;gap:8px;z-index:2}
+.vctl button{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.55);border:2px solid rgba(255,255,255,.6);color:#fff;font-size:14px;display:grid;place-items:center;cursor:pointer;transition:.25s}
+.vctl button:hover{background:var(--red);border-color:var(--red)}
+.cue{position:absolute;left:50%;bottom:16px;width:2px;height:46px;background:rgba(255,255,255,.25);overflow:hidden;z-index:1}
+.cue i{display:block;width:100%;height:50%;background:#fff;animation:cue 1.8s infinite}
+@keyframes cue{from{transform:translateY(-100%)}to{transform:translateY(220%)}}
+.tick{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;border-block:3px solid #000}
+.tick .tr{display:inline-flex;gap:38px;animation:mq 30s linear infinite;align-items:center}
+.tick span{font:400 clamp(24px,3.6vw,44px) Anton,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.tick b{width:14px;height:14px;background:#000;display:block;transform:rotate(45deg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.fill{background:#000;color:#fff;padding:110px 0}
+.fill p{font:400 clamp(30px,5.2vw,78px) Anton,sans-serif;text-transform:uppercase;line-height:1.06;max-width:1050px}
+.fill p span{opacity:.18;transition:opacity .25s,color .25s}
+.fill p span.on{opacity:1}.fill p span.on.hot{color:var(--red)}
+.fill small{display:block;margin-top:28px;color:#aaa;font-size:15px}
+.fn{position:relative;overflow:hidden;transition:color .5s}
+.fn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .6s var(--e);z-index:0}
+.fn>*{position:relative;z-index:1}
+.fn:hover::before{transform:none}
+.fn:hover{color:#fff}.fn:hover .lk{color:#fff;border-color:var(--red)}
+.fn .num{font:400 18px Anton,sans-serif;color:var(--red);letter-spacing:.1em}
+.focus article{overflow:visible}
+.focus article img{animation:blob 14s ease-in-out infinite;transition:transform .8s var(--e);will-change:transform}
+.focus article:nth-child(2) img{animation-delay:-5s}.focus article:nth-child(3) img{animation-delay:-9s}
+.focus article:hover img{transform:scale(1.06) rotate(-2deg)}
+@keyframes blob{0%,100%{border-radius:48% 52% 46% 54%/54% 46% 54% 46%}50%{border-radius:56% 44% 52% 48%/44% 56% 44% 56%}}
+.story .ph{position:relative;cursor:pointer;overflow:hidden;background-size:cover;border:0;display:block;width:100%;padding:0;text-align:left}
+.story .ph .pimg{position:absolute;inset:0;background:url(https://images.squarespace-cdn.com/content/v1/67942351ae895d233fd11a8e/066114a7-5c14-4f78-9548-379b4a5bd018/adversity_gibson_video_image.png) center/cover;transition:transform 1.2s var(--e)}
+.story .ph:hover .pimg{transform:scale(1.07)}
+.story .ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.story .ph .pl{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(233,2,2,.6);animation:pulse 2s infinite}
+.story .ph .pl::after{content:"";border-left:26px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:8px}
+.story .ph .lab{position:absolute;left:18px;bottom:16px;background:#000;color:#fff;font:400 16px Anton,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:6px 12px}
+@keyframes pulse{70%{box-shadow:0 0 0 26px rgba(233,2,2,0)}100%{box-shadow:0 0 0 0 rgba(233,2,2,0)}}
+.edge li:before{transform:scale(0) rotate(45deg);transition:transform .5s var(--e)}
+.edge ul.in li:before{transform:scale(1) rotate(45deg)}
+.edge ul li:nth-child(2):before{transition-delay:.2s}.edge ul li:nth-child(3):before{transition-delay:.4s}
+.how{background:var(--ink);color:#fff;padding:100px 0}
+.how .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.how .st{border:2px solid #444;padding:30px;position:relative;overflow:hidden;transition:.4s var(--e)}
+.how .st:hover{border-color:var(--red);transform:translateY(-8px)}
+.how .st b{display:block;font:400 72px Anton,sans-serif;color:transparent;-webkit-text-stroke:2px var(--red);line-height:1}
+.how .st h3{font-size:28px;margin:12px 0 8px}.how .st p{color:#ccc;font-size:16px}
+.wipe{position:fixed;inset:0;background:var(--red);z-index:200;transform:translateX(-101%);pointer-events:none}
+.wipe::after{content:"";position:absolute;inset:0;background:#000;transform:translateX(-12%);z-index:-1}
+.btn{position:relative;will-change:transform}
+.rv{transform:translateY(34px);transition:opacity .9s var(--e),transform .9s var(--e)}
+.ph-head{position:relative;overflow:hidden}
+.ph-head::before{content:"";position:absolute;right:-80px;top:-80px;width:360px;height:360px;border:6px solid var(--red);opacity:.5;animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ph-head .w{position:relative}
+@media(max-width:860px){
+ .hero2{min-height:auto}.hero2 .w{padding-top:90px;padding-bottom:70px}.hero2 h1{font-size:clamp(42px,12.4vw,84px)}
+ .crack{width:90px;right:14px;top:16px}.fill{padding:70px 0}.how .grid{grid-template-columns:1fr}.how{padding:64px 0}
+ .story .ph{min-height:300px}.cue{display:none}.ph-head::before{width:200px;height:200px}
+}
+@media(max-width:360px){.hero2 h1{font-size:40px}}
 </style></head><body>
 <div class="note">Concept by <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">Michael, Unlikely Technology</a> · <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">michael-unlikelytechnology.web.app</a> · Unofficial refresh concept for Adversity.com</div>
 <header><div class="w"><a class="logo" href="#/"><img src="https://images.squarespace-cdn.com/content/v1/67942351ae895d233fd11a8e/33afce6f-3dab-494d-b125-b3c7b2ac0ab6/adversity__white_horz.png" alt="Adversity.com"></a>
 <nav id="nav"><a href="#/" data-r="/">Home</a><a href="#/share-your-story" data-r="/share-your-story">Share your story</a><a href="#/adversity-works" data-r="/adversity-works">Adversity Works</a><a href="#/admin" data-r="/admin">Review submissions</a></nav>
 <button class="burger" id="bg" aria-label="Menu"><i></i></button></div></header>
-<main id="app"></main>
+<div class="wipe" id="wipe"></div><main id="app"></main>
 <div class="by">Concept by <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">Michael, Unlikely Technology</a> · <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">michael-unlikelytechnology.web.app</a></div>
 <footer><div class="w">Concept only. This is an unofficial refresh idea for Adversity.com made by <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">Michael, Unlikely Technology</a>. Nothing on this page is sent or stored: the newsletter and story forms are demonstrations, and recordings stay in your browser. Logos, photos and text belong to Adversity.com.</div></footer>
 
@@ -169,25 +252,28 @@ const MID='<div class="mid">Concept by <a href="'+SITE+'" target="_blank" rel="n
 const app=document.getElementById('app');
 function nlForm(id){return '<form class="nl" id="'+id+'" novalidate><label class="tiny" for="'+id+'e" style="font-weight:700;color:var(--ink)">Email address</label><input id="'+id+'e" type="email" placeholder="you@example.com" autocomplete="email"><label class="chk"><input type="checkbox" id="'+id+'c"><span>Yes, send me the Adversity.com newsletter. I can unsubscribe at any time.</span></label><button class="btn dark" type="submit">Subscribe</button><div class="err" id="'+id+'r" role="status"></div></form>'}
 const home=()=>`
-<section class="hero"><div class="w"><div>
-<h1>Every setback has a story. <em>What&rsquo;s yours?</em></h1>
+<section class="hero2" id="h2"><div class="kb"></div><video id="hv" muted playsinline loop autoplay aria-hidden="true"></video><div class="shade"></div><div class="glow" id="gl"></div>
+<svg class="crack" viewBox="0 0 300 300" aria-hidden="true"><path d="M30 30 V270 H270 V150"/><path class="mv" d="M30 30 H270 V150"/></svg>
+<div class="w"><h1 class="an" id="hh">${[['Every',0],['setback',0],['has',0],['a',0],['story.',0],['What\u2019s',1],['yours?',1]].map((x,i)=>'<span class="wd '+(x[1]?'r':'')+'"><span style="--i:'+i+'">'+x[0]+'</span></span>').join('')}</h1>
 <p class="lead">Adversity.com helps people and organizations turn obstacles into growth. Add your own story in about three minutes, by video, audio or writing.</p>
-<div class="cta"><a class="btn" href="#/share-your-story">Share your story</a><a class="btn ghost" href="#/adversity-works">See Adversity Works</a></div></div>
-<div class="boxwrap" aria-hidden="true"><svg viewBox="0 0 300 300"><path class="sq" d="M30 30 V270 H270 V150"/><path class="sq mv" d="M30 30 H270 V150"/></svg>
-<div class="boxin"><b>3 minutes.<br>3 questions.</b><span>Private by default. You choose if it is ever shared.</span></div></div></div></section>
+<div class="cta"><a class="btn" href="#/share-your-story">Share your story</a> <a class="btn ghost" href="#/adversity-works">See Adversity Works</a></div></div>
+<div class="vctl"><button id="vp" aria-label="Pause background video">II</button></div><div class="cue" aria-hidden="true"><i></i></div></section>
+<div class="tick" aria-hidden="true"><div class="tr">${Array(6).fill('<span>Growth</span><b></b><span>Innovation</span><b></b><span>Transformation</span><b></b>').join('')}</div></div>
+<section class="fill"><div class="w"><p id="fp">${'Adversity will either confine you or refine you. The choice is yours.'.split(' ').map((w,i)=>'<span class="'+(i>6?'hot':'')+'">'+w+'</span>').join(' ')}</p><small>From the book The Box, by William Gibson</small></div></section>
 <section><div class="three">
-<div class="fn rv"><h3>Subscribe to the newsletter</h3><p>New thinking on adversity, growth and innovation, sent when there is something worth reading.</p>${nlForm('n1')}</div>
-<div class="fn rv"><h3>Share your story</h3><p>Answer three guided questions about a setback and what came after. Video, audio or written. Skip or retry any answer.</p><a class="lk" href="#/share-your-story">Start your story</a></div>
-<div class="fn rv"><h3>Adversity Works</h3><p>Design thinking, innovation, disruptive strategy and the Adversity Edge&trade; program, all in one place.</p><a class="lk" href="#/adversity-works">Explore the work</a></div></div></section>
-<section class="story"><div class="w"><div class="ph" role="img" aria-label="A person looking straight into the camera"></div><div class="tx rv"><h2>Three questions. No script.</h2>
+<div class="fn rv"><span class="num">01</span><h3>Subscribe to the newsletter</h3><p>New thinking on adversity, growth and innovation, sent when there is something worth reading.</p>${nlForm('n1')}</div>
+<div class="fn rv"><span class="num">02</span><h3>Share your story</h3><p>Answer three guided questions about a setback and what came after. Video, audio or written. Skip or retry any answer.</p><a class="lk" href="#/share-your-story">Start your story</a></div>
+<div class="fn rv"><span class="num">03</span><h3>Adversity Works</h3><p>Design thinking, innovation, disruptive strategy and the Adversity Edge&trade; program, all in one place.</p><a class="lk" href="#/adversity-works">Explore the work</a></div></div></section>
+<section class="story"><div class="w"><button class="ph" id="sv" aria-label="Play the Adversity.com story video"><span class="pimg"></span><span class="pl"></span><span class="lab">Watch the story</span></button><div class="tx rv"><h2>Three questions. No script.</h2>
 <ul class="qs"><li>What does adversity mean to you?</li><li>Can you share a challenge or setback you have experienced?</li><li>How did you respond, what did you learn, and did anything unexpected come from it?</li></ul>
 <div><a class="btn" href="#/share-your-story">Share your story</a></div></div></div></section>
 <section class="pad"><div class="w"><h2 class="sec-h rv">Growth. Innovation. Transformation.</h2><p class="rv" style="max-width:640px">We help individuals and organizations reframe adversity as a catalyst for creativity, resilience, fearless adaptation and breakthrough success.</p>
-<div class="focus"><article class="rv"><img src="${I.growth}" alt="Wooden blocks with business strategy icons and a hand placing the top block"><h3>Design thinking</h3><p>Adversity challenges us to rethink assumptions, reframe problems and uncover creative solutions.</p></article>
-<article class="rv"><img src="${I.inn}" alt="Two smiling coworkers examining a small object together"><h3>Innovation</h3><p>Adversity fuels innovation, turning constraints into creative solutions and failure into reinvention.</p></article>
-<article class="rv"><img src="${I.tr}" alt="Three coworkers celebrating with high-fives"><h3>Disruptive strategy</h3><p>Adversity shapes us, but disruptive strategy comes from how we respond.</p></article></div></div></section>
+<div class="focus"><article class="rv"><img data-px="-0.04" src="${I.growth}" alt="Wooden blocks with business strategy icons and a hand placing the top block"><h3>Design thinking</h3><p>Adversity challenges us to rethink assumptions, reframe problems and uncover creative solutions.</p></article>
+<article class="rv"><img data-px="-0.08" src="${I.inn}" alt="Two smiling coworkers examining a small object together"><h3>Innovation</h3><p>Adversity fuels innovation, turning constraints into creative solutions and failure into reinvention.</p></article>
+<article class="rv"><img data-px="-0.05" src="${I.tr}" alt="Three coworkers celebrating with high-fives"><h3>Disruptive strategy</h3><p>Adversity shapes us, but disruptive strategy comes from how we respond.</p></article></div></div></section>
 ${MID}
-<section class="edge pad"><div class="w"><img src="${I.edge}" alt="Adversity Edge logo"><div class="rv"><h2 class="sec-h">The Adversity Edge&trade; framework</h2><p>A four-session, consultant-led corporate leadership program that helps leaders and teams use adversity as a catalyst for transformation, in business or in a nonprofit.</p>
+<section class="how"><div class="w"><h2 class="sec-h rv" style="color:#fff">How sharing works</h2><p class="rv" style="color:#ccc;max-width:560px">Simple for the person sharing, simple for the owner reviewing.</p><div class="grid"><div class="st rv"><b>1</b><h3>Choose how</h3><p>Video, audio or writing. The camera and microphone only start after you press Record.</p></div><div class="st rv"><b>2</b><h3>Answer three questions</h3><p>Skip or retry any answer. About three minutes in total.</p></div><div class="st rv"><b>3</b><h3>You stay in control</h3><p>Private by default. Publishing needs your separate permission.</p></div></div></div></section>
+<section class="edge pad"><div class="w"><img data-px="-0.06" src="${I.edge}" alt="Adversity Edge logo"><div class="rv"><h2 class="sec-h">The Adversity Edge&trade; framework</h2><p>A four-session, consultant-led corporate leadership program that helps leaders and teams use adversity as a catalyst for transformation, in business or in a nonprofit.</p>
 <ul><li>90-minute orientation to the framework</li><li>Work with an Adversity Edge&trade; Implementor and the proprietary tools</li><li>Test what it means to leverage adversity for transformation</li></ul><a class="btn dark" href="#/adversity-works">Learn more</a></div></div></section>
 <section class="pad" style="background:var(--grey)"><div class="w" style="max-width:640px"><h2 class="sec-h rv">Get the newsletter</h2><div class="rv">${nlForm('n2')}</div></div></section>`;
 
@@ -252,13 +338,34 @@ function bindNl(){document.querySelectorAll('form.nl').forEach(f=>{f.onsubmit=e=
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){r.textContent='Please enter a valid email address.';return}if(!c){r.textContent='Please tick the box to confirm you want the newsletter.';return}
  f.innerHTML='<div class="ok">Thank you. In the live site this address would be saved and a confirmation email sent. This is a concept, so nothing was stored.</div>'}})}
 function reveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el))}
-function route(){stopStream();const h=(location.hash||'#/').slice(1);const r=h.split('?')[0];
+function render(){stopStream();const h=(location.hash||'#/').slice(1);const r=h.split('?')[0];
  document.getElementById('nav').classList.remove('on');
  if(r==='/share-your-story'){app.innerHTML=story();sMode()}else if(r==='/adversity-works')app.innerHTML=works();else if(r==='/admin'){app.innerHTML=admin();adminInit()}else app.innerHTML=home();
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===(r||'/')));
- bindNl();reveal();window.scrollTo(0,0)}
-addEventListener('hashchange',route);route();
+ bindNl();reveal();window.scrollTo(0,0);fx()}
+let first=true;function route(){if(first){first=false;render();return}const w=document.getElementById('wipe');if(!w.animate||matchMedia('(prefers-reduced-motion:reduce)').matches){render();return}setTimeout(render,330);w.animate([{transform:'translateX(-101%)'},{transform:'translateX(0)'},{transform:'translateX(101%)'}],{duration:760,easing:'cubic-bezier(.7,0,.3,1)'})}
+addEventListener('hashchange',route);
+
+function playHls(v,url){return new Promise(res=>{v.addEventListener('playing',()=>res(true),{once:true});if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=url}else if(window.Hls&&Hls.isSupported()){const h=new Hls({maxBufferLength:20,capLevelToPlayerSize:true});h.loadSource(url);h.attachMedia(v);v._hls=h;h.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal){h.destroy();res(false)}})}else{res(false);return}const p=v.play();p&&p.catch(()=>{})})}
+const HERO_V='https://video.squarespace-cdn.com/content/v1/67942351ae895d233fd11a8e/8117593a-8e08-4904-8a5d-c4f812edd7b6/playlist.m3u8',STORY_V='https://video.squarespace-cdn.com/content/v1/67942351ae895d233fd11a8e/05ff2312-aa3b-467b-901a-325aefb6f98e/playlist.m3u8';
+let pxEls=[],scH=null;
+function fx(){
+ pxEls=[...document.querySelectorAll('[data-px]')];
+ const hv=document.getElementById('hv');
+ if(hv&&!matchMedia('(prefers-reduced-motion:reduce)').matches){playHls(hv,HERO_V).then(ok=>{if(ok)hv.classList.add('on')});const vp=document.getElementById('vp');vp.onclick=()=>{if(hv.paused){hv.play();vp.textContent='II';vp.setAttribute('aria-label','Pause background video')}else{hv.pause();vp.textContent='\u25B6';vp.setAttribute('aria-label','Play background video')}}}
+ const h2=document.getElementById('h2'),gl=document.getElementById('gl');if(h2&&gl)h2.onmousemove=e=>{const r=h2.getBoundingClientRect();gl.style.setProperty('--mx',(e.clientX-r.left)+'px');gl.style.setProperty('--my',(e.clientY-r.top)+'px')};
+ const sv=document.getElementById('sv');if(sv)sv.onclick=()=>{if(sv.querySelector('video'))return;const v=document.createElement('video');v.controls=true;v.playsInline=true;sv.querySelector('.pl').style.display='none';sv.querySelector('.lab').style.display='none';sv.appendChild(v);playHls(v,STORY_V)};
+ document.querySelectorAll('.btn').forEach(b=>{b.onmousemove=e=>{if(matchMedia('(pointer:coarse)').matches)return;const r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.28)+'px)'};b.onmouseleave=()=>{b.style.transform=''}});
+ const ul=document.querySelector('.edge ul');if(ul){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ul.classList.add('in');io.disconnect()}}),{threshold:.4});io.observe(ul)}
+ onScroll()}
+function onScroll(){
+ document.querySelector('header').classList.toggle('sc',scrollY>30);
+ const vh=innerHeight;pxEls.forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom<-100||r.top>vh+100)return;el.style.transform='translateY('+((r.top+r.height/2-vh/2)*parseFloat(el.dataset.px))+'px)'});
+ const fp=document.getElementById('fp');if(fp){const r=fp.getBoundingClientRect();let p=(vh*.85-r.top)/(r.height+vh*.35);p=Math.max(0,Math.min(1,p));const sp=fp.children,n=sp.length;for(let i=0;i<n;i++)sp[i].classList.toggle('on',i<p*n*1.08)}
+}
+addEventListener('scroll',()=>{if(!scH)scH=requestAnimationFrame(()=>{scH=null;onScroll()})},{passive:true});
 document.getElementById('bg').onclick=()=>document.getElementById('nav').classList.toggle('on');
+route();
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Adversity.com refresh concept","url":"https://adversity-concept.newlook-preview.pages.dev/"}</script>
 </body></html>
