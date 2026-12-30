@@ -1,0 +1,168 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEW AND JUJU | Store concept (Shopify + TikTok Shop)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6efe4;--ink:#2a1d17;--acc:#e9c94f;--acc2:#7b1e2b;--tan:#d3b790;--card:#fffaf2;--h:64px}
+[data-ed=lemon]{--bg:#faf3d3;--acc:#e9c94f;--acc2:#8a6d00}
+[data-ed=cherry]{--bg:#f6e2de;--acc:#b52b3d;--acc2:#7b1e2b}
+[data-ed=peach]{--bg:#fbe7d8;--acc:#f0a37a;--acc2:#a8502b}
+[data-ed=blueberry]{--bg:#dfe3f3;--acc:#4c5aa8;--acc2:#2b356f}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);transition:background .7s;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+h1,h2,h3,.serif{font-family:'Cormorant',serif;font-weight:500;letter-spacing:-.01em}
+.note{background:var(--ink);color:#e9dccb;font-size:12.5px;text-align:center;padding:8px 14px;line-height:1.4}
+.note a{color:#fff;font-weight:700;border-bottom:1px solid #fff6}
+header{position:sticky;top:0;z-index:50;height:var(--h);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,48px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid #2a1d171a}
+.logo{font-family:'Cormorant',serif;font-size:26px;font-weight:600;letter-spacing:.14em}
+.logo i{font-style:italic;color:var(--acc2);font-weight:500;letter-spacing:0}
+nav{display:flex;gap:28px;font-size:14px}nav a{position:relative;padding:4px 0}nav a:after{content:"";position:absolute;left:0;bottom:0;height:1.5px;width:0;background:var(--acc2);transition:width .3s}nav a:hover:after,nav a.on:after{width:100%}
+.bagb{position:relative;font-weight:700;font-size:14px}.bagb b{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:20px;background:var(--acc2);color:#fff;font-size:11px;margin-left:6px;padding:0 5px}
+.burger{display:none}
+@media(max-width:820px){nav{position:fixed;inset:var(--h) 0 auto 0;flex-direction:column;gap:0;background:var(--bg);padding:8px 20px 20px;visibility:hidden;opacity:0;transform:translateY(-8px);transition:.25s;border-bottom:1px solid #0002}nav.open{visibility:visible;opacity:1;transform:none}nav a{padding:14px 0;font-size:18px;border-bottom:1px solid #2a1d1710}.burger{display:block;font-size:14px;font-weight:700}}
+main{min-height:70vh}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:15px 28px;border-radius:60px;font-weight:700;font-size:14px;letter-spacing:.04em;transition:transform .3s,background .3s}
+.btn:hover{transform:translateY(-2px);background:var(--acc2)}.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink)}.btn.ghost:hover{background:var(--ink);color:#fff}
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 100px);display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:20px;padding:30px clamp(16px,4vw,48px) 60px;max-width:1360px;margin:0 auto}
+.hero h1{font-size:clamp(54px,9.4vw,150px);line-height:.88}
+.hero h1 em{color:var(--acc2);font-style:italic}
+.hero p{max-width:40ch;margin:26px 0 30px;font-size:17px;line-height:1.6}
+.eds{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px}
+.ed{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:40px;border:1.5px solid #2a1d1730;font-size:13px;font-weight:700;transition:.3s}
+.ed i{width:14px;height:14px;border-radius:50%;display:block}
+.ed.on,.ed:hover{border-color:var(--ink);background:var(--ink);color:#fff}
+.stack{position:relative;height:min(78vh,720px)}
+.stack .p{position:absolute;border-radius:200px 200px 24px 24px;overflow:hidden;box-shadow:0 30px 60px #2a1d1722;background:var(--card);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.stack .p img{width:100%;height:100%;object-fit:cover}
+.stack .p.a{left:2%;top:4%;width:56%;height:84%}.stack .p.b{right:0;top:20%;width:40%;height:58%;border-radius:24px 24px 200px 200px}
+.spin{position:absolute;left:-2%;bottom:2%;width:128px;height:128px;border-radius:50%;background:var(--acc);display:grid;place-items:center;animation:rot 18s linear infinite;z-index:3}
+.spin svg{position:absolute;inset:0;width:100%;height:100%}.spin span{font-size:30px;animation:rot 18s linear infinite reverse}
+@keyframes rot{to{transform:rotate(360deg)}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0;padding-top:20px}.stack{height:96vw;max-height:520px}.spin{width:96px;height:96px}}
+.mq{overflow:hidden;border-block:1.5px solid var(--ink);background:var(--acc);padding:14px 0;white-space:nowrap}
+.mq div{display:inline-block;animation:mq 30s linear infinite;font-family:'Cormorant',serif;font-size:30px;font-style:italic}
+.mq span{margin:0 26px}@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:clamp(54px,8vw,110px) 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:36px;flex-wrap:wrap}.sh h2{font-size:clamp(40px,5.6vw,84px);line-height:.95}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2vw,26px)}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+.card{position:relative;display:block}
+.card .im{position:relative;aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:var(--card)}
+.card .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.card .im img+img{opacity:0}.card:hover .im img+img{opacity:1}.card:hover .im img{transform:scale(1.04)}
+.card .q{position:absolute;left:10px;right:10px;bottom:10px;background:#fffffff2;border-radius:40px;padding:11px;text-align:center;font-size:13px;font-weight:700;transform:translateY(60px);opacity:0;transition:.4s}
+.card:hover .q{transform:none;opacity:1}
+@media(hover:none){.card .q{display:none}}
+.card h3{font-size:22px;margin-top:12px;line-height:1.1}.card .m{display:flex;justify-content:space-between;font-size:14px;margin-top:4px;opacity:.8}
+.tag{position:absolute;top:10px;left:10px;z-index:2;background:var(--ink);color:#fff;font-size:11px;font-weight:700;padding:5px 11px;border-radius:30px}
+/* editions */
+.edg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}@media(max-width:900px){.edg{grid-template-columns:repeat(2,1fr)}}
+.edc{position:relative;aspect-ratio:4/5;border-radius:26px;overflow:hidden;color:#fff;display:flex;align-items:flex-end;padding:20px;isolation:isolate}
+.edc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .9s}.edc:hover img{transform:scale(1.07)}
+.edc:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#000a);z-index:-1}
+.edc h3{font-size:36px;line-height:1}.edc small{display:block;font-family:'DM Sans';font-size:12px;opacity:.9;margin-top:4px}
+.band{background:var(--ink);color:#f3e9da;text-align:center;padding:30px 16px;font-size:15px}.band a{color:#fff;font-weight:700;border-bottom:1px solid #fff7}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}@media(max-width:860px){.story{grid-template-columns:1fr}}
+.story .ph{border-radius:300px 300px 24px 24px;overflow:hidden;aspect-ratio:4/5}.story .ph img{width:100%;height:100%;object-fit:cover}
+.story h2{font-size:clamp(38px,5vw,74px);line-height:.95;margin-bottom:22px}.story p{line-height:1.7;font-size:17px;margin-bottom:16px;max-width:50ch}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}.facts div{border-top:1.5px solid var(--ink);padding-top:12px;font-size:13px}.facts b{display:block;font-family:'Cormorant';font-size:34px;font-weight:600}
+/* shop */
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;align-items:center}
+.chip{padding:10px 18px;border-radius:40px;border:1.5px solid #2a1d1733;font-size:13px;font-weight:700;transition:.25s}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* product */
+.pd{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,4vw,60px);padding-top:30px}@media(max-width:860px){.pd{grid-template-columns:1fr}}
+.gal{display:grid;grid-template-columns:90px 1fr;gap:12px}@media(max-width:560px){.gal{grid-template-columns:1fr}.gal .th{flex-direction:row;order:2}.gal .th button{width:70px}}
+.th{display:flex;flex-direction:column;gap:10px}.th button{border-radius:12px;overflow:hidden;aspect-ratio:3/4;opacity:.55;border:2px solid transparent}.th button.on{opacity:1;border-color:var(--ink)}.th img{width:100%;height:100%;object-fit:cover}
+.big{border-radius:24px;overflow:hidden;aspect-ratio:3/4;background:var(--card)}.big img{width:100%;height:100%;object-fit:cover;animation:fi .5s}@keyframes fi{from{opacity:.2}}
+.pd h1{font-size:clamp(40px,5vw,70px);line-height:.95}.pr{font-size:26px;margin:14px 0}.sz{display:flex;gap:8px;margin:12px 0 22px;flex-wrap:wrap}.sz button{width:52px;height:46px;border-radius:12px;border:1.5px solid #2a1d1740;font-weight:700}.sz button.on{background:var(--ink);color:#fff}
+details{border-top:1px solid #2a1d1726;padding:15px 0}details:last-of-type{border-bottom:1px solid #2a1d1726}summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none;display:flex;justify-content:space-between}summary:after{content:"+"}details[open] summary:after{content:"–"}details p{margin-top:10px;line-height:1.6;font-size:15px}
+.tk{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px)}@media(max-width:860px){.tk{grid-template-columns:1fr}}
+.phone{width:min(300px,100%);aspect-ratio:9/18;margin:0 auto;border:8px solid var(--ink);border-radius:38px;background:#111;overflow:hidden;position:relative;color:#fff}
+.phone .scr{position:absolute;inset:0;display:flex;flex-direction:column}.phone .vid{flex:1;position:relative;overflow:hidden}.phone .vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 12s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.15) translateY(-2%)}}
+.phone .shop{padding:12px;background:#111;display:flex;gap:10px;align-items:center;font-size:12px}.phone .shop img{width:46px;height:56px;border-radius:8px;object-fit:cover}.phone .shop b{display:block;font-size:13px}.phone .shop span{margin-left:auto;background:#fe2c55;padding:9px 14px;border-radius:6px;font-weight:700}
+.sync{background:var(--card);border-radius:20px;padding:20px;margin-bottom:12px;display:grid;grid-template-columns:54px 1fr auto;gap:14px;align-items:center;font-size:14px}.sync img{width:54px;height:68px;border-radius:10px;object-fit:cover}.sync .ok{font-size:11px;font-weight:700;background:#dff2df;color:#1f6a1f;padding:5px 10px;border-radius:30px}
+.list li{margin:0 0 12px 18px;line-height:1.6}
+form.f{display:grid;gap:14px;max-width:560px}.f label{font-size:13px;font-weight:700;display:grid;gap:6px}.f input,.f textarea{padding:15px;border-radius:14px;border:1.5px solid #2a1d1733;background:var(--card);font:inherit}.f input:focus,.f textarea:focus{outline:2px solid var(--acc2);border-color:transparent}.err{color:#a11;font-size:12px}.ok2{background:#dff2df;border-radius:14px;padding:18px;font-weight:700}
+footer{background:var(--ink);color:#e9dccb;padding:60px 0 30px;margin-top:60px}.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}@media(max-width:760px){.fg{grid-template-columns:1fr 1fr}}footer h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;opacity:.7}footer li{list-style:none;margin-bottom:8px;font-size:14px}footer .big2{font-family:'Cormorant';font-size:42px;line-height:1}footer a{border-bottom:1px solid transparent}footer a:hover{border-color:#fff8}.cp{margin-top:40px;font-size:12px;opacity:.7;line-height:1.6}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:100;transform:translateX(105%);transition:transform .5s cubic-bezier(.2,.8,.2,1);padding:24px;display:flex;flex-direction:column;box-shadow:-20px 0 60px #0004}.drawer.open{transform:none}
+.dim{position:fixed;inset:0;background:#0006;z-index:90;opacity:0;visibility:hidden;transition:.4s}.dim.open{opacity:1;visibility:visible}
+.ci{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid #2a1d1720;font-size:14px;align-items:center}.ci img{width:64px;height:80px;object-fit:cover;border-radius:10px}.ci button{font-size:12px;text-decoration:underline}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:13px 22px;border-radius:40px;font-size:14px;z-index:120;transition:.4s}.toast.on{transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+#wp{position:fixed;inset:0;background:var(--acc);z-index:200;transform:translateY(100%);pointer-events:none}#wp.go{animation:wp .8s cubic-bezier(.7,0,.2,1)}@keyframes wp{0%{transform:translateY(100%)}45%,55%{transform:none}100%{transform:translateY(-100%)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}}
+</style></head><body data-ed="lemon">
+<div id="wp"></div>
+<div class="note">Store concept for DEW AND JUJU, built by <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">Michael, Unlikely Technology</a>. Your real products and prices. Cart and forms are demos.</div>
+<header><a href="#/" class="logo">DEW <i>and</i> JUJU</a><nav id="nv"><a href="#/" data-r="">Home</a><a href="#/shop" data-r="shop">Shop</a><a href="#/editions" data-r="editions">Editions</a><a href="#/tiktok" data-r="tiktok">TikTok Shop</a><a href="#/story" data-r="story">Our story</a><a href="#/contact" data-r="contact">Contact</a></nav><div style="display:flex;gap:18px;align-items:center"><button class="bagb" id="bagb">Bag <b id="cn">0</b></button><button class="burger" id="bg">Menu</button></div></header>
+<main id="app"></main>
+<div class="dim" id="dim"></div>
+<aside class="drawer" id="dr"><div style="display:flex;justify-content:space-between;align-items:center"><h2 class="serif" style="font-size:38px">Your bag</h2><button id="dx" style="font-size:14px;font-weight:700">Close</button></div><div id="ci" style="flex:1;overflow:auto;margin-top:10px"></div><div id="ct"></div></aside>
+<div class="toast" id="ts"></div>
+<script>
+const P=[
+{h:"strawberry-trikot-shirt",t:"Strawberry Tricot Shirt",p:79.95,e:"strawberry",k:"Shirt",i:["5ed19bc6-479e-4a0e-813c-302981992023.jpg","25e387b4-d3c3-4ac8-accb-bea3dfc7582a.jpg","049bdc0e-0a38-4bde-912f-127205e7103a.jpg"]},
+{h:"blueberry-set-limited-edition",t:"Blueberry Set, Limited Edition",p:169.95,e:"blueberry",k:"Set",n:"Limited",i:["28E2D402-6EE8-4EE3-BB25-B46D2C2BEA1B.png","C83BFFDD-B931-4FA6-86CB-1957B1BA8490.png","63293124-58AA-48FD-87A4-A99B44E0B3CC.png"]},
+{h:"blueberry-sweater",t:"Blueberry Sweater",p:98.95,e:"blueberry",k:"Sweater",i:["ABB252EE-DB62-4814-839F-62E53683349D.png","248AB338-EE2D-4491-BC9E-86349D6EDD7A.png"]},
+{h:"blueberry",t:"Blueberry Pants",p:79.95,e:"blueberry",k:"Pants",i:["110591E1-2EC1-4358-86FD-8C79CD6164A6.png","65ABDF87-8922-440E-8DDC-E68008291A2C.png","BD443380-2C1B-47FC-981C-D47704C20F2B.png"]},
+{h:"zip-hoodie-damen-2",t:"Zip Hoodie, Signature Edition",p:159.95,e:"signature",k:"Hoodie",n:"New",i:["IMG_9941.png","8B516EC9-9CD1-41BE-AD48-5E22A3F5BBD0.png","4C1E7B21-83DF-4800-B7DF-56D3085DF188.png"]},
+{h:"cropped-top-aida",t:"Crop Top, Lemon Edition",p:59.95,e:"lemon",k:"Top",i:["DDB0D06D-9EA1-43C2-B618-3E251CE6C712.png","IMG_8477.jpg","IMG_8324.jpg"]},
+{h:"pastellgelbes-loungewear-set-mit-zitronenstickerei",t:"Long Sleeve, Lemon Edition",p:79.95,e:"lemon",k:"Top",i:["CC63C691-9286-46BC-AD8F-A9D141F78BC3.png","A9CFFC1E-B05F-4105-AFD9-4401D34D54B7.jpg","D439C840-B089-4334-B71B-DD2F3DB97092.jpg"]},
+{h:"shorts-zelda",t:"Shorts, Lemon Edition",p:69.95,e:"lemon",k:"Shorts",i:["0AB774C8-7A2B-4658-91AE-7B64F959C5F7.png","A910B336-E390-4FDA-8C96-DC83B9B588EE.png","IMG_8477_1.jpg"]},
+{h:"t-shirt-bauchfrei-mit-kirschstickerei",t:"Crop Top, Cherry Edition",p:59.95,e:"cherry",k:"Top",i:["7B423C8E-445F-43B5-A93D-515D9AA75981_VSCO.jpg","IMG_8327.jpg","IMG_8468.jpg"]},
+{h:"langarmshirt-mit-volantarmeln-und-kirschstickerei",t:"Long Sleeve, Cherry Edition",p:79.95,e:"cherry",k:"Top",i:["521862DF-050C-4E9C-A4B4-CA9498AF2181.png","IMG_8323.jpg","IMG_8468_672ce0de-233f-4a16-bcde-5ddc4a9f0923.jpg"]},
+{h:"kurze-short-mit-kirschstickerei",t:"Shorts, Cherry Edition",p:69.95,e:"cherry",k:"Shorts",i:["EFE20DEC-82D6-4451-9805-0CFBC7F4657A.png","45258C8E-1640-435A-8FBC-02D1FFB9579D.png"]},
+{h:"t-shirt-bauchfrei-mit-pfirsichstickerei",t:"Crop Top, Peach Edition",p:59.95,e:"peach",k:"Top",i:["IMG_8321.jpg","IMG_8539.jpg"]},
+{h:"langarm-shirt-mit-volantarmeln-und-pfirsichstickerei",t:"Long Sleeve, Peach Edition",p:79.95,e:"peach",k:"Top",i:["29AF344E-8B9E-4E9D-B078-9B5DC33E8F8C.png","DCED5ECB-7700-4D82-9D1F-C05A07C673DA.png","IMG_8539.jpg"]},
+{h:"kurze-short-mit-pfirischstickerei",t:"Shorts, Peach Edition",p:69.95,e:"peach",k:"Shorts",i:["BC5552D1-ED39-4963-8E63-855FB14A45BD.png","F5A81511-B63D-425F-9BAE-FD05C7CF9291.png"]},
+{h:"cherry-cap",t:"Cherry Cap",p:39.95,e:"cherry",k:"Accessories",i:["A207AA48-B2DD-4402-9E1F-1E3781D0F7A3.png","0FB99F26-4022-4A3A-A432-494A9DC0EF08.png","0905F5D8-E14B-4017-B89A-29FDE54840F4.png"]},
+{h:"beauty-bag",t:"Beauty Bag",p:29.95,e:"signature",k:"Accessories",i:["9162A3CA-205E-4BF8-A921-FD547F1992CF.png","690E1944-1F71-44FD-973D-B1FBD9D39CE5.png","611D63F3-68B0-4148-A777-1084EB88710C.png"]},
+{h:"anhanger",t:"Bow Charm, Heavenly Pink",p:19.95,e:"signature",k:"Accessories",i:["25A04949-AE7D-439D-AF0E-338A79025AC2.png","D6276796-A1C2-429C-9140-F67A3760BE24.png","8BAF5D9F-E1AE-47AC-8B74-505BC4A53EB0.png"]},
+{h:"lemon-bag-lemon-tote-bag-baumwoll-canvas-shopper",t:"Lemon Tote Bag",p:39.95,e:"lemon",k:"Accessories",i:["A9A04C90-3604-48DB-8131-1DB52662536B.png","bec71adc-33d9-48ea-b65c-3e8959394c7e.jpg"]}
+];
+const CDN="https://cdn.shopify.com/s/files/1/0974/6635/1991/files/";
+const im=(f,w)=>CDN+f+"?width="+(w||700);
+const ED={lemon:{n:"Lemon",c:"#e9c94f",l:"Butter yellow, sun on the skin.",img:P[5].i[0]},cherry:{n:"Cherry",c:"#b52b3d",l:"Off-white with a sweet red bite.",img:P[8].i[0]},peach:{n:"Peach",c:"#f0a37a",l:"Bleached apricot, soft and warm.",img:P[12].i[0]},blueberry:{n:"Blueberry",c:"#4c5aa8",l:"The limited edition. Deep and cosy.",img:P[1].i[0]}};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const eur=n=>"€"+n.toFixed(2).replace(".",",");
+let bag=[],edNow="lemon";
+const setEd=e=>{edNow=e;document.body.dataset.ed=e;$$(".ed").forEach(b=>b.classList.toggle("on",b.dataset.e===e))};
+const card=p=>`<a class="card rv" href="#/p/${p.h}">${p.n?`<span class="tag">${p.n}</span>`:""}<div class="im"><img loading="lazy" src="${im(p.i[0],600)}" alt="${p.t}">${p.i[1]?`<img loading="lazy" src="${im(p.i[1],600)}" alt="">`:""}<div class="q">View and add to bag</div></div><h3>${p.t}</h3><div class="m"><span>${p.k}</span><b>${eur(p.p)}</b></div></a>`;
+const BAND=`<div class="band">Concept by <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">Michael, Unlikely Technology</a>. Same products, same brand, a faster and calmer store.</div>`;
+const R={};
+R[""]=()=>`<div class="hero"><div><div class="eds">${Object.entries(ED).map(([k,v])=>`<button class="ed ${k===edNow?"on":""}" data-e="${k}"><i style="background:${v.c}"></i>${v.n}</button>`).join("")}</div><h1>Never out of <em>season.</em></h1><p>Fruit embroidery, soft cotton, designed and made in Europe. Pick an edition and the whole store changes with it.</p><a class="btn" href="#/shop">Shop the editions</a> <a class="btn ghost" href="#/tiktok" style="margin-left:6px">See it on TikTok</a></div>
+<div class="stack"><div class="p a"><img id="h1i" src="${im(ED.lemon.img,900)}" alt=""></div><div class="p b"><img id="h2i" src="${im(P[1].i[0],700)}" alt=""></div><div class="spin"><svg viewBox="0 0 100 100"><defs><path id="c" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs><text font-size="9.6" font-weight="700" letter-spacing="2.2" fill="#2a1d17"><textPath href="#c">NEVER OUT OF SEASON · FRUIT EDITIONS ·</textPath></text></svg><span>🍋</span></div></div></div>
+<div class="mq"><div>${"<span>Lemon</span><span>✦</span><span>Cherry</span><span>✦</span><span>Peach</span><span>✦</span><span>Blueberry</span><span>✦</span>".repeat(8)}</div></div>
+<section><div class="w"><div class="sh"><h2>New in the bag</h2><a class="btn ghost" href="#/shop">All pieces</a></div><div class="grid">${[P[4],P[1],P[5],P[8],P[11],P[14],P[15],P[16]].map(card).join("")}</div></div></section>
+${BAND}
+<section><div class="w"><div class="sh"><h2>Four editions, one wardrobe</h2></div><div class="edg">${Object.entries(ED).map(([k,v])=>`<a class="edc rv" href="#/shop/${k}"><img loading="lazy" src="${im(v.img,700)}" alt=""><div><h3>${v.n}</h3><small>${v.l}</small></div></a>`).join("")}</div></div></section>
+<section style="padding-top:0"><div class="w story"><div class="ph rv"><img loading="lazy" src="${im(P[0].i[0],900)}" alt=""></div><div class="rv"><h2>Made small, made to last.</h2><p>DEW AND JUJU is a European brand, designed and produced in Europe, with quality and sustainability at the centre. Every piece carries its own embroidered fruit.</p><p>The shop should feel as careful as the clothes. Quick to load, easy on a phone, and simple to buy from.</p><div class="facts"><div><b>4</b>fruit editions</div><div><b>17</b>pieces online</div><div><b>EU</b>designed and made</div></div></div></div></section>`;
+R.shop=(a)=>{const f=a||"all";const fl=f==="all"?P:P.filter(p=>p.e===f||p.k.toLowerCase()===f);return `<section style="padding-top:40px"><div class="w"><div class="sh"><h2>Shop</h2></div><div class="bar">${["all","lemon","cherry","peach","blueberry","accessories"].map(c=>`<a class="chip ${c===f?"on":""}" href="#/shop/${c}">${c[0].toUpperCase()+c.slice(1)}</a>`).join("")}<span style="margin-left:auto;font-size:13px">${fl.length} pieces</span></div><div class="grid">${fl.map(card).join("")}</div></div></section>`};
+R.editions=()=>`<section style="padding-top:40px"><div class="w"><div class="sh"><h2>The editions</h2></div><div class="edg">${Object.entries(ED).map(([k,v])=>`<a class="edc" href="#/shop/${k}"><img src="${im(v.img,700)}" alt=""><div><h3>${v.n}</h3><small>${v.l}</small></div></a>`).join("")}</div></div></section>${BAND}`;
+R.p=(h)=>{const p=P.find(x=>x.h===h)||P[0];const sizes=["XS","S","M","L"];const acc=p.k==="Accessories";return `<div class="w"><div class="pd"><div class="gal"><div class="th">${p.i.map((f,i)=>`<button class="${i?"":"on"}" data-i="${f}"><img src="${im(f,200)}" alt=""></button>`).join("")}</div><div class="big"><img id="bigi" src="${im(p.i[0],1000)}" alt="${p.t}"></div></div>
+<div><a href="#/shop" style="font-size:13px;text-decoration:underline">Back to shop</a><h1 style="margin-top:14px">${p.t}</h1><div class="pr">${eur(p.p)} <small style="font-size:13px;opacity:.7">incl. VAT</small></div>${acc?"":`<b style="font-size:13px">Size</b><div class="sz" id="sz">${sizes.map((s,i)=>`<button class="${i==1?"on":""}">${s}</button>`).join("")}</div>`}<button class="btn" id="add" style="width:100%;justify-content:center">Add to bag</button><div style="margin:26px 0"><details open><summary>Details</summary><p>Embroidered fruit motif from the ${p.e[0].toUpperCase()+p.e.slice(1)} line. Soft cotton. Designed and produced in Europe.</p></details><details><summary>Delivery</summary><p>Shipping details come from your real Shopify settings.</p></details><details><summary>Care</summary><p>Care instructions come from your product data.</p></details></div></div></div>
+<section><div class="sh"><h2 style="font-size:46px">More from ${p.e[0].toUpperCase()+p.e.slice(1)}</h2></div><div class="grid">${P.filter(x=>x.e===p.e&&x.h!==p.h).slice(0,4).concat(P.filter(x=>x.e!==p.e)).slice(0,4).map(card).join("")}</div></section></div>`};
+R.tiktok=()=>`<section style="padding-top:40px"><div class="w"><div class="sh"><h2>TikTok Shop, connected</h2></div><div class="tk"><div><p style="font-size:18px;line-height:1.6;max-width:48ch;margin-bottom:22px">Your Shopify catalogue is the single source. Products, prices, sizes and images flow to TikTok Shop, so you edit once.</p><div>${[P[5],P[8],P[1],P[4]].map(p=>`<div class="sync"><img src="${im(p.i[0],150)}" alt=""><div><b>${p.t}</b><br><small>${eur(p.p)} · sizes XS S M L</small></div><span class="ok">Synced</span></div>`).join("")}</div><h3 class="serif" style="font-size:34px;margin:30px 0 12px">What the setup covers</h3><ul class="list"><li>TikTok Shop seller account and Shopify channel connection</li><li>Catalogue mapping: titles, sizes, images, price in euro</li><li>Product pages tuned for phone shoppers</li><li>Shipping, returns and checkout checks</li><li>Test orders before you go live</li></ul></div><div><div class="phone"><div class="scr"><div class="vid"><img src="${im(P[8].i[1],700)}" alt=""><div style="position:absolute;left:12px;bottom:12px;font-size:13px;line-height:1.4"><b>@dewandjuju</b><br>Cherry edition, never out of season</div></div><div class="shop"><img src="${im(P[8].i[0],150)}" alt=""><div><b>Crop Top, Cherry</b>${eur(59.95)}</div><span>Buy</span></div></div></div><p style="text-align:center;font-size:12px;margin-top:14px;opacity:.7">Concept mock of a TikTok product video</p></div></div></div></section>${BAND}`;
+R.story=()=>`<section style="padding-top:40px"><div class="w story"><div class="ph"><img src="${im(P[4].i[0],900)}" alt=""></div><div><h2>A European brand with a sweet streak.</h2><p>DEW AND JUJU makes women's clothing and accessories, designed and produced in Europe. Quality and sustainability sit at the centre of every piece.</p><p>Its signature is fruit: lemon, cherry, peach and blueberry, stitched into soft cotton. The tagline says it all, never out of season.</p><a class="btn" href="#/shop">Shop now</a></div></div></section>${BAND}`;
+R.contact=()=>`<section style="padding-top:40px"><div class="w"><div class="sh"><h2>Say hello</h2></div><form class="f" id="cf" novalidate><label>Name<input name="n"><span class="err"></span></label><label>Email<input name="e" type="email"><span class="err"></span></label><label>Message<textarea name="m" rows="5"></textarea><span class="err"></span></label><button class="btn" style="justify-content:center">Send message</button></form><p style="margin-top:22px;font-size:13px;opacity:.7">Demo form, sends nothing.</p></div></section>`;
+const NF=()=>R[""]();
+function route(){const h=(location.hash||"#/").slice(2).split("/");const k=h[0],a=h[1];const f=R[k]||NF;$("#app").innerHTML=f(a);$$("nav a").forEach(x=>x.classList.toggle("on",x.dataset.r===k));$("#nv").classList.remove("open");scrollTo(0,0);bind()}
+function bind(){
+ $$(".ed").forEach(b=>b.onclick=()=>{setEd(b.dataset.e);const e=ED[b.dataset.e];const a=$("#h1i");if(a){a.style.opacity=0;setTimeout(()=>{a.src=im(e.img,900);a.style.opacity=1},200)}});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});$$(".rv").forEach(x=>io.observe(x));
+ const t=$$(".th button");t.forEach(b=>b.onclick=()=>{t.forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#bigi").src=im(b.dataset.i,1000)});
+ const s=$$("#sz button");s.forEach(b=>b.onclick=()=>{s.forEach(x=>x.classList.remove("on"));b.classList.add("on")});
+ const ad=$("#add");if(ad)ad.onclick=()=>{const h=location.hash.split("/")[2];const p=P.find(x=>x.h===h);const sz=($("#sz .on")||{}).textContent||"One size";bag.push({p,sz});upd();toast("Added to bag");openD()};
+ const cf=$("#cf");if(cf)cf.onsubmit=ev=>{ev.preventDefault();let ok=true;$$(".err",cf).forEach(x=>x.textContent="");const g=n=>cf.elements[n];[["n","Please add your name."],["e","Please add a valid email."],["m","Please write a message."]].forEach(([n,m])=>{const v=g(n).value.trim();if(!v||(n==="e"&&!/^\S+@\S+\.\S+$/.test(v))){g(n).parentElement.querySelector(".err").textContent=m;ok=false}});if(ok)cf.outerHTML='<div class="ok2">Thank you. This is a demo, nothing was sent.</div>'};
+}
+function upd(){$("#cn").textContent=bag.length;$("#ci").innerHTML=bag.length?bag.map((b,i)=>`<div class="ci"><img src="${im(b.p.i[0],150)}" alt=""><div><b>${b.p.t}</b><br><small>Size ${b.sz}</small><br><button data-r="${i}">Remove</button></div><b>${eur(b.p.p)}</b></div>`).join(""):'<p style="margin-top:20px">Your bag is empty.</p>';const tot=bag.reduce((a,b)=>a+b.p.p,0);$("#ct").innerHTML=bag.length?`<div style="display:flex;justify-content:space-between;font-weight:700;margin:16px 0"><span>Total</span><span>${eur(tot)}</span></div><button class="btn" style="width:100%;justify-content:center" onclick="toast('Demo only, no checkout here')">Checkout</button>`:"";$$("#ci [data-r]").forEach(b=>b.onclick=()=>{bag.splice(+b.dataset.r,1);upd()})}
+const openD=()=>{$("#dr").classList.add("open");$("#dim").classList.add("open")},closeD=()=>{$("#dr").classList.remove("open");$("#dim").classList.remove("open")};
+$("#bagb").onclick=openD;$("#dx").onclick=closeD;$("#dim").onclick=closeD;$("#bg").onclick=()=>$("#nv").classList.toggle("open");
+function toast(m){const t=$("#ts");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200)}
+let first=true;addEventListener("hashchange",()=>{const w=$("#wp");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(route,380)});
+route();upd();
+</script></body></html>
