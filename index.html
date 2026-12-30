@@ -31,13 +31,13 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-hei
 .bn a:hover:after,.bn a.act:after{transform:scaleX(1)}
 
 /* hero */
-.hero{--H:calc(100svh - var(--nav));position:relative;height:max(560px,var(--H));overflow:hidden;background:#c98b4a;isolation:isolate}
+.hero{--H:100svh;position:relative;height:max(560px,var(--H));overflow:hidden;background:#c98b4a;isolation:isolate}
 .scene{position:absolute;bottom:0;left:50%;width:max(100vw,calc(max(560px,var(--H))*1.6));aspect-ratio:1440/900;transform:translateX(-50%)}
 .L{position:absolute;pointer-events:none;will-change:transform}
 .L img{width:100%;height:auto}
 .L.mid{transition:transform .25s ease-out}
 .sky{left:0;top:-12.5%;width:100%;z-index:0}
-.eth{left:-16.5%;top:-9.4%;width:133%;mix-blend-mode:screen;opacity:.14;animation:drift 18s ease-in-out infinite alternate}
+.eth{left:-16.5%;top:-9.4%;width:133%;mix-blend-mode:screen;opacity:.06;animation:drift 18s ease-in-out infinite alternate}
 .sun{left:61.2%;top:4.2%;width:47.7%;mix-blend-mode:screen;opacity:.22;animation:rot 160s linear infinite}
 .hor{left:-5%;top:3.8%;width:110%;mix-blend-mode:screen;opacity:.3}
 .rock{left:0;top:0;width:100%}
@@ -45,7 +45,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-hei
 .stu{left:68.3%;top:12.4%;width:29.7%}
 .msk{left:83%;top:29.4%;width:22%}
 .rec{left:58%;top:42.6%;width:32%}
-.halo{left:10.2%;top:-8.9%;width:79.6%;mix-blend-mode:screen;opacity:.3;animation:pulse 7s ease-in-out infinite}
+.halo{left:10.2%;top:-8.9%;width:79.6%;mix-blend-mode:screen;opacity:.16;animation:pulse 7s ease-in-out infinite}
 @keyframes drift{to{transform:translateX(3%) scale(1.03)}}
 @keyframes rot{to{transform:rotate(360deg)}}
 @keyframes pulse{50%{opacity:.5;transform:scale(1.04)}}
@@ -71,8 +71,8 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-hei
 .ttl{position:absolute;left:0;right:0;top:calc(var(--tt,0px) + 1.6%);text-align:center;z-index:6;font-family:'Cormorant Garamond',serif;font-weight:500;color:var(--br);font-size:clamp(26px,5.55vw,92px);letter-spacing:.15em;padding-left:.15em;line-height:1.05;text-transform:uppercase;text-shadow:0 2px 24px rgba(255,230,170,.55)}
 .ttl .ch{display:inline-block;opacity:0;transform:translateY(24px);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes rise{to{opacity:1;transform:none}}
-.tag{position:absolute;left:0;right:0;bottom:3.2%;text-align:center;z-index:6;font-weight:600;color:var(--tx);font-size:clamp(9.5px,1.22vw,19px);letter-spacing:.3em;text-transform:uppercase;text-shadow:0 2px 14px rgba(0,0,0,.7);padding:0 12px;line-height:1.7}
-.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(0deg,rgba(43,26,15,.65),transparent);z-index:5;pointer-events:none}
+.tag{position:absolute;left:0;right:0;bottom:calc(var(--nav) + 2.5%);text-align:center;z-index:6;font-weight:600;color:var(--tx);font-size:clamp(9.5px,1.22vw,19px);letter-spacing:.3em;text-transform:uppercase;text-shadow:0 2px 14px rgba(0,0,0,.7);padding:0 12px;line-height:1.7}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(0deg,rgba(43,26,15,.7),transparent);z-index:5;pointer-events:none}
 .tag{z-index:7}
 .hero .dots{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,40%),rgba(255,214,130,.22),transparent 38%)}
 
