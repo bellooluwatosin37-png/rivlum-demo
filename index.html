@@ -338,7 +338,7 @@ header.sc{box-shadow:0 12px 40px -20px #000}
 .hs .sl{flex:none;width:100vw;height:calc(100vh - 68px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:0 max(28px,calc((100vw - 1280px)/2 + 28px));color:#fff;position:relative}
 .hs .sl .big{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:clamp(120px,22vw,340px);line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.12);white-space:nowrap;text-align:center;pointer-events:none}
 .hs .sl .im{position:relative;aspect-ratio:1;max-height:62vh;justify-self:center;background:var(--c);border-radius:999px 999px 30px 30px;display:grid;place-items:center;width:min(100%,460px)}
-.hs .sl .im img{height:94%;mix-blend-mode:multiply}
+.hs .sl .im{overflow:hidden}.hs .sl .im img{height:94%;width:auto;max-width:100%;object-fit:contain;mix-blend-mode:multiply;position:relative}
 .hs .sl .tx{position:relative;z-index:1}
 .hs .sl h3{font-size:clamp(40px,6vw,92px);margin-bottom:14px}
 .hs .sl p{color:#b9b5aa;max-width:420px;margin-bottom:24px;font-size:18px}
