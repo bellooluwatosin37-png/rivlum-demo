@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>August Marlow | Dealer-only commercial seating (concept)</title>
+<meta name="description" content="Concept for August Marlow: public chair configurator, dealer portal and a two-week delivery promise. Built by Michael, Unlikely Technology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e100d;--ink2:#171a16;--lime:#b5ff00;--paper:#f4f1ea;--white:#fff;--orange:#f68d4d;--cyan:#5cc3d7;--stone:#d8d3c8;--mute:#6b685f;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Archivo',Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;line-height:1.5}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.w{max-width:1280px;margin:0 auto;padding:0 28px}
+.disp{font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.9}
+.note{background:var(--lime);color:var(--ink);font-size:13px;font-weight:600;text-align:center;padding:8px 14px}
+.note a{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+header{position:sticky;top:0;z-index:50;background:rgba(14,16,13,.92);backdrop-filter:blur(12px);color:var(--white)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-stretch:125%;font-weight:900;font-size:19px;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap}
+.logo img{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#000}
+nav{display:flex;gap:26px;font-size:14px;font-weight:600}
+nav a{text-decoration:none;opacity:.78;position:relative;padding:6px 0;transition:opacity .2s}
+nav a:hover,nav a.on{opacity:1}
+nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;background:var(--lime);border-radius:2px}
+.tools{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .2s;will-change:transform;white-space:nowrap}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.btn.lime:hover{box-shadow:0 10px 30px -8px rgba(181,255,0,.7);transform:translateY(-2px)}
+.btn.ink{background:var(--ink);color:var(--white)}
+.btn.ink:hover{transform:translateY(-2px);box-shadow:0 12px 28px -10px rgba(0,0,0,.5)}
+.btn.line{border:2px solid currentColor}
+.btn.line:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.btn.sm{padding:10px 18px;font-size:13px}
+.qbtn{position:relative}
+.qbtn b{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:var(--lime);color:var(--ink);font-size:11px;display:grid;place-items:center;padding:0 5px;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.qbtn b.on{transform:scale(1)}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3)}
+.burger i{display:block;width:18px;height:2px;background:#fff;margin:4px auto;transition:.3s}
+.burger.x i:nth-child(1){transform:translateY(6px) rotate(45deg)}.burger.x i:nth-child(2){opacity:0}.burger.x i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mnav{display:none}
+/* hero */
+.hero{background:var(--ink);color:var(--white);position:relative;overflow:hidden;padding:56px 0 0}
+.hero .w{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;position:relative}
+.hero h1{font-size:clamp(40px,10.6vw,168px)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ch{display:inline-block;transform:translateY(110%);animation:rise .9s cubic-bezier(.2,.9,.2,1) forwards}
+.hero h1 .lm{color:var(--lime)}
+@keyframes rise{to{transform:none}}
+.hero .sub{font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:clamp(15px,2.2vw,28px);margin:22px 0 28px;color:var(--stone);opacity:0;animation:fade .8s .9s forwards}
+@keyframes fade{to{opacity:1}}
+.hero p.lead{max-width:520px;font-size:18px;color:#cfcac0;opacity:0;animation:fade .8s 1.1s forwards}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;opacity:0;animation:fade .8s 1.3s forwards}
+.stage{position:relative;aspect-ratio:.82;max-width:520px;width:100%;margin:0 auto}
+.arch{position:absolute;inset:0;border-radius:999px 999px 28px 28px;background:var(--lime);overflow:hidden;animation:archin 1.2s .2s cubic-bezier(.2,.9,.2,1) both}
+@keyframes archin{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+.arch::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 110%,rgba(0,0,0,.18),transparent 55%)}
+.arch img{position:absolute;left:50%;bottom:4%;width:92%;transform:translateX(-50%);mix-blend-mode:multiply;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translate(-50%,-14px)}}
+.badge{position:absolute;right:-4px;top:6%;width:128px;height:128px;animation:spin 18s linear infinite}
+.badge text{font-weight:900;font-size:12.5px;letter-spacing:.14em;fill:var(--ink);font-stretch:125%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badgewrap{position:absolute;right:-10px;top:4%;width:132px;height:132px;background:var(--white);border-radius:50%;display:grid;place-items:center;z-index:3;box-shadow:0 14px 40px -10px rgba(0,0,0,.5)}
+.badgewrap img{position:absolute;width:52px;height:52px;border-radius:50%}
+.lion{position:absolute;left:-26px;bottom:-14px;width:120px;z-index:3;border-radius:50%;animation:wob 4s ease-in-out infinite;box-shadow:0 16px 40px -12px rgba(0,0,0,.6)}
+@keyframes wob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(-6px)}}
+.tag2027{position:absolute;left:0;top:10%;background:var(--ink);color:var(--lime);font-weight:800;font-size:13px;padding:8px 14px;border-radius:999px;transform:rotate(-8deg);z-index:3;border:2px solid var(--lime)}
+.heroband{margin-top:56px;border-top:1px solid rgba(255,255,255,.14)}
+.heroband .w{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.heroband div.k{padding:22px 18px;border-right:1px solid rgba(255,255,255,.14)}
+.heroband div.k:last-child{border:0}
+.heroband b{display:block;font-stretch:125%;font-weight:900;font-size:18px;text-transform:uppercase;color:var(--lime)}
+.heroband span{font-size:14px;color:#b9b5aa}
+/* marquee */
+.mq{background:var(--lime);overflow:hidden;white-space:nowrap;padding:16px 0;border-block:3px solid var(--ink)}
+.mq .tr{display:inline-flex;gap:34px;animation:mq 28s linear infinite;align-items:center}
+.mq span{font-stretch:125%;font-weight:900;font-size:clamp(22px,3.6vw,44px);text-transform:uppercase}
+.mq img{width:46px;height:46px;border-radius:50%}
+@keyframes mq{to{transform:translateX(-50%)}}
+section.s{padding:96px 0}
+.h2{font-size:clamp(34px,6vw,86px)}
+.kick{font-size:15px;font-weight:600;color:var(--mute);max-width:520px;margin-top:18px}
+/* cards */
+.rail{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+.card{background:var(--white);border-radius:var(--r);overflow:hidden;position:relative;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s;text-decoration:none;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-8px);box-shadow:0 30px 60px -28px rgba(0,0,0,.45)}
+.card .ph{aspect-ratio:1;background:var(--c,var(--stone));display:grid;place-items:center;transition:background .5s;position:relative;overflow:hidden}
+.card .ph img{height:92%;width:auto;mix-blend-mode:multiply;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .ph img{transform:scale(1.08) rotate(-3deg)}
+.card .ph em{position:absolute;left:16px;top:16px;font-style:normal;font-weight:800;font-size:12px;background:var(--ink);color:var(--lime);padding:6px 12px;border-radius:999px}
+.card .bd{padding:22px 24px 26px}
+.card h3{font-size:30px}
+.card p{color:var(--mute);margin:8px 0 18px;font-size:15px}
+.card .row{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.card .row s{color:var(--mute);font-weight:500;font-size:14px}
+.swa{display:flex;gap:6px}
+.swa i{width:16px;height:16px;border-radius:50%;border:2px solid var(--white);box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+/* steps */
+.dark{background:var(--ink);color:var(--white)}
+.steps{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;margin-top:56px}
+.spine{position:relative;padding-left:44px}
+.spine::before{content:"";position:absolute;left:12px;top:6px;bottom:6px;width:3px;background:rgba(255,255,255,.14)}
+.spine .fill{position:absolute;left:12px;top:6px;width:3px;background:var(--lime);height:0;transition:height .15s linear;box-shadow:0 0 18px var(--lime)}
+.st{position:relative;padding-bottom:44px;opacity:.38;transition:opacity .4s}
+.st.on{opacity:1}
+.st::before{content:"";position:absolute;left:-41px;top:8px;width:20px;height:20px;border-radius:50%;background:var(--ink);border:3px solid rgba(255,255,255,.25);transition:.4s}
+.st.on::before{background:var(--lime);border-color:var(--lime);box-shadow:0 0 0 7px rgba(181,255,0,.18)}
+.st h3{font-size:28px;font-stretch:112%;font-weight:800;text-transform:uppercase}
+.st p{color:#b9b5aa;max-width:440px;margin-top:6px}
+.vis{position:sticky;top:100px;align-self:start;background:var(--ink2);border-radius:28px;padding:30px;min-height:420px;display:flex;flex-direction:column;justify-content:center;border:1px solid rgba(255,255,255,.1)}
+.vis .pane{display:none;animation:pin .6s cubic-bezier(.2,.9,.2,1)}
+.vis .pane.on{display:block}
+@keyframes pin{from{opacity:0;transform:translateY(14px)}}
+.mini{display:flex;gap:10px;flex-wrap:wrap}
+.mini i{width:54px;height:54px;border-radius:14px;border:3px solid transparent}
+.mini i.s{border-color:var(--lime)}
+.pill{display:inline-block;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(255,255,255,.1)}
+.pill.g{background:var(--lime);color:var(--ink)}
+.bar{height:10px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--lime);width:0;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.pane.on .bar i{width:var(--w)}
+/* generic */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.band{background:var(--ink);color:var(--white);text-align:center;padding:26px 16px;font-weight:600}
+.band a{color:var(--lime);font-weight:800}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:9px 16px;border-radius:999px;border:2px solid var(--ink);font-weight:700;font-size:14px;transition:.2s}
+.chip.on,.chip:hover{background:var(--ink);color:var(--white)}
+.page{animation:pg .55s cubic-bezier(.2,.9,.2,1)}
+@keyframes pg{from{opacity:0;transform:translateY(18px)}}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.phead{background:var(--ink);color:var(--white);padding:64px 0 56px}
+.phead .h2{max-width:900px}
+.phead p{color:#b9b5aa;max-width:560px;margin-top:18px;font-size:18px}
+/* detail */
+.pd{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;padding:56px 0 90px;align-items:start}
+.pstage{background:var(--c,var(--stone));border-radius:32px;aspect-ratio:1;display:grid;place-items:center;position:sticky;top:96px;transition:background .5s;overflow:hidden;position:sticky}
+.pstage img{height:90%;mix-blend-mode:multiply;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pstage:hover img{transform:scale(1.05)}
+.tbl{width:100%;border-collapse:collapse;margin-top:14px}
+.tbl td{padding:14px 0;border-bottom:1px solid var(--stone);font-size:15px}
+.tbl td:last-child{text-align:right;font-weight:700}
+.price{font-stretch:125%;font-weight:900;font-size:44px}
+.price small{font-size:15px;font-weight:600;color:var(--mute);margin-left:8px;font-stretch:100%}
+/* configurator */
+.cfg{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;padding:48px 0 90px;align-items:start}
+.cfg .pstage{aspect-ratio:1.02}
+.opt{margin-bottom:26px}
+.opt h4{font-size:15px;font-weight:800;margin-bottom:10px;display:flex;justify-content:space-between}
+.opt h4 span{color:var(--mute);font-weight:600}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:46px;height:46px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 2px rgba(0,0,0,.18);transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .2s}
+.sw button:hover{transform:scale(1.12)}
+.sw button.on{box-shadow:0 0 0 3px var(--ink);transform:scale(1.08)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{padding:11px 18px;border-radius:12px;border:2px solid var(--stone);font-weight:700;font-size:14px;background:var(--white);transition:.2s}
+.seg button.on{border-color:var(--ink);background:var(--ink);color:var(--white)}
+.ticket{background:var(--ink);color:var(--white);border-radius:24px;padding:26px;margin-top:8px;position:relative;overflow:hidden}
+.ticket::after{content:"";position:absolute;right:-30px;top:50%;width:60px;height:60px;border-radius:50%;background:var(--paper)}
+.ticket::before{content:"";position:absolute;left:-30px;top:50%;width:60px;height:60px;border-radius:50%;background:var(--paper)}
+.ticket .tt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ticket .tp{font-stretch:125%;font-weight:900;font-size:38px;color:var(--lime);font-variant-numeric:tabular-nums}
+.ticket ul{list-style:none;margin:14px 0 20px;border-top:1px dashed rgba(255,255,255,.25)}
+.ticket li{display:flex;justify-content:space-between;padding:8px 0;font-size:14px;color:#cfcac0;gap:10px}
+.ticket li b{color:var(--white);text-align:right}
+.tact{display:flex;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,120px);background:var(--ink);color:var(--white);padding:14px 22px;border-radius:999px;font-weight:700;font-size:14px;z-index:90;transition:transform .45s cubic-bezier(.3,1.5,.5,1);border:2px solid var(--lime);max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+/* forms */
+.form{background:var(--white);border-radius:28px;padding:34px;display:grid;gap:16px}
+.f{display:grid;gap:6px}
+.f label{font-weight:700;font-size:14px}
+.f input,.f select,.f textarea{font:inherit;padding:14px 16px;border-radius:14px;border:2px solid var(--stone);background:var(--paper);width:100%;transition:border .2s}
+.f input:focus,.f select:focus,.f textarea:focus{outline:0;border-color:var(--ink)}
+.f.err input,.f.err select{border-color:#d12a2a}
+.f small{color:#d12a2a;font-weight:600;display:none}
+.f.err small{display:block}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.ck input{width:20px;height:20px;margin-top:2px;accent-color:var(--ink);flex:none}
+.ok{display:none;text-align:center;padding:30px 10px}
+.ok .tick{width:84px;height:84px;margin:0 auto 18px}
+.ok .tick circle{stroke-dasharray:240;stroke-dashoffset:240;animation:dr .8s .1s forwards}
+.ok .tick path{stroke-dasharray:60;stroke-dashoffset:60;animation:dr .5s .7s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.perks{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:40px}
+.perk{background:var(--white);border-radius:var(--r);padding:28px;transition:transform .35s}
+.perk:hover{transform:translateY(-6px)}
+.perk i{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--lime);margin-bottom:16px;font-style:normal;font-weight:900;font-size:22px}
+.perk h3{font-size:20px;font-stretch:112%;text-transform:uppercase;font-weight:800}
+.perk p{color:var(--mute);margin-top:6px;font-size:15px}
+/* portal */
+.ptabs{display:flex;gap:6px;background:var(--ink);padding:6px;border-radius:999px;width:max-content;max-width:100%;overflow-x:auto;margin-bottom:24px}
+.ptabs button{padding:11px 20px;border-radius:999px;font-weight:700;font-size:14px;color:#cfcac0;white-space:nowrap;transition:.2s}
+.ptabs button.on{background:var(--lime);color:var(--ink)}
+.pbox{background:var(--white);border-radius:var(--r);padding:26px}
+.trow{display:grid;grid-template-columns:70px 1.4fr 1fr 1fr 130px;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--stone)}
+.trow:last-child{border:0}
+.trow img{width:60px;height:60px;object-fit:contain;background:var(--stone);border-radius:14px;mix-blend-mode:multiply}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--stone);border-radius:999px}
+.qty button{width:34px;height:34px;font-size:18px;font-weight:800}
+.qty b{min-width:28px;text-align:center}
+.tl{display:flex;justify-content:space-between;position:relative;margin:26px 0 10px}
+.tl::before{content:"";position:absolute;left:5%;right:5%;top:14px;height:4px;background:var(--stone);border-radius:2px}
+.tl .pg{position:absolute;left:5%;top:14px;height:4px;background:var(--ink);border-radius:2px;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.tl div{position:relative;text-align:center;font-size:12px;font-weight:700;width:20%;color:var(--mute)}
+.tl div i{display:block;width:32px;height:32px;border-radius:50%;background:var(--stone);margin:0 auto 8px;border:4px solid var(--paper);transition:.5s .3s}
+.tl div.d{color:var(--ink)}
+.tl div.d i{background:var(--lime);box-shadow:0 0 0 2px var(--ink)}
+.stat{display:inline-block;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;background:var(--stone)}
+.stat.g{background:var(--lime)}.stat.o{background:var(--orange)}
+.login{max-width:460px;margin:0 auto}
+/* delivery */
+.days{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;margin:40px 0}
+.days i{aspect-ratio:1;border-radius:10px;background:var(--ink2);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px;color:#7d7a70;transition:.4s;opacity:.3}
+.days i.on{opacity:1;color:var(--ink);background:var(--c)}
+.phase{display:grid;grid-template-columns:140px 1fr;gap:30px;padding:30px 0;border-top:1px solid rgba(255,255,255,.14)}
+.phase h3{font-stretch:125%;font-weight:900;font-size:26px;text-transform:uppercase;color:var(--lime)}
+.phase p{color:#b9b5aa;max-width:620px}
+/* ask */
+.chat{background:var(--white);border-radius:28px;padding:26px;max-width:820px;margin:0 auto;min-height:420px;display:flex;flex-direction:column;gap:14px}
+.msg{display:flex;gap:12px;align-items:flex-end;animation:pin .5s}
+.msg img{width:44px;height:44px;border-radius:50%;flex:none}
+.msg p{background:var(--paper);padding:14px 18px;border-radius:20px 20px 20px 4px;max-width:78%}
+.msg.me{justify-content:flex-end}
+.msg.me p{background:var(--ink);color:var(--white);border-radius:20px 20px 4px 20px}
+.qs{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+.qs button{padding:11px 16px;border-radius:999px;border:2px solid var(--ink);font-weight:700;font-size:14px;transition:.2s;text-align:left}
+.qs button:hover{background:var(--lime)}
+/* plan */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:40px 0;position:relative}
+.node{background:var(--white);border-radius:20px;padding:20px 16px;text-align:center;position:relative;z-index:1;margin:0 10px;border:2px solid var(--ink);transition:transform .3s}
+.node:hover{transform:translateY(-6px);background:var(--lime)}
+.node b{display:block;font-stretch:112%;font-weight:800;text-transform:uppercase;font-size:15px}
+.node span{font-size:13px;color:var(--mute)}
+.node:hover span{color:var(--ink)}
+.flow svg.ln{position:absolute;left:0;top:50%;width:100%;height:4px;z-index:0}
+.flow svg.ln line{stroke:var(--ink);stroke-width:3;stroke-dasharray:6 8;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-14}}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.q{background:var(--white);border-radius:var(--r);padding:26px}
+.q h3{font-size:19px;font-stretch:112%;font-weight:800;text-transform:uppercase;margin-bottom:10px}
+.q li{margin:7px 0 7px 18px;font-size:15px;color:#3b3a35}
+.honest{background:var(--lime);border-radius:var(--r);padding:26px 30px;margin-top:22px;font-weight:600}
+/* drawer */
+.dr{position:fixed;inset:0;z-index:80;pointer-events:none}
+.dr .sh{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:.4s}
+.dr .pn{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--paper);transform:translateX(100%);transition:transform .5s cubic-bezier(.2,.9,.2,1);padding:26px;overflow:auto;display:flex;flex-direction:column;gap:14px}
+.dr.on{pointer-events:auto}.dr.on .sh{opacity:1}.dr.on .pn{transform:none}
+.qi{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;background:var(--white);border-radius:16px;padding:10px}
+.qi img{width:64px;height:64px;object-fit:contain;border-radius:12px;mix-blend-mode:multiply;background:var(--c)}
+.qi b{font-size:14px}.qi small{display:block;color:var(--mute);font-size:12px}
+.x{width:34px;height:34px;border-radius:50%;background:var(--paper)}
+footer{background:var(--ink);color:var(--white);padding:70px 0 30px}
+footer .fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px}
+footer h5{font-size:13px;color:var(--lime);margin-bottom:12px}
+footer a{display:block;text-decoration:none;color:#cfcac0;margin:7px 0;font-size:15px}
+footer a:hover{color:var(--lime)}
+footer .big{font-size:clamp(46px,12vw,190px);margin-top:50px;color:var(--ink2);-webkit-text-stroke:1px rgba(255,255,255,.18);text-align:center;line-height:.85;overflow:hidden}
+.legal{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:26px;font-size:13px;color:#8f8c82;border-top:1px solid rgba(255,255,255,.12);padding-top:20px}
+.legal a{display:inline;color:var(--lime);margin:0}
+@media (max-width:980px){
+nav{display:none}.burger{display:block}
+.mnav{display:none;background:var(--ink);padding:10px 28px 24px;position:sticky;top:68px;z-index:49;border-top:1px solid rgba(255,255,255,.1)}
+.mnav.on{display:block;animation:pg .3s}
+.mnav a{display:block;color:#fff;text-decoration:none;font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:20px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.hero .w,.steps,.pd,.cfg,.two{grid-template-columns:1fr}
+.rail{grid-template-columns:1fr}
+.vis,.pstage{position:relative;top:0}
+.heroband .w{grid-template-columns:1fr 1fr}
+.heroband div.k:nth-child(2){border-right:0}
+.heroband div.k{border-bottom:1px solid rgba(255,255,255,.14)}
+.perks,.cols3,.g2{grid-template-columns:1fr}
+.flow{grid-template-columns:1fr;gap:14px}.flow svg.ln{display:none}.node{margin:0}
+.trow{grid-template-columns:56px 1fr auto;row-gap:8px}
+.trow>:nth-child(3),.trow>:nth-child(4){grid-column:2/4;font-size:13px}
+.trow>:nth-child(5){grid-column:1/4}
+footer .fg{grid-template-columns:1fr 1fr}
+.phase{grid-template-columns:1fr;gap:8px}
+.days{grid-template-columns:repeat(7,1fr)}
+.stage{max-width:380px}
+.hide-s{display:none}
+}
+@media (max-width:520px){
+.w{padding:0 18px}
+.logo{font-size:15px;gap:7px}.logo img{width:32px;height:32px}
+.tools .btn.sm.dl{display:none}
+.btn{padding:13px 20px}
+section.s{padding:64px 0}
+.form{padding:22px}
+.ticket::before,.ticket::after{display:none}
+.msg p{max-width:88%}
+.tl div{font-size:10px}
+.badgewrap{width:100px;height:100px;right:-6px}.badge{width:100px;height:100px}.badgewrap img{width:40px;height:40px}
+.lion{width:84px;left:-10px}
+footer .fg{grid-template-columns:1fr}
+.mnav{padding:10px 18px 24px}
+.heroband b{font-size:15px}
+.heroband div.k{padding:16px 12px}
+.price{font-size:34px}
+}
+@media (max-width:360px){
+.logo{font-size:13px}.logo img{width:28px;height:28px}
+.tools{gap:6px}.burger{width:40px;height:40px}
+.w{padding:0 14px}
+.hero h1{font-size:38px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.hero h1 .ch{transform:none}}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="note" id="note0">Concept by <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">Michael, Unlikely Technology | michael-unlikelytechnology.web.app</a> &nbsp;·&nbsp; Prices and specs in this preview are samples</div>
+<header>
+ <div class="w">
+  <a class="logo" href="#/"><img src="https://www.augustmarlow.com/assets/august_lion.png" alt="August the lion"><span>August Marlow</span></a>
+  <nav id="nav">
+   <a href="#/chairs" data-r="chairs">Chairs</a>
+   <a href="#/configure/p" data-r="configure">Configure</a>
+   <a href="#/dealers" data-r="dealers">Dealers</a>
+   <a href="#/delivery" data-r="delivery">Delivery</a>
+   <a href="#/ask-august" data-r="ask-august">Ask August</a>
+   <a href="#/plan" data-r="plan">Build plan</a>
+  </nav>
+  <div class="tools">
+   <button class="btn sm lime qbtn" id="qb" aria-label="Open quote list">Quote list<b id="qn">0</b></button>
+   <a class="btn sm line dl" style="color:#fff" href="#/portal">Dealer login</a>
+   <button class="burger" id="bg" aria-label="Menu"><i></i><i></i><i></i></button>
+  </div>
+ </div>
+</header>
+<div class="mnav" id="mnav">
+ <a href="#/chairs">Chairs</a><a href="#/configure/p">Configure</a><a href="#/dealers">Dealers</a><a href="#/portal">Dealer login</a><a href="#/delivery">Delivery</a><a href="#/ask-august">Ask August</a><a href="#/plan">Build plan</a>
+</div>
+<main id="app"></main>
+<div class="band" id="band2" style="display:none"></div>
+<footer>
+ <div class="w">
+  <div class="fg">
+   <div>
+    <a class="logo" href="#/" style="margin:0"><img src="https://www.augustmarlow.com/assets/august_lion.png" alt=""><span>August Marlow</span></a>
+    <p style="color:#9a968b;margin-top:14px;max-width:300px;font-size:15px">Dealer-only commercial office seating. More chair. Less cash.</p>
+   </div>
+   <div><h5>Shop</h5><a href="#/chairs">All chairs</a><a href="#/configure/p">Configurator</a><a href="#/delivery">Two-week delivery</a></div>
+   <div><h5>Dealers</h5><a href="#/dealers">Become a dealer</a><a href="#/portal">Dealer portal</a><a href="#/ask-august">Ask August</a></div>
+   <div><h5>Contact</h5><a href="mailto:john@architecturalharmony.com">john@architecturalharmony.com</a><a href="https://www.augustmarlow.com/" target="_blank" rel="noopener">augustmarlow.com</a></div>
+  </div>
+  <div class="big disp">Get it done.</div>
+  <div class="legal"><span>Preview concept, not the live site. Coming in 2027.</span><span>Concept by <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">Michael, Unlikely Technology | michael-unlikelytechnology.web.app</a></span></div>
+ </div>
+</footer>
+<div class="dr" id="dr"><div class="sh" id="drsh"></div><div class="pn" id="drp"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const A='https://www.augustmarlow.com/assets/';
+const M={
+ p:{n:'Model P',back:'Perforated plastic back',img:A+'model_p.png',list:389,dealer:271,bg:'#d8d3c8',blurb:'A breathable perforated plastic back for busy desks and long days. Easy to wipe down, tough in shared spaces.',tag:'Plastic back'},
+ f:{n:'Model F',back:'Fabric back',img:A+'model_f.png',list:429,dealer:299,bg:'#e4ddd0',blurb:'A fabric back that looks softer in the room and still holds up to daily use.',tag:'Fabric back'},
+ m:{n:'Model M',back:'Mesh back',img:A+'model_m.png',list:479,dealer:335,bg:'#cfd8d2',blurb:'A mesh back for people who run warm and sit for a long time.',tag:'Mesh back'}
+};
+const COL=[{k:'lime',n:'Lime',c:'#b5ff00'},{k:'orange',n:'Orange',c:'#f68d4d'},{k:'cyan',n:'Sky',c:'#5cc3d7'},{k:'stone',n:'Stone',c:'#d8d3c8'},{k:'ink',n:'Black',c:'#2a2d28'}];
+const FAB=[{k:'black',n:'Black'},{k:'grey',n:'Graphite'},{k:'navy',n:'Navy'}];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const money=n=>'$'+n.toLocaleString('en-US');
+let Q=[];try{Q=JSON.parse(localStorage.getItem('am_q')||'[]')}catch(e){}
+function saveQ(){try{localStorage.setItem('am_q',JSON.stringify(Q))}catch(e){}}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+function colOf(k){return(COL.find(c=>c.k===k)||COL[0])}
+const BRAND='<a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">Michael, Unlikely Technology | michael-unlikelytechnology.web.app</a>';
+
+/* ---------- pages ---------- */
+function split(t){return t.split('').map((c,i)=>c===' '?' ':`<span class="ch" style="animation-delay:${.15+i*.045}s">${c}</span>`).join('')}
+function cardHTML(k){const m=M[k];return `<a class="card rv" href="#/chair/${k}" style="--c:${m.bg}"><div class="ph"><em>${m.tag}</em><img src="${m.img}" alt="${m.n} task chair"></div><div class="bd"><h3 class="disp">${m.n}</h3><p>${m.blurb}</p><div class="row"><span>${money(m.dealer)} <s>${money(m.list)}</s> <small style="color:var(--mute);font-weight:600">sample</small></span><span class="swa">${COL.slice(0,4).map(c=>`<i style="background:${c.c}"></i>`).join('')}</span></div></div></a>`}
+function home(){return `
+<section class="hero">
+ <div class="w">
+  <div>
+   <h1 class="disp"><span class="ln">${split('GET SHIT')}</span><span class="ln lm">${split('DONE.')}</span></h1>
+   <div class="sub">Go do what you love.</div>
+   <p class="lead">Commercial office seating, sold through dealers, built to order and shipped on a two-week promise. Configure a chair in public. Dealers get their pricing, purchase orders and tracking in one portal.</p>
+   <div class="cta"><a class="btn lime" href="#/configure/p">Build your chair</a><a class="btn line" style="color:#fff" href="#/dealers">Become a dealer</a></div>
+  </div>
+  <div class="stage">
+   <div class="arch"><img src="${M.f.img}" alt="Model F task chair"></div>
+   <div class="tag2027">Coming 2027</div>
+   <div class="badgewrap"><svg class="badge" viewBox="0 0 140 140"><defs><path id="cp" d="M70,70 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs><text><textPath href="#cp">TWO-WEEK DELIVERY · MADE TO ORDER · </textPath></text></svg><img src="${A}august_lion.png" alt=""></div>
+   <img class="lion" src="${A}august_lion.png" alt="August the lion mascot">
+  </div>
+ </div>
+ <div class="heroband"><div class="w">
+  <div class="k"><b>Dealer-only</b><span>Sold through the people who specify</span></div>
+  <div class="k"><b>Made to order</b><span>Your chair, your finishes</span></div>
+  <div class="k"><b>Local assembly</b><span>Planned for launch</span></div>
+  <div class="k"><b>Two weeks</b><span>Our launch goal</span></div>
+ </div></div>
+</section>
+<div class="mq"><div class="tr">${Array(8).fill(`<span>More chair. Less cash.</span><img src="${A}august_lion.png" alt="">`).join('')}</div></div>
+<section class="s"><div class="w">
+ <h2 class="h2 disp rv">Three chairs.<br>One simple choice.</h2>
+ <p class="kick rv">Same frame, three backs. Pick the one that fits the room, then make it yours.</p>
+ <div class="rail">${['p','f','m'].map(cardHTML).join('')}</div>
+</div></section>
+<section class="s dark"><div class="w">
+ <h2 class="h2 disp rv">From click<br>to <span style="color:var(--lime)">delivered.</span></h2>
+ <div class="steps">
+  <div class="spine" id="spine"><div class="fill" id="fill"></div>
+   <div class="st on" data-i="0"><h3>Configure</h3><p>Anyone can build a chair on the public site, see the list price, then save it or share the link.</p></div>
+   <div class="st" data-i="1"><h3>Dealer approves</h3><p>Dealers apply once. After approval they see dealer pricing and can raise purchase orders on Net 30 terms.</p></div>
+   <div class="st" data-i="2"><h3>We check, then build</h3><p>Every order is validated against what can really be built, then approved by a person before it hits the line.</p></div>
+   <div class="st" data-i="3"><h3>Assembled and shipped</h3><p>Made to order, assembled locally, with tracking and invoices waiting in the portal.</p></div>
+  </div>
+  <div class="vis" id="vis">
+   <div class="pane on"><span class="pill g">Public configurator</span><h3 class="disp" style="font-size:34px;margin:16px 0">Pick a model, finish and base</h3><div class="mini"><i style="background:#b5ff00" class="s"></i><i style="background:#f68d4d"></i><i style="background:#5cc3d7"></i><i style="background:#d8d3c8"></i><i style="background:#2a2d28"></i></div><p style="color:#b9b5aa;margin-top:18px">Your build gets a link. Send it to a dealer, a boss or a client.</p></div>
+   <div class="pane"><span class="pill g">Dealer portal</span><h3 class="disp" style="font-size:34px;margin:16px 0">Dealer pricing, purchase orders, Net 30</h3><p style="color:#b9b5aa">Register, get approved, then order for each location with the right price and terms.</p><div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap"><span class="pill">Approval</span><span class="pill">Dealer price</span><span class="pill">PO number</span><span class="pill">Net 30</span></div></div>
+   <div class="pane"><span class="pill g">Order validation</span><h3 class="disp" style="font-size:34px;margin:16px 0">Checked before it is built</h3><p style="color:#b9b5aa">Options, quantities and ship-to details are validated, and a person approves each order.</p><div class="bar" style="--w:92%"><i></i></div><div class="bar" style="--w:68%"><i></i></div><div class="bar" style="--w:80%"><i></i></div></div>
+   <div class="pane"><span class="pill g">Order status</span><h3 class="disp" style="font-size:34px;margin:16px 0">Tracking and invoices in one place</h3><p style="color:#b9b5aa">Status updates move on their own as the order moves through the build.</p><div class="bar" style="--w:100%"><i></i></div><p style="color:var(--lime);font-weight:800">Shipped</p></div>
+  </div>
+ </div>
+</div></section>
+<div class="band">Preview concept by ${BRAND}</div>
+<section class="s"><div class="w two">
+ <div class="rv"><h2 class="h2 disp">Make it<br>yours in<br>ten clicks.</h2><p class="kick">Colour, fabric, arms and base. The price and the spec ticket update as you go, and your build lives at its own link.</p><div style="margin-top:28px"><a class="btn ink" href="#/configure/m">Try the configurator</a></div></div>
+ <div class="rv"><div class="pstage" style="position:relative;--c:#b5ff00;aspect-ratio:1.1;top:0" id="hc"><img id="hci" src="${M.m.img}" alt="Model M chair"></div><div class="sw" style="justify-content:center;margin-top:18px">${COL.map((c,i)=>`<button data-c="${c.c}" aria-label="${c.n}" style="background:${c.c}" class="${i?'':'on'}"></button>`).join('')}</div></div>
+</div></section>
+<section class="s dark" style="padding:80px 0"><div class="w two">
+ <div class="rv"><img src="${A}august_lion.png" alt="August the lion" style="width:260px;border-radius:50%;animation:wob 4s ease-in-out infinite"></div>
+ <div class="rv"><h2 class="h2 disp">Questions?<br>Ask <span style="color:var(--orange)">August.</span></h2><p class="kick" style="color:#b9b5aa">A fast answer to the questions dealers ask first. Not a live AI assistant, just clear answers with a lion attached.</p><div style="margin-top:26px"><a class="btn lime" href="#/ask-august">Ask August</a></div></div>
+</div></section>`}
+
+function chairs(){return `<div class="phead"><div class="w"><h1 class="h2 disp">The chairs</h1><p>Three backs on one frame. Every chair is made to order.</p></div></div>
+<section class="s" style="padding-top:60px"><div class="w"><div class="chips" id="fc"><button class="chip on" data-f="all">All</button><button class="chip" data-f="p">Plastic back</button><button class="chip" data-f="f">Fabric back</button><button class="chip" data-f="m">Mesh back</button></div><div class="rail" id="cl">${['p','f','m'].map(cardHTML).join('')}</div></div></section>`}
+
+function chair(k){const m=M[k]||M.p;k=M[k]?k:'p';return `<div class="w"><div class="pd">
+ <div class="pstage" style="--c:${m.bg}"><img src="${m.img}" alt="${m.n}"></div>
+ <div class="page"><a href="#/chairs" style="font-weight:700;color:var(--mute);text-decoration:none">← All chairs</a>
+  <h1 class="h2 disp" style="margin:16px 0">${m.n}</h1>
+  <p style="font-size:19px;color:#3b3a35">${m.blurb}</p>
+  <div style="margin:26px 0"><div class="price">${money(m.list)}<small>sample list price</small></div><p style="color:var(--mute);font-weight:600;margin-top:6px">Approved dealers see their own pricing in the portal.</p></div>
+  <table class="tbl"><tr><td>Back</td><td>${m.back}</td></tr><tr><td>Frame</td><td>Same on all three models</td></tr><tr><td>Colours and fabrics</td><td>Chosen in the configurator</td></tr><tr><td>Lead time goal</td><td>Two weeks from approved order</td></tr><tr><td>Sold through</td><td>Dealers only</td></tr></table>
+  <p style="color:var(--mute);font-size:13px;margin-top:10px">Spec rows are placeholders until the real catalogue is loaded.</p>
+  <div class="tact" style="margin-top:28px"><a class="btn lime" href="#/configure/${k}">Build this chair</a><a class="btn line" href="#/dealers">Request information</a></div>
+ </div></div></div>`}
+
+let C={m:'p',c:'lime',f:'black',a:'fixed',b:'hard'};
+function configure(k,qs){
+ const p=new URLSearchParams(qs||'');C.m=M[k]?k:'p';C.c=p.get('c')||C.c;C.f=p.get('f')||C.f;C.a=p.get('a')||C.a;C.b=p.get('b')||C.b;
+ return `<div class="phead"><div class="w"><h1 class="h2 disp">Build your chair</h1><p>Choose as you go. The price and the ticket on the right update live.</p></div></div>
+ <div class="w"><div class="cfg">
+  <div class="pstage" id="cs" style="--c:${colOf(C.c).c}"><img id="ci" src="${M[C.m].img}" alt=""></div>
+  <div>
+   <div class="opt"><h4>Model <span id="ml"></span></h4><div class="seg" id="g-m">${Object.keys(M).map(k=>`<button data-v="${k}">${M[k].n}</button>`).join('')}</div></div>
+   <div class="opt"><h4>Finish colour <span id="cl2"></span></h4><div class="sw" id="g-c">${COL.map(c=>`<button data-v="${c.k}" style="background:${c.c}" aria-label="${c.n}"></button>`).join('')}</div></div>
+   <div class="opt"><h4>Seat fabric</h4><div class="seg" id="g-f">${FAB.map(f=>`<button data-v="${f.k}">${f.n}</button>`).join('')}</div></div>
+   <div class="opt"><h4>Arms</h4><div class="seg" id="g-a"><button data-v="fixed">Fixed</button><button data-v="adj">Adjustable (+$24)</button><button data-v="none">No arms (-$18)</button></div></div>
+   <div class="opt"><h4>Casters</h4><div class="seg" id="g-b"><button data-v="hard">Hard floor</button><button data-v="soft">Carpet</button></div></div>
+   <div class="ticket">
+    <div class="tt"><div><div style="font-size:13px;color:#9a968b;font-weight:700">Your build</div><div class="disp" style="font-size:24px" id="tn"></div></div><div class="tp" id="tp"></div></div>
+    <ul id="tl2"></ul>
+    <div class="tact"><button class="btn lime sm" id="addq">Add to quote list</button><button class="btn line sm" style="color:#fff" id="shr">Copy share link</button><button class="btn line sm" style="color:#fff" id="sav">Save build</button></div>
+   </div>
+   <p style="color:var(--mute);font-size:13px;margin-top:12px">Options and prices are samples. The 3D view is planned for launch; this preview shows the finish on the studio colour.</p>
+   <div id="saved" style="margin-top:22px"></div>
+  </div>
+ </div></div>`}
+function cfgPrice(){let p=M[C.m].list;if(C.a==='adj')p+=24;if(C.a==='none')p-=18;return p}
+function cfgUpdate(){
+ const m=M[C.m],col=colOf(C.c);
+ $('#cs').style.setProperty('--c',col.c);$('#ci').src=m.img;
+ $$('#g-m button').forEach(b=>b.classList.toggle('on',b.dataset.v===C.m));
+ $$('#g-c button').forEach(b=>b.classList.toggle('on',b.dataset.v===C.c));
+ $$('#g-f button').forEach(b=>b.classList.toggle('on',b.dataset.v===C.f));
+ $$('#g-a button').forEach(b=>b.classList.toggle('on',b.dataset.v===C.a));
+ $$('#g-b button').forEach(b=>b.classList.toggle('on',b.dataset.v===C.b));
+ $('#ml').textContent=m.back;$('#cl2').textContent=col.n;
+ const A2={fixed:'Fixed',adj:'Adjustable',none:'No arms'}[C.a],B2={hard:'Hard floor',soft:'Carpet'}[C.b],F2=(FAB.find(f=>f.k===C.f)||FAB[0]).n;
+ $('#tn').textContent=m.n;
+ const tp=$('#tp');tp.textContent=money(cfgPrice());tp.animate([{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:300});
+ $('#tl2').innerHTML=`<li>Back<b>${m.back}</b></li><li>Finish<b>${col.n}</b></li><li>Seat<b>${F2}</b></li><li>Arms<b>${A2}</b></li><li>Casters<b>${B2}</b></li><li>Delivery goal<b>Two weeks from approval</b></li>`;
+ const qs=`c=${C.c}&f=${C.f}&a=${C.a}&b=${C.b}`;history.replaceState(null,'',`#/configure/${C.m}?${qs}`);
+}
+function cfgBind(){
+ const map={'g-m':'m','g-c':'c','g-f':'f','g-a':'a','g-b':'b'};
+ Object.keys(map).forEach(id=>$('#'+id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;C[map[id]]=b.dataset.v;cfgUpdate()}));
+ $('#addq').onclick=()=>{addQuote();toast('Added to your quote list')};
+ $('#shr').onclick=()=>{const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Link copied. Send it to anyone.')).catch(()=>{prompt('Copy this link',u)})};
+ $('#sav').onclick=()=>{let s=[];try{s=JSON.parse(localStorage.getItem('am_s')||'[]')}catch(e){}s.unshift({...C,t:Date.now()});s=s.slice(0,4);try{localStorage.setItem('am_s',JSON.stringify(s))}catch(e){}renderSaved();toast('Build saved')};
+ renderSaved();cfgUpdate();
+}
+function renderSaved(){const e=$('#saved');if(!e)return;let s=[];try{s=JSON.parse(localStorage.getItem('am_s')||'[]')}catch(x){}
+ e.innerHTML=s.length?`<h4 style="font-weight:800;margin-bottom:10px">Saved builds</h4>`+s.map((b,i)=>`<a href="#/configure/${b.m}?c=${b.c}&f=${b.f}&a=${b.a}&b=${b.b}" class="qi" style="text-decoration:none;margin-bottom:8px;--c:${colOf(b.c).c}"><img src="${M[b.m].img}" alt=""><span><b>${M[b.m].n}, ${colOf(b.c).n}</b><small>${(FAB.find(f=>f.k===b.f)||FAB[0]).n} seat</small></span><span class="stat">Open</span></a>`).join(''):''}
+function addQuote(){Q.push({...C,price:cfgPrice(),id:Date.now()});saveQ();qUpdate()}
+function qUpdate(){const n=$('#qn');n.textContent=Q.length;n.classList.toggle('on',Q.length>0)}
+function openQ(){
+ const p=$('#drp');
+ p.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><h3 class="disp" style="font-size:28px">Quote list</h3><button class="x" id="dx" aria-label="Close">✕</button></div>`+
+ (Q.length?Q.map(q=>`<div class="qi" style="--c:${colOf(q.c).c}"><img src="${M[q.m].img}" alt=""><span><b>${M[q.m].n}, ${colOf(q.c).n}</b><small>${(FAB.find(f=>f.k===q.f)||FAB[0]).n} seat · ${{fixed:'Fixed arms',adj:'Adjustable arms',none:'No arms'}[q.a]}</small><small>${money(q.price)} list (sample)</small></span><button class="x" data-rm="${q.id}" aria-label="Remove">✕</button></div>`).join('')+`<div class="f" id="qf1"><label>Work email</label><input type="email" id="qe" placeholder="you@company.com"><small>Enter a valid email</small></div><button class="btn lime" id="qs">Send quote request</button><p style="font-size:13px;color:var(--mute)">In the real build this goes to the August Marlow team and shows up as a draft order for dealer follow-up.</p>`:`<div style="text-align:center;padding:50px 10px"><img src="${A}august_lion.png" style="width:120px;margin:0 auto 16px;border-radius:50%" alt=""><p style="font-weight:700">Nothing here yet.</p><p style="color:var(--mute);margin:6px 0 18px">Build a chair and add it to your list.</p><a class="btn ink" href="#/configure/p" id="dgo">Build a chair</a></div>`);
+ $('#dr').classList.add('on');
+ $('#dx').onclick=closeQ;const g=$('#dgo');if(g)g.onclick=closeQ;
+ $$('[data-rm]',p).forEach(b=>b.onclick=()=>{Q=Q.filter(q=>q.id!=b.dataset.rm);saveQ();qUpdate();openQ()});
+ const s=$('#qs');if(s)s.onclick=()=>{const v=$('#qe').value.trim();if(!/^\S+@\S+\.\S+$/.test(v)){$('#qf1').classList.add('err');return}Q=[];saveQ();qUpdate();p.innerHTML=`<button class="x" id="dx" aria-label="Close" style="align-self:flex-end">✕</button><div class="ok" style="display:block"><svg class="tick" viewBox="0 0 84 84" fill="none" stroke="#0e100d" stroke-width="5" stroke-linecap="round"><circle cx="42" cy="42" r="38"/><path d="M26 44l11 11 21-24"/></svg><h3 class="disp" style="font-size:30px">Request sent</h3><p style="color:var(--mute);margin-top:10px">This is a preview, so nothing was actually sent.</p></div>`;$('#dx').onclick=closeQ}
+}
+function closeQ(){$('#dr').classList.remove('on')}
+
+function dealers(){return `<div class="phead"><div class="w"><h1 class="h2 disp">Dealers,<br>this is your side.</h1><p>August Marlow is sold through dealers only. Apply once, get approved, then order with your own pricing and terms.</p></div></div>
+<section class="s" style="padding-top:60px"><div class="w two" style="align-items:start">
+ <div>
+  <h2 class="h2 disp rv" style="font-size:clamp(30px,4.6vw,64px)">What you get</h2>
+  <div class="perks" style="grid-template-columns:1fr">
+   <div class="perk rv"><i>$</i><h3>Dealer pricing</h3><p>Your price shows after approval. List price stays public.</p></div>
+   <div class="perk rv"><i>N</i><h3>Net 30 terms</h3><p>Raise purchase orders and pay on terms once you are set up.</p></div>
+   <div class="perk rv"><i>#</i><h3>Orders and tracking</h3><p>History, status, tracking numbers and invoices in one place.</p></div>
+   <div class="perk rv"><i>2</i><h3>Two-week goal</h3><p>Made to order with a two-week delivery target from approved order.</p></div>
+  </div>
+ </div>
+ <div class="form rv" id="df">
+  <h3 class="disp" style="font-size:28px">Apply to become a dealer</h3>
+  <div class="g2"><div class="f"><label>Your name</label><input id="d1" autocomplete="name"><small>Please add your name</small></div><div class="f"><label>Company</label><input id="d2" autocomplete="organization"><small>Please add your company</small></div></div>
+  <div class="g2"><div class="f"><label>Work email</label><input id="d3" type="email" autocomplete="email"><small>Enter a valid email</small></div><div class="f"><label>State</label><select id="d4"><option value="">Choose</option><option>California</option><option>Arizona</option><option>Nevada</option><option>Oregon</option><option>Washington</option><option>Texas</option><option>Other</option></select><small>Choose a state</small></div></div>
+  <div class="f"><label>How do you sell seating today?</label><textarea id="d5" rows="3" placeholder="For example: contract furniture dealer, office interiors, facilities buyer"></textarea></div>
+  <label class="ck"><input type="checkbox" id="d6"><span>I sell commercial furniture and can provide a reseller or business document when asked.</span></label>
+  <div class="f" id="d6f" style="display:none"><small style="display:block">Please tick this box to apply</small></div>
+  <button class="btn ink" id="dsub">Send application</button>
+ </div>
+ <div class="form" id="dok" style="display:none"><div class="ok" style="display:block"><svg class="tick" viewBox="0 0 84 84" fill="none" stroke="#0e100d" stroke-width="5" stroke-linecap="round"><circle cx="42" cy="42" r="38"/><path d="M26 44l11 11 21-24"/></svg><h3 class="disp" style="font-size:30px">Application received</h3><p style="color:var(--mute);margin:10px 0 20px">Preview only, nothing was sent. In the real build a team member reviews it and approves the account, then dealer pricing switches on.</p><a class="btn lime" href="#/portal">See the dealer portal</a></div></div>
+</div></section>`}
+function dealersBind(){
+ $('#dsub').onclick=()=>{let ok=true;const chk=(id,fn)=>{const e=$('#'+id),f=e.closest('.f');const v=fn(e.value.trim());f.classList.toggle('err',!v);if(!v)ok=false};
+  chk('d1',v=>v.length>1);chk('d2',v=>v.length>1);chk('d3',v=>/^\S+@\S+\.\S+$/.test(v));chk('d4',v=>!!v);
+  $('#d6f').style.display=$('#d6').checked?'none':'block';if(!$('#d6').checked)ok=false;
+  if(ok){$('#df').style.display='none';$('#dok').style.display='grid';window.scrollTo({top:0,behavior:'smooth'})}}}
+
+/* portal */
+let P={in:false,tab:'cat',po:{p:0,f:0,m:0},ord:0};
+function portal(){
+ if(!P.in)return `<div class="phead"><div class="w"><h1 class="h2 disp">Dealer portal</h1><p>Sample login. Real approval and accounts would sit behind Shopify B2B company accounts.</p></div></div><section class="s" style="padding-top:60px"><div class="w"><div class="form login rv in"><h3 class="disp" style="font-size:28px">Dealer sign in</h3><div class="f"><label>Email</label><input value="dealer@sample-office.com" readonly></div><div class="f"><label>Password</label><input type="password" value="sample" readonly></div><button class="btn lime" id="lg">Sign in to the sample</button><p style="font-size:13px;color:var(--mute)">No real account is checked here.</p></div></div></section>`;
+ return `<div class="phead"><div class="w"><h1 class="h2 disp">Welcome back,<br>Sample Office Co.</h1><p>Approved dealer · Net 30 · 2 locations</p></div></div><section class="s" style="padding-top:50px"><div class="w"><div class="ptabs" id="pt">${[['cat','Catalog'],['po','Purchase order'],['ord','Orders'],['inv','Invoices']].map(t=>`<button data-t="${t[0]}" class="${P.tab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div><div id="pb"></div></div></section>`}
+function portalBody(){
+ const b=$('#pb');if(!b)return;const tot=()=>Object.keys(P.po).reduce((s,k)=>s+P.po[k]*M[k].dealer,0),cnt=()=>Object.values(P.po).reduce((a,b)=>a+b,0);
+ if(P.tab==='cat'){b.innerHTML=`<div class="pbox">${Object.keys(M).map(k=>`<div class="trow"><img src="${M[k].img}" alt=""><div><b>${M[k].n}</b><br><span style="color:var(--mute);font-size:14px">${M[k].back}</span></div><div><b>${money(M[k].dealer)}</b> <s style="color:var(--mute)">${money(M[k].list)}</s><br><span class="stat g">Dealer price (sample)</span></div><div class="qty"><button data-d="-1" data-k="${k}" aria-label="Less">−</button><b>${P.po[k]}</b><button data-d="1" data-k="${k}" aria-label="More">+</button></div><div><a class="btn sm line" href="#/configure/${k}">Configure</a></div></div>`).join('')}<div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;flex-wrap:wrap;gap:12px"><b style="font-size:20px">${cnt()} chairs · ${money(tot())}</b><button class="btn ink" id="topo">Review purchase order</button></div></div>`;
+  $$('[data-d]',b).forEach(x=>x.onclick=()=>{const k=x.dataset.k;P.po[k]=Math.max(0,P.po[k]+ +x.dataset.d);portalBody()});$('#topo').onclick=()=>{P.tab='po';portalTabs()}}
+ if(P.tab==='po'){const n=cnt();b.innerHTML=`<div class="pbox">${n?`<h3 class="disp" style="font-size:24px;margin-bottom:12px">Purchase order</h3>${Object.keys(M).filter(k=>P.po[k]).map(k=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--stone)"><span>${P.po[k]} × ${M[k].n}</span><b>${money(P.po[k]*M[k].dealer)}</b></div>`).join('')}<div class="g2" style="margin-top:20px"><div class="f"><label>PO number</label><input id="pon" placeholder="PO-10482"><small>Add your PO number</small></div><div class="f"><label>Ship to</label><select><option>Irvine showroom</option><option>San Diego warehouse</option></select></div></div><div style="margin:14px 0"><span class="stat g">Net 30</span> <span class="stat o">Manual approval before build</span></div><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px"><b style="font-size:22px">Total ${money(tot())}</b><button class="btn lime" id="spo">Submit order</button></div>`:`<p style="padding:30px;text-align:center">Your purchase order is empty. <a href="#" id="bk" style="font-weight:800">Back to catalog</a></p>`}</div>`;
+  const bk=$('#bk');if(bk)bk.onclick=e=>{e.preventDefault();P.tab='cat';portalTabs()};const s=$('#spo');if(s)s.onclick=()=>{const e=$('#pon');if(e.value.trim().length<3){e.closest('.f').classList.add('err');return}P.po={p:0,f:0,m:0};P.ord=1;P.tab='ord';toast('Order submitted for approval (sample)');portalTabs()}}
+ if(P.tab==='ord'){const rows=[{id:'AM-1042',t:'12 × Model F',s:4,v:'Shipped',tr:'Tracking 1Z 000 000 (sample)'},{id:'AM-1038',t:'6 × Model P',s:5,v:'Delivered',tr:'Signed for (sample)'}];if(P.ord)rows.unshift({id:'AM-1051',t:'New order from your PO',s:1,v:'In approval',tr:'A person is checking it'});
+  b.innerHTML=rows.map(o=>`<div class="pbox" style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><b>${o.id} · ${o.t}</b><span class="stat ${o.s>3?'g':'o'}">${o.v}</span></div><div class="tl" data-s="${o.s}"><div class="pg"></div>${['Received','Approved','Building','Shipped','Delivered'].map((l,i)=>`<div class="${i<o.s?'d':''}"><i></i>${l}</div>`).join('')}</div><p style="color:var(--mute);font-size:14px">${o.tr}</p></div>`).join('');
+  requestAnimationFrame(()=>$$('.tl',b).forEach(t=>{t.querySelector('.pg').style.width=(90*(Math.max(0,+t.dataset.s-1)/4))+'%'}))}
+ if(P.tab==='inv'){b.innerHTML=`<div class="pbox">${[['INV-2210','AM-1042','$3,588','Due in 21 days','o'],['INV-2188','AM-1038','$1,626','Paid','g']].map(r=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 0;border-bottom:1px solid var(--stone);flex-wrap:wrap"><span><b>${r[0]}</b><br><small style="color:var(--mute)">For order ${r[1]}</small></span><b>${r[2]}</b><span class="stat ${r[4]}">${r[3]}</span><button class="btn sm line" data-inv>Download (sample)</button></div>`).join('')}<p style="color:var(--mute);font-size:13px;margin-top:12px">Real invoices would come from the accounting system, for example QuickBooks.</p></div>`;$$('[data-inv]',b).forEach(x=>x.onclick=()=>toast('Sample only, no file'))}
+}
+function portalTabs(){$$('#pt button').forEach(x=>x.classList.toggle('on',x.dataset.t===P.tab));portalBody()}
+function portalBind(){const l=$('#lg');if(l)l.onclick=()=>{P.in=true;render()};const t=$('#pt');if(t)t.onclick=e=>{const b=e.target.closest('button');if(!b)return;P.tab=b.dataset.t;portalTabs()};portalBody()}
+
+function delivery(){const ph=[['Day 0','Order approved','A person checks the order against what can be built, then approves it.'],['Days 1 to 2','Parts pulled','Materials and parts are set aside for your exact build.'],['Days 3 to 9','Built to order','Your chair is made with the finishes you picked.'],['Days 10 to 11','Local assembly and check','Planned for launch. Assembled close to the customer and checked.'],['Days 12 to 14','Shipped and tracked','Tracking lands in the portal and a confirmation goes to the dealer.']];
+ return `<div class="phead"><div class="w"><h1 class="h2 disp">Two weeks.<br>That is the goal.</h1><p>Made-to-order does not have to mean waiting around. This is how we plan to get a chair from approved order to your door in fourteen days.</p></div></div>
+ <section class="s dark" style="padding-top:20px"><div class="w"><div class="days" id="days">${Array.from({length:14},(_,i)=>`<i style="--c:${i<1?'#b5ff00':i<3?'#5cc3d7':i<10?'#f68d4d':i<12?'#d8d3c8':'#b5ff00'}">${i+1}</i>`).join('')}</div>${ph.map(p=>`<div class="phase rv"><h3>${p[0]}</h3><div><h4 style="font-size:22px;font-stretch:112%;text-transform:uppercase;font-weight:800;margin-bottom:6px">${p[1]}</h4><p>${p[2]}</p></div></div>`).join('')}<p style="color:#8f8c82;margin-top:26px;font-size:14px">Two-week delivery is the launch goal from the August Marlow site. The day-by-day split above is a draft for discussion.</p></div></section>
+ <div class="band">Preview concept by ${BRAND}</div>`}
+function deliveryBind(){const d=$$('#days i');d.forEach((x,i)=>setTimeout(()=>x.classList.add('on'),200+i*130))}
+
+const QA=[['Who can buy a chair?','August Marlow is sold through dealers. Anyone can use the public configurator, then a dealer places the order.'],['When do chairs ship?','Two weeks from an approved order is our launch goal.'],['Where are chairs assembled?','Local assembly is planned for launch.'],['What are the three models?','Model P has a perforated plastic back, Model F has a fabric back and Model M has a mesh back.'],['When does it all open?','Coming in 2027. Use Request information to be told first.'],['I want to see one first.','Ask your dealer, or request information. We will connect you.']];
+function ask(){return `<div class="phead"><div class="w"><h1 class="h2 disp">Ask August</h1><p>Quick answers to what dealers ask first. August is a lion, not a live AI assistant.</p></div></div><section class="s" style="padding-top:50px"><div class="w"><div class="chat" id="ch"><div class="msg"><img src="${A}august_lion.png" alt=""><p>Hey. I'm August. Pick a question and I'll keep it short.</p></div><div class="qs" id="qs2">${QA.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join('')}</div></div></div></section>`}
+function askBind(){$('#qs2').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=QA[b.dataset.i],c=$('#ch'),qs=$('#qs2');qs.insertAdjacentHTML('beforebegin',`<div class="msg me"><p>${q[0]}</p></div>`);setTimeout(()=>{qs.insertAdjacentHTML('beforebegin',`<div class="msg"><img src="${A}august_lion.png" alt=""><p>${q[1]}</p></div>`);b.remove()},500)}}
+
+function plan(){return `<div class="phead"><div class="w"><h1 class="h2 disp">How we would<br>build it</h1><p>A draft discovery blueprint for the Shopify B2B storefront, configurator and dealer portal. It shows the shape of the work, not final decisions.</p></div></div>
+<section class="s" style="padding-top:60px"><div class="w">
+ <h2 class="disp rv" style="font-size:clamp(26px,3.6vw,48px)">The system on one line</h2>
+ <div class="flow rv"><svg class="ln" preserveAspectRatio="none"><line x1="0" y1="2" x2="100%" y2="2"/></svg>
+  <div class="node"><b>Storefront</b><span>Shopify B2B, public pricing</span></div>
+  <div class="node"><b>Configurator</b><span>Saves and shares builds</span></div>
+  <div class="node"><b>Dealer portal</b><span>Approval, price, PO, Net 30</span></div>
+  <div class="node"><b>Order approval</b><span>Validate, then a person signs off</span></div>
+  <div class="node"><b>Back office</b><span>Accounting, build and stock</span></div>
+ </div>
+ <div class="cols3">
+  <div class="q rv"><h3>Discovery covers</h3><ul><li>Requirements and edge cases for dealers and orders</li><li>Which Shopify plan fits the B2B features</li><li>Configurator approach, including the later 3D view</li><li>Order rules and approval workflow</li></ul></div>
+  <div class="q rv"><h3>Systems we compare</h3><ul><li>Manufacturing and BOM tools</li><li>Inventory and supply-chain options</li><li>Accounting link, for example QuickBooks</li><li>Estimated monthly software costs</li></ul></div>
+  <div class="q rv"><h3>You receive</h3><ul><li>Written architecture and integration roadmap</li><li>Platform comparison</li><li>Cost estimate and risks</li><li>Implementation proposal and timeline</li></ul></div>
+ </div>
+ <div class="honest rv">What Shopify already does: companies with several locations, price lists per company, payment terms and orders that wait for review. These are documented Shopify B2B features. Which plan includes them, and what the manufacturing side needs on top, is what discovery settles.</div>
+</div></section>
+<div class="band">Concept and plan by ${BRAND}</div>`}
+
+/* ---------- router ---------- */
+function setMid(show){const b=$('#band2');b.style.display='none'}
+function render(){
+ const h=location.hash||'#/';const[path,qs]=h.slice(1).split('?');const seg=path.split('/').filter(Boolean);const r=seg[0]||'home';
+ const app=$('#app');let html='',after=null;
+ if(r==='home'){html=home();after=homeBind}
+ else if(r==='chairs'){html=chairs();after=chairsBind}
+ else if(r==='chair'){html=chair(seg[1])}
+ else if(r==='configure'){html=configure(seg[1],qs);after=cfgBind}
+ else if(r==='dealers'){html=dealers();after=dealersBind}
+ else if(r==='portal'){html=portal();after=portalBind}
+ else if(r==='delivery'){html=delivery();after=deliveryBind}
+ else if(r==='ask-august'){html=ask();after=askBind}
+ else if(r==='plan'){html=plan()}
+ else{html=home();after=homeBind}
+ app.innerHTML=`<div class="page">${html}</div>`;
+ $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===r));
+ $('#mnav').classList.remove('on');$('#bg').classList.remove('x');
+ if(!(r==='configure'&&qs))window.scrollTo(0,0);
+ if(after)after();
+ observe();
+}
+function observe(){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+ $$('.rv').forEach(x=>io.observe(x));
+}
+function homeBind(){
+ $$('.sw button').forEach(b=>b.onclick=()=>{$('#hc').style.setProperty('--c',b.dataset.c);$$('.sw button').forEach(x=>x.classList.toggle('on',x===b))});
+ const sts=$$('.st'),panes=$$('.pane'),fill=$('#fill'),spine=$('#spine');
+ function sc(){if(!spine)return;const r=spine.getBoundingClientRect(),vh=innerHeight;let p=(vh*.55-r.top)/r.height;p=Math.max(0,Math.min(1,p));fill.style.height=(p*(r.height-12))+'px';const i=Math.min(3,Math.floor(p*4.0));sts.forEach((s,j)=>s.classList.toggle('on',j<=i));panes.forEach((x,j)=>x.classList.toggle('on',j===i))}
+ window.onscroll=sc;sc();
+}
+function chairsBind(){$('#fc').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('#fc .chip').forEach(x=>x.classList.toggle('on',x===b));$('#cl').innerHTML=(b.dataset.f==='all'?['p','f','m']:[b.dataset.f]).map(cardHTML).join('');observe()}}
+window.addEventListener('hashchange',()=>{window.onscroll=null;render()});
+$('#bg').onclick=()=>{$('#mnav').classList.toggle('on');$('#bg').classList.toggle('x')};
+$('#qb').onclick=openQ;$('#drsh').onclick=closeQ;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeQ()});
+qUpdate();render();
+</script>
+</body>
+</html>
