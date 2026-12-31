@@ -174,8 +174,8 @@ footer a:hover{color:var(--gold2)}
 @media(max-width:1060px){.tl{grid-template-columns:repeat(3,1fr)}.stp{grid-template-columns:repeat(3,1fr);row-gap:24px}.tr button{font-size:10.5px}}
 @media(max-width:900px){
 .nv,.hd>.btn{display:none}.hd{gap:12px;justify-content:space-between}
-.mn2{display:flex;gap:8px;overflow-x:auto;padding:0 20px 12px;scrollbar-width:none}.mn2::-webkit-scrollbar{display:none}
-.mn2 a{flex:none;text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 14px;border-radius:99px;border:1.5px solid var(--line)}
+.mn2{display:flex;gap:6px;padding:0 12px 12px;justify-content:space-between}
+.mn2 a{flex:1 1 auto;text-align:center;text-decoration:none;font-weight:600;font-size:13.5px;padding:8px 6px;border-radius:99px;border:1.5px solid var(--line);white-space:nowrap}
 .mn2 a.on{background:var(--gold);color:#1a1205;border-color:var(--gold)}
 .qb form{grid-template-columns:1fr 1fr}.qb .btn{grid-column:1/-1}
 .split,.two,.rooms,.cg,.pf,.bk{grid-template-columns:1fr}
