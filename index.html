@@ -105,10 +105,36 @@ footer{background:#070807;padding:34px 0;text-align:center;color:var(--mute);fon
  .fonts button{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.ghost{position:absolute;right:-2%;top:50%;transform:translateY(-50%);font-family:'Bebas Neue',sans-serif;font-size:clamp(220px,34vw,520px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(157,179,144,.22);letter-spacing:.02em;pointer-events:none;user-select:none;z-index:0;white-space:nowrap}
+.ln{display:block;overflow:hidden;padding-bottom:.09em;margin-bottom:-.09em}
+.ln>span{display:block;transform:translateY(108%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+.ln:nth-child(1)>span{animation-delay:.1s}.ln:nth-child(2)>span{animation-delay:.28s}
+@keyframes up{to{transform:none}}
+.in1{opacity:0;transform:translateY(16px);animation:fi .9s ease forwards}
+@keyframes fi{to{opacity:1;transform:none}}
+.hero em{font-style:normal;color:var(--sage);position:relative}
+.hero em::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.07em;background:var(--sage);transform:scaleX(0);transform-origin:left;animation:ul 1s .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes ul{to{transform:scaleX(1)}}
+.mq{background:var(--sage);color:#0e0f0e;overflow:hidden;white-space:nowrap;border-top:1px solid #0e0f0e;border-bottom:1px solid #0e0f0e}
+.mq div{display:inline-block;padding:13px 0;font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.08em;animation:mq 28s linear infinite}
+.mq span{margin:0 26px}.mq b{font-weight:400;opacity:.45}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+.sw button{transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .2s}
+.sw button:active{transform:scale(.85)}
+.sw button.rp::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--sage);animation:rp .6s ease-out forwards}
+@keyframes rp{from{transform:scale(.8);opacity:1}to{transform:scale(1.6);opacity:0}}
+.card{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}.card:hover{transform:translateY(-6px);border-color:var(--sage)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.ln>span,.in1,.rv{transform:none!important;opacity:1!important}.hero em::after{transform:none}}
 </style></head><body>
 <div class="band">Concept by <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">Michael, Unlikely Technology</a> &middot; <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">michael-unlikelytechnology.web.app</a></div>
 <nav><div class="wrap"><div class="lg">MTM <i>SPORT</i></div><ul><li><a href="#build">Design</a></li><li><a href="#why">What this shows</a></li><li><a href="#next">Next steps</a></li></ul><a class="btn" style="padding:10px 20px" href="#build">Start designing</a></div></nav>
-<header class="hero"><div class="wrap"><div><h1 class="disp">Design shorts<br>that look like <em>you</em>.</h1><p>A live 3D concept of your custom Muay Thai shorts personaliser. Pick a colour for every panel, add a name, and turn the shorts around with your finger or mouse.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#build">Design a pair</a><a class="btn o" href="#why">What it shows</a></div></div><div class="shorts" id="hero" style="max-width:460px"></div></div></header>
+<header class="hero"><div class="ghost" id="ghost" aria-hidden="true">MTM</div><div class="wrap"><div><h1 class="disp"><span class="ln"><span>Design shorts</span></span><span class="ln"><span>that look like <em>you</em>.</span></span></h1><p class="in1" style="animation-delay:.6s">A live 3D concept of your custom Muay Thai shorts personaliser. Pick a colour for every panel, add a name, and turn the shorts around with your finger or mouse.</p><div class="in1" style="display:flex;gap:12px;flex-wrap:wrap;animation-delay:.8s"><a class="btn" href="#build">Design a pair</a><a class="btn o" href="#why">What it shows</a></div></div><div class="shorts" id="hero" style="max-width:460px"></div></div></header>
+<div class="mq" aria-hidden="true"><div><span>Made to order</span><b>&bull;</b><span>Your colours</span><b>&bull;</b><span>Your name</span><b>&bull;</b><span>Your logo</span><b>&bull;</b><span>Made to order</span><b>&bull;</b><span>Your colours</span><b>&bull;</b><span>Your name</span><b>&bull;</b><span>Your logo</span><b>&bull;</b><span>Made to order</span><b>&bull;</b><span>Your colours</span><b>&bull;</b><span>Your name</span><b>&bull;</b><span>Your logo</span><b>&bull;</b><span>Made to order</span><b>&bull;</b><span>Your colours</span><b>&bull;</b><span>Your name</span><b>&bull;</b><span>Your logo</span><b>&bull;</b><span>Made to order</span><b>&bull;</b><span>Your colours</span><b>&bull;</b><span>Your name</span><b>&bull;</b><span>Your logo</span><b>&bull;</b><span>Made to order</span><b>&bull;</b><span>Your colours</span><b>&bull;</b><span>Your name</span><b>&bull;</b><span>Your logo</span><b>&bull;</b><span>Made to order</span><b>&bull;</b><span>Your colours</span><b>&bull;</b><span>Your name</span><b>&bull;</b><span>Your logo</span><b>&bull;</b><span>Made to order</span><b>&bull;</b><span>Your colours</span><b>&bull;</b><span>Your name</span><b>&bull;</b><span>Your logo</span><b>&bull;</b></div></div>
 <section id="build" style="padding-top:30px"><div class="wrap">
 <div class="cfg"><div class="stage"><div id="stage"></div><div class="hint3" id="h3" style="display:none">Drag to turn the shorts. Pinch or scroll to zoom.</div><div class="tg"><button class="on" data-v="f">Front</button><button data-v="b">Back</button></div></div>
 <div>
@@ -224,4 +250,25 @@ document.getElementById('lgx').onclick=function(){logo=null;logoName='';document
 document.querySelector('.stage .tg').onclick=function(e){var b=e.target.closest('button');if(!b)return;view=b.dataset.v;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});if(I3)I3.snap(view);else render()};
 ui();render();
 })();
-</script></body></html>
+</script>
+<script>
+(function(){
+ var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+ // scroll reveal
+ var els=[].slice.call(document.querySelectorAll('#why .card,#why .sh>h2,#why .sh>p,#next .me>*'));
+ els.forEach(function(e,i){e.classList.add('rv');e.style.transitionDelay=(i%3)*90+'ms'});
+ if('IntersectionObserver' in window&&!rm){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.15});els.forEach(function(e){io.observe(e)})}else els.forEach(function(e){e.classList.add('on')});
+ // ghost parallax
+ var g=document.getElementById('ghost');
+ if(g&&!rm){var tick=false;function pz(){tick=false;var y=window.scrollY;g.style.transform='translateY(calc(-50% + '+(y*.18)+'px))'}window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(pz)}},{passive:true})}
+ // swatch ripple
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#sw button');if(!b)return;b.classList.remove('rp');void b.offsetWidth;b.classList.add('rp')});
+ // price count up
+ function money(t){var m=/£\s*([0-9]+(?:\.[0-9]+)?)/.exec(t);return m?parseFloat(m[1]):null}
+ var last={},busy={};
+ function tween(el,key){if(!el)return;var tgt=money(el.textContent);if(tgt==null)return;var from=last[key];last[key]=tgt;if(from==null||from===tgt||rm)return;var t0=performance.now(),txt=el.textContent;busy[key]=true;(function st(n){var k=Math.min(1,(n-t0)/450),v=Math.round(from+(tgt-from)*(1-Math.pow(1-k,3)));el.textContent=txt.replace(/£\s*[0-9]+(?:\.[0-9]+)?/,'£'+v);if(k<1)requestAnimationFrame(st);else busy[key]=false})(t0)}
+ function obs(id,key){var host=document.getElementById(id);if(!host)return;new MutationObserver(function(){if(busy[key])return;tween(key==='tt'?document.getElementById('tt'):document.getElementById('bp'),key)}).observe(host,{childList:true,characterData:true,subtree:true})}
+ setTimeout(function(){last.tt=money((document.getElementById('tt')||{}).textContent||'');last.bp=money((document.getElementById('bp')||{}).textContent||'');obs('sheet','tt');obs('bp','bp')},500);
+})();
+</script>
+</body></html>
