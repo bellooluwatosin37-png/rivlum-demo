@@ -301,3 +301,6 @@ select{font:500 15px 'Hind',sans-serif;padding:9px 12px;border:1.5px solid var(-
  .pd{grid-template-columns:1fr}.pd .info{position:static}.gal{grid-template-columns:1fr}.gal .th{flex-direction:row;order:2}.gal .th button{width:64px}
 }
 @media(max-width:600px){.ft{grid-template-columns:repeat(2,1fr)}.srr{grid-template-columns:1fr}.hero .chip2{max-width:230px;padding:8px 10px}}
+.shead{padding-left:24px;padding-right:24px}.tk{padding-left:20px;padding-right:20px}
+@media(max-width:480px){.shead{padding-left:16px;padding-right:16px}}
+.srr .st .ph img{opacity:1}
