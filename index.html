@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MM Essentials | TikTok Shop Spain launch kit by Unlikely Technology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#12151b;--paper:#f2f0eb;--card:#fbfaf7;--blue:#2c3fd1;--blue2:#e4e7fb;--mute:#6a6f78;--line:#d8d5cc;--ok:#1f7a4d;--warn:#b4580b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Instrument Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:16px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.02;letter-spacing:-.02em}
+.band{background:var(--ink);color:#e9e6de;text-align:center;font-size:13.5px;padding:9px 14px}
+.band a{color:#fff;font-weight:600}
+.band.mid{background:var(--blue);color:#fff;padding:16px 14px;font-size:15px;margin-top:0}
+nav{position:sticky;top:0;z-index:20;background:rgba(242,240,235,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+nav b{font-family:'Bricolage Grotesque';font-weight:800;font-size:19px;white-space:nowrap}
+nav ul{display:flex;gap:22px;list-style:none;font-size:15px;font-weight:500}
+nav a{text-decoration:none}nav ul a:hover{color:var(--blue)}
+.hero{padding:70px 0 54px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,82px);font-weight:800}
+.hero p.lead{font-size:19px;max-width:520px;margin:20px 0 26px;color:#33383f}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;padding:15px 24px;border-radius:999px;font-weight:600;text-decoration:none;transition:background .2s}
+.btn:hover{background:var(--blue)}
+.btn.o{background:transparent;color:var(--ink);border:2px solid var(--ink)}.btn.o:hover{background:var(--ink);color:#fff}
+.stack{position:relative;height:440px}
+.stack figure{position:absolute;width:56%;aspect-ratio:3/4;background:#e4e1d8;border-radius:16px;overflow:hidden;box-shadow:0 14px 34px rgba(18,21,27,.16)}
+.stack figure img{width:100%;height:100%;object-fit:cover}
+.stack figure:nth-child(1){left:0;top:30px;transform:rotate(-4deg)}
+.stack figure:nth-child(2){right:0;top:0;transform:rotate(3deg)}
+.stack figure:nth-child(3){left:22%;bottom:-6px;width:50%;transform:rotate(-1deg)}
+.tag{position:absolute;z-index:3;background:var(--blue);color:#fff;border-radius:999px;font-size:13px;font-weight:600;padding:8px 14px;left:4px;bottom:14px}
+section.s{padding:64px 0;border-top:1px solid var(--line)}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:28px}
+.sh h2{font-size:clamp(30px,4vw,50px);font-weight:800}
+.sh p{max-width:460px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.li{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:200px 1fr}
+.li .ph{background:#e4e1d8;position:relative}
+.li .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.li .bd{padding:20px 22px}
+.li .n{font-size:12.5px;font-weight:600;color:var(--blue);margin-bottom:4px}
+.li h3{font-size:21px;font-weight:700;line-height:1.1;margin-bottom:6px}
+.li .en{font-size:13.5px;color:var(--mute);margin-bottom:10px}
+.li .pr{font-family:'Bricolage Grotesque';font-weight:700;font-size:22px}
+.li .dsc{font-size:14.5px;margin:10px 0;color:#2b3036}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.sz{font-size:13px;border:1.5px solid var(--ink);border-radius:8px;padding:3px 10px;font-weight:600}
+.sz.x{opacity:.45;text-decoration:line-through;border-color:var(--line)}
+.cp{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.cp button{font-size:13.5px;font-weight:600;border:1.5px solid var(--ink);padding:8px 14px;border-radius:999px;transition:.15s}
+.cp button:hover{background:var(--ink);color:#fff}.cp button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.note{margin-top:20px;padding:16px 20px;background:var(--blue2);border-radius:14px;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.chk{list-style:none}
+.chk li{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--blue);flex:none}
+.chk b{display:block;font-weight:600}.chk span{color:var(--mute);font-size:14.5px}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 14px}.prog i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:14px}
+.tier h3{font-size:20px;margin-bottom:6px}.tier p{font-size:15px;color:#33383f}
+.find{background:var(--card);border-left:5px solid var(--warn);padding:16px 20px;border-radius:0 12px 12px 0;margin-bottom:14px}
+.find b{display:block;margin-bottom:2px}.find p{font-size:15px;color:#33383f}
+.find.g{border-color:var(--ok)}
+.me{background:var(--ink);color:#e9e6de;border-radius:22px;padding:34px 36px}
+.me h2{color:#fff;font-size:clamp(28px,3.4vw,42px);margin-bottom:12px}
+.me p{margin-bottom:12px;max-width:640px}.me a{color:#fff;font-weight:600}
+footer{background:var(--ink);color:#bdb9ae;padding:36px 0;font-size:14px;text-align:center}
+footer a{color:#fff;font-weight:600}
+@media(max-width:900px){
+ .wrap{padding:0 18px}
+ nav ul{display:none}
+ nav .btn{display:none}
+ .hero{padding:34px 0 36px}.hero .wrap{grid-template-columns:1fr;gap:30px}
+ .stack{height:330px}
+ .grid{grid-template-columns:1fr}
+ .li{grid-template-columns:120px 1fr}
+ .li .bd{padding:14px 14px}.li h3{font-size:18px}
+ .two{grid-template-columns:1fr}
+ section.s{padding:44px 0}
+ .me{padding:26px 22px}
+ .band{font-size:12px;padding:8px 12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="band">Launch kit by <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">Michael, Unlikely Technology</a> &middot; <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">michael-unlikelytechnology.web.app</a></div>
+<nav><div class="wrap"><b>MM Essentials &times; TikTok Shop</b><ul><li><a href="#listings">Listings</a></li><li><a href="#checklist">Launch list</a></li><li><a href="#affiliate">Affiliates</a></li><li><a href="#found">What I found</a></li></ul><a class="btn" style="padding:10px 18px;font-size:14px" href="#listings">See listings</a></div></nav>
+<header class="hero"><div class="wrap"><div>
+<h1>Your first 10 TikTok Shop Spain listings, ready to paste.</h1>
+<p class="lead">You said the account is submitted and the job is to sync the catalogue and publish the first products. So I did that first part now, from your live store, in Spanish, with sizes and euro prices.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#listings">Open the listings</a><a class="btn o" href="#found">What I found in your catalogue</a></div></div>
+<div class="stack" id="stack"></div></div></header>
+<section class="s" id="listings"><div class="wrap">
+<div class="sh"><h2>Ten listings for TikTok Shop Spain</h2><p>Each card has the Spanish title and description you can copy. The English line below is only for you. Everything comes from your own product feed.</p></div>
+<div class="grid" id="grid"></div>
+<div class="note"><b>Please check before we publish:</b> the fabric blend and care instructions are not on your product pages, so the Spanish text says "to be confirmed". Spanish shoppers and TikTok both want them. Prices are your feed prices in euros.</div>
+</div></section>
+<div class="band mid">Built for MM Essentials by <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">Michael, Unlikely Technology</a> &middot; <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">michael-unlikelytechnology.web.app</a></div>
+<section class="s" id="checklist"><div class="wrap two"><div>
+<div class="sh" style="margin-bottom:10px"><h2>The launch list, once TikTok approves you</h2></div>
+<p style="color:var(--mute);margin-bottom:14px">These are the steps from your own brief, in the order I would do them. Tick them off.</p>
+<div class="prog"><i id="pg"></i></div><div id="pt" style="font-size:14px;color:var(--mute)"></div></div>
+<ul class="chk" id="chk"></ul></div></section>
+<section class="s" id="affiliate"><div class="wrap two"><div>
+<div class="sh" style="margin-bottom:10px"><h2>A simple way to start with creators</h2></div>
+<p style="color:var(--mute)">This is a starting proposal, not a promise of results. The real percentages should be set against your margin on each set, which only you know.</p></div>
+<div>
+<div class="tier"><h3>1. Open collaboration</h3><p>Any creator can promote your sets and earn a commission on what they sell. This is the base. It costs you nothing until something sells.</p></div>
+<div class="tier"><h3>2. Free samples, picked by hand</h3><p>Send a set to a small number of Spain based creators whose videos already show women training. Pick them yourself, one by one. Fewer, better matches beat a long list.</p></div>
+<div class="tier"><h3>3. A higher rate for the ones who sell</h3><p>When a creator brings real sales, move them to a better commission and a first look at new colours. Pay for results you can see.</p></div></div></div></section>
+<section class="s" id="found"><div class="wrap">
+<div class="sh"><h2>What I found in your catalogue</h2><p>I read your public store the way the TikTok sync will. These are the things that usually cause trouble.</p></div>
+<div class="find"><b>L and XL show as out of stock</b><p>On all 12 products I read in your feed, S and M are in stock and L and XL are not. Your brief says sizes S to XL. If L and XL stay empty, TikTok will show sold out sizes. Restock first, or list S and M only for now.</p></div>
+<div class="find"><b>Colour lives only in the product title</b><p>The variants are sizes only. TikTok wants colour as its own field, so each colour needs a colour value set during the sync.</p></div>
+<div class="find"><b>No category or tags on products</b><p>Every product has an empty type and no tags, so TikTok will not know the category on its own. I would map each one by hand.</p></div>
+<div class="find"><b>One product per colour</b><p>For example the Azure Sculpt set has a separate page for black, blue, mint and pink. That works, but one product with colour options would give you a cleaner TikTok shop and shared reviews.</p></div>
+<div class="find g"><b>Good news</b><p>The photos, prices and sizes are already clean, and you have 163 items to grow into. Your store is also set up in Spanish, which saves time.</p></div>
+<p style="font-size:14px;color:var(--mute);margin-top:6px">Checked on 31 December 2026 from mmessentiels.com. I cannot see your Shopify admin or your TikTok Seller Center, so please tell me if any of this has changed.</p>
+<div class="me" style="margin-top:34px"><h2>Who is doing this, and what I have not done</h2>
+<p>I am Michael from Unlikely Technology. I work on Shopify stores: product pages, catalogue clean up, sync set up and store integrations.</p>
+<p>I have not run a TikTok Shop in Spain or the EU, and I will not tell you I have. What you see on this page is my proof of how I work: real products from your store, set up the way the sync needs them, before you hired anyone.</p>
+<p>My work is here: <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">michael-unlikelytechnology.web.app</a>. If you want, start me on the catalogue and listings only, and judge that first.</p></div>
+</div></section>
+<footer><div class="wrap">Launch kit by <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">Michael, Unlikely Technology</a> &middot; <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">michael-unlikelytechnology.web.app</a><br>Product names, photos and prices are from mmessentiels.com and are used here as a preview only.</div></footer>
+<script>
+(function(){
+var B='https://cdn.shopify.com/s/files/1/1004/0164/3851/files/';
+var P=[
+{n:'LUNA HALTER SPORT SET - GREEN',es:'Conjunto deportivo Luna Halter verde para mujer | Top halter y leggings de cintura alta',en:'Green halter top and high-waisted leggings set',pr:'79,00',a:'luna-halter-sport-set-green-1.jpg?v=1798068516',b:'luna-halter-sport-set-green-2.jpg?v=1798068517',d:'Conjunto de top halter y leggings de cintura alta en color verde. Tejido elástico y ajuste ceñido que acompaña cada movimiento. Ideal para gimnasio, Pilates y para el día a día.'},
+{n:'LUNA HALTER SPORT SET WITH SHORTS - PINK',es:'Conjunto deportivo Luna Halter rosa para mujer | Top halter y shorts sculpt de cintura alta',en:'Pink halter top and high-waisted sculpt shorts set',pr:'69,00',a:'luna-halter-sport-set-with-shorts-pink-1.jpg?v=1798068528',b:'luna-halter-sport-set-with-shorts-pink-2.jpg?v=1798068528',d:'Conjunto de top halter y shorts sculpt de cintura alta en color rosa. Tejido elástico y ajuste ceñido. Pensado para entrenar y para llevar a diario.'},
+{n:'Velocity Sculpt Short Set - Blue',es:'Conjunto Velocity Sculpt azul para mujer | Top de tirantes anchos y shorts sculpt cintura alta',en:'Blue wide-strap top and high-waisted sculpt shorts, contrast piping',pr:'79,00',a:'velocity-sculpt-short-set-blue-1.jpg?v=1798068010',b:'velocity-sculpt-short-set-blue-2.jpg?v=1798068009',d:'Top de tirantes anchos y shorts sculpt de cintura alta a juego, en azul con ribetes en contraste. Ajuste que moldea y elástico cómodo para entrenar.'},
+{n:'Velocity Sculpt Short Set - Black',es:'Conjunto Velocity Sculpt negro para mujer | Top de tirantes anchos y shorts sculpt cintura alta',en:'Black wide-strap top and high-waisted sculpt shorts, contrast piping',pr:'79,00',a:'velocity-sculpt-short-set-black-1.jpg?v=1798068000',b:'velocity-sculpt-short-set-black-2.jpg?v=1798068000',d:'Top de tirantes anchos y shorts sculpt de cintura alta a juego, en negro con ribetes en contraste. Ajuste que moldea y elástico cómodo para entrenar.'},
+{n:'ECLIPSE ACTIVE SET - Violet',es:'Conjunto Eclipse Active violeta para mujer | Top deportivo y leggings de cintura alta',en:'Violet sports-bra style top and high-waisted leggings',pr:'79,00',a:'eclipse-active-set-violet-1.jpg?v=1798067519',b:'eclipse-active-set-violet-2.jpg?v=1798067519',d:'Top estilo sujetador deportivo y leggings de cintura alta a juego, en violeta. Para el gimnasio y para el día a día.'},
+{n:'ECLIPSE ACTIVE SET - Black',es:'Conjunto Eclipse Active negro para mujer | Top deportivo y leggings de cintura alta',en:'Black sports-bra style top and high-waisted leggings',pr:'79,00',a:'eclipse-active-set-black-1.jpg?v=1798067509',b:'eclipse-active-set-black-2.jpg?v=1798067509',d:'Top estilo sujetador deportivo y leggings de cintura alta a juego, en negro. Para el gimnasio y para el día a día.'},
+{n:'AZURE SCULPT SET SHORT - Black',es:'Conjunto Azure Sculpt negro para mujer | Top escote en V y shorts sculpt cintura alta',en:'Black V-neck top with adjustable straps and sculpting shorts',pr:'69,00',a:'azure-sculpt-set-short-black.jpg?v=1798066858',b:'azure-sculpt-set-short-black-2.jpg?v=1798067011',d:'Top deportivo con escote en V y tirantes ajustables, con shorts sculpt de cintura alta a juego, en negro. Se adapta a tu cuerpo y se mueve contigo.'},
+{n:'AZURE SCULPT SET SHORT - Mint Green',es:'Conjunto Azure Sculpt verde menta para mujer | Top escote en V y shorts sculpt cintura alta',en:'Mint green V-neck top with adjustable straps and sculpting shorts',pr:'69,00',a:'azure-sculpt-set-short-mint-green.jpg?v=1798066851',b:'azure-sculpt-set-short-mint-2.jpg?v=1798066998',d:'Top deportivo con escote en V y tirantes ajustables, con shorts sculpt de cintura alta a juego, en verde menta. Se adapta a tu cuerpo y se mueve contigo.'},
+{n:'LUNA HALTER SPORT LEGGINGS - GREEN',es:'Leggings deportivos Luna Halter verde para mujer | Cintura alta, ajuste ceñido',en:'Green high-waisted leggings, close fit',pr:'55,50',a:'luna-halter-sport-leggings-green-1.jpg?v=1798068550',b:'luna-halter-sport-leggings-green-2.jpg?v=1798068550',d:'Leggings de cintura alta en color verde, con tejido elástico y ajuste ceñido. Para gimnasio, Pilates y el día a día.'},
+{n:'LUNA HALTER SPORT SHORTS - PINK',es:'Shorts deportivos Luna Halter rosa para mujer | Cintura alta, efecto sculpt',en:'Pink high-waisted sculpt shorts, close fit',pr:'39,50',a:'luna-halter-sport-shorts-pink-1.jpg?v=1798068558',b:'luna-halter-sport-shorts-pink-2.jpg?v=1798068558',d:'Shorts sculpt de cintura alta en color rosa, con tejido elástico y ajuste ceñido. Para gimnasio, Pilates y el día a día.'}
+];
+var TAIL='\n\nTallas: S, M, L, XL.\nComposición y cuidado: pendiente de confirmar con la marca.';
+function im(f,w){return B+f+'&width='+w}
+var st='';[0,2,6].forEach(function(i){st+='<figure><img src="'+im(P[i].a,500)+'" alt="'+P[i].n+'"></figure>'});
+document.getElementById('stack').innerHTML=st+'<div class="tag">Spanish, S to XL, EUR</div>';
+var g='';
+P.forEach(function(p,i){
+ g+='<article class="li"><div class="ph"><img loading="lazy" src="'+im(p.a,420)+'" alt="'+p.n+'"></div><div class="bd"><div class="n">Listing '+(i+1)+'</div><h3>'+p.es+'</h3><div class="en">'+p.en+'</div><div class="pr">'+p.pr+' &euro;</div><p class="dsc">'+p.d+'</p><div class="row"><span class="sz">S</span><span class="sz">M</span><span class="sz x" title="Out of stock in feed">L</span><span class="sz x" title="Out of stock in feed">XL</span></div><div class="cp"><button data-i="'+i+'" data-k="t">Copy title</button><button data-i="'+i+'" data-k="d">Copy description</button></div></div></article>'});
+document.getElementById('grid').innerHTML=g;
+function copy(t,b){var done=function(){var o=b.textContent;b.textContent='Copied';b.classList.add('ok');setTimeout(function(){b.textContent=o;b.classList.remove('ok')},1400)};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fb(t);done()})}else{fb(t);done()}}
+function fb(t){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
+document.getElementById('grid').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var p=P[+b.dataset.i];copy(b.dataset.k==='t'?p.es:p.d+TAIL,b)});
+var C=[['Bank information','Added in TikTok Shop Seller Center once approval comes.'],['Warehouse and returns address in Spain','Both are needed before products can go live.'],['Customer contact details','The email and WhatsApp customers will use.'],['Connect the Shopify catalogue','Sync the products, then fix colour and category fields by hand.'],['Publish the first 5 to 10 products','Spanish titles and descriptions, sizes, prices in EUR. The ten listings above.'],['Link the TikTok account to the shop','So videos can point straight to products.'],['Set up affiliates','Commission, free sample settings, then creator outreach.'],['Check shipping and 30 day returns','Match what you promise on the shop to what your store says.']];
+var saved={};try{saved=JSON.parse(localStorage.getItem('mme')||'{}')}catch(e){}
+var ul=document.getElementById('chk');
+C.forEach(function(c,i){var li=document.createElement('li');li.innerHTML='<input type="checkbox" id="c'+i+'"'+(saved[i]?' checked':'')+'><label for="c'+i+'"><b>'+c[0]+'</b><span>'+c[1]+'</span></label>';ul.appendChild(li)});
+function upd(){var n=0;C.forEach(function(c,i){if(document.getElementById('c'+i).checked){n++;saved[i]=1}else delete saved[i]});try{localStorage.setItem('mme',JSON.stringify(saved))}catch(e){}
+ document.getElementById('pg').style.width=(n/C.length*100)+'%';document.getElementById('pt').textContent=n+' of '+C.length+' done'}
+ul.addEventListener('change',upd);upd();
+})();
+</script></body></html>
