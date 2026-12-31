@@ -14,4 +14,4 @@ document.getElementById('cnt').textContent=a.length+' sarees. Filters, sort and 
 document.getElementById('pg').innerHTML=a.length?a.map(card).join(''):'<p>No saree fits that filter. Try a higher price.</p>';observe();chips()}
 document.addEventListener('click',function(e){var t=e.target;if(t.dataset&&t.dataset.f){st.f=t.dataset.f;draw()}if(t.dataset&&t.dataset.m!==undefined){st.max=+t.dataset.m;draw()}});
 document.getElementById('ins').onchange=function(){st.ins=this.checked?1:0;draw()};document.getElementById('so').onchange=function(){st.so=this.value;draw()};draw()})();
-</script></body></html>
+</script><script src="fx.js"></script></body></html>

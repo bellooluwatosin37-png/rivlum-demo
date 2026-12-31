@@ -24,4 +24,4 @@ var rate=0;document.getElementById('st').onclick=function(e){var s=e.target.data
 document.getElementById('rf').onsubmit=function(e){e.preventDefault();var m=document.getElementById('rm');if(!rate){m.style.color='#a8203f';m.textContent='Please pick a star rating.';return}m.style.color='#0e5a55';m.textContent='Thank you. In your live store this review would wait for your approval. (Demo only.)'};
 document.getElementById('mid').innerHTML='Concept built by <b>Michael, Unlikely Technology</b> | <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">https://michael-unlikelytechnology.web.app/</a>';
 document.getElementById('more').innerHTML=[ (id+1)%12,(id+2)%12,(id+4)%12,(id+6)%12].map(function(i){return card(P[i])}).join('');observe();})();
-</script></body></html>
+</script><script src="fx.js"></script></body></html>
