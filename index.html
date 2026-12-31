@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Dress Outlet | Store concept by Michael, Unlikely Technology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#171414;--cream:#f7f2ec;--sand:#efe6da;--ox:#6b1a2b;--ox2:#52111f;--gold:#b99a68;--mut:#6f655e;--line:#e2d8cb;--w:1320px}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Jost,system-ui,sans-serif;color:var(--ink);background:var(--cream);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}input,select{font:inherit;color:inherit}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.005em}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 28px}
+.cn{background:var(--ink);color:#e9dfd3;font-size:12.5px;text-align:center;padding:8px 14px;letter-spacing:.02em}.cn a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.ann{background:var(--ox);color:#f6e9e4;font-size:12px;letter-spacing:.08em;text-align:center;padding:8px 14px}
+header{position:sticky;top:0;z-index:60;background:rgba(247,242,236,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+header.sc{box-shadow:0 8px 26px rgba(23,20,20,.08)}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px;gap:14px}
+.logo img{height:44px;width:auto}
+.nv{display:flex;gap:26px;font-size:13px;font-weight:500;letter-spacing:.04em}
+.nv a{position:relative;padding:6px 0;white-space:nowrap}.nv a:after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--ox);transition:width .3s}.nv a:hover:after,.nv a.on:after{width:100%}
+.nv a.sale{color:var(--ox);font-weight:600}
+.rt{justify-self:end;display:flex;gap:18px;align-items:center;font-size:13px;font-weight:500}
+.bagb{position:relative;display:flex;gap:8px;align-items:center}.bagb b{background:var(--ox);color:#fff;border-radius:999px;font-size:11px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+.burger{display:none;width:40px;height:40px;position:relative}.burger i{position:absolute;left:9px;right:9px;height:1.5px;background:var(--ink);top:14px}.burger i+i{top:20px}.burger i+i+i{top:26px}
+.btn{display:inline-block;background:var(--ink);color:#fff;font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:17px 34px;border:1px solid var(--ink);transition:background .3s,color .3s,transform .3s}
+.btn:hover{background:var(--ox);border-color:var(--ox)}
+.btn.ox{background:var(--ox);border-color:var(--ox)}.btn.ox:hover{background:var(--ox2)}
+.btn.o{background:none;color:var(--ink)}.btn.o:hover{background:var(--ink);color:#fff}
+.btn.w{background:#fff;color:var(--ink);border-color:#fff}.btn.w:hover{background:var(--sand);color:var(--ink);border-color:var(--sand)}
+.btn.ow{background:none;color:#fff;border-color:rgba(255,255,255,.7)}.btn.ow:hover{background:#fff;color:var(--ink)}
+.btn.blk{display:block;width:100%;text-align:center}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+/* hero */
+.hero{position:relative;min-height:min(88vh,800px);display:flex;align-items:flex-end;overflow:hidden;background:#2b1511;color:#fff}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,9,8,.82) 0%,rgba(18,9,8,.25) 55%,rgba(18,9,8,.35) 100%);z-index:1}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:90px;padding-bottom:72px}
+.hero h1{font-size:clamp(46px,7.6vw,112px);max-width:12ch;font-weight:500}
+.hero h1 span{display:block;overflow:hidden}.hero h1 span i{display:block;font-style:normal;transform:translateY(105%);animation:up 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1 span:nth-child(2) i{animation-delay:.18s}
+@keyframes up{to{transform:none}}
+.hero p.l{max-width:480px;margin:22px 0 32px;font-size:17px;color:#f0e4dc;opacity:0;animation:fi 1s .7s forwards}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fi 1s .95s forwards}
+@keyframes fi{to{opacity:1}}
+.hero .scroll{position:absolute;right:28px;bottom:34px;z-index:2;font-size:11px;letter-spacing:.24em;text-transform:uppercase;writing-mode:vertical-rl;color:#e9dfd3;display:flex;align-items:center;gap:12px}
+.hero .scroll:after{content:"";width:1px;height:54px;background:#e9dfd3;transform-origin:top;animation:ln 2.2s ease-in-out infinite}
+@keyframes ln{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+section{padding:88px 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:38px;flex-wrap:wrap}
+.sh h2{font-size:clamp(34px,4.4vw,58px);max-width:16ch}.sh p{max-width:420px;color:var(--mut)}
+.lnk{font-size:13px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px}
+/* date checker */
+.dc{background:var(--sand);padding:0}
+.dci{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:64px 0}
+.dc h2{font-size:clamp(32px,3.8vw,50px)}.dc p.s{color:var(--mut);margin-top:12px;max-width:46ch}
+.dform{background:var(--cream);border:1px solid var(--line);padding:26px}
+.dform label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:8px}
+.dform input[type=date]{width:100%;padding:15px 14px;border:1px solid #cdbfae;background:#fff;font-size:16px}
+.dres{margin-top:18px;padding:18px;border-left:3px solid var(--gold);background:#fff;font-size:14.5px;min-height:74px;animation:fi .5s}
+.dres b{display:block;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;margin-bottom:4px}
+.dres.ok{border-color:#2f7a4f}.dres.tight{border-color:#c98a1b}.dres.no{border-color:var(--ox)}
+.dnote{font-size:12px;color:var(--mut);margin-top:12px}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.tile{position:relative;aspect-ratio:3/4.3;overflow:hidden;background:var(--sand);display:block}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.tile:hover img{transform:scale(1.06)}
+.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,9,8,.62),rgba(18,9,8,0) 55%)}
+.tile span{position:absolute;left:16px;bottom:16px;right:12px;z-index:2;color:#fff;font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1.05}
+.tile em{display:block;font-family:Jost,sans-serif;font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.85;margin-top:6px}
+.rv{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s cubic-bezier(.2,.7,.2,1)}.rv.in{clip-path:inset(0 0 0 0)}
+.rv2{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s}.rv2.in{opacity:1;transform:none}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 18px}
+.card{display:block;position:relative}
+.card .im{position:relative;aspect-ratio:3/4.4;overflow:hidden;background:var(--sand)}
+.card .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform 1s cubic-bezier(.2,.7,.2,1)}
+.card .im img+img{opacity:0}.card:hover .im img+img{opacity:1}.card:hover .im img{transform:scale(1.03)}
+.bd{position:absolute;left:10px;top:10px;z-index:2;background:var(--ox);color:#fff;font-size:11px;letter-spacing:.1em;padding:4px 9px;text-transform:uppercase}
+.card h3{font-family:Jost,sans-serif;font-weight:400;font-size:14.5px;line-height:1.4;margin-top:12px;letter-spacing:0}
+.pr{margin-top:4px;font-size:15px}.pr s{color:var(--mut);margin-left:8px;font-size:13.5px}.pr b{font-weight:600}
+.sw{display:flex;gap:5px;margin-top:9px;align-items:center;flex-wrap:wrap}.sw i{width:13px;height:13px;border-radius:50%;border:1px solid rgba(0,0,0,.18);display:block}.sw small{font-size:11.5px;color:var(--mut);margin-left:3px}
+.sz{font-size:12px;color:var(--mut);margin-top:3px}
+/* fit band */
+.fitb{background:var(--ink);color:#f0e8de}
+.fitg{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.fitb h2{font-size:clamp(34px,4.2vw,56px)}.fitb p{color:#cdbfb1;margin-top:14px;max-width:44ch}
+.ff{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ff label{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#b9ab9d;display:block;margin-bottom:7px}
+.ff input{width:100%;padding:14px 12px;border:1px solid #4a423c;background:#211c1b;color:#fff;font-size:16px}
+.fres{grid-column:1/-1;margin-top:8px;padding:18px;background:#211c1b;border-left:3px solid var(--gold);min-height:70px;font-size:14.5px}
+.fres b{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:#fff;margin-right:8px}
+/* policy */
+.pol{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink)}
+.pol div{padding:30px 30px 8px 0}.pol div+div{padding-left:30px;border-left:1px solid var(--line)}
+.pol h3{font-size:30px;margin-bottom:10px}.pol p{color:var(--mut)}
+.pol .n{font-family:'Cormorant Garamond',serif;font-size:56px;line-height:1;color:var(--ox);display:block;margin-bottom:12px}
+/* brand band */
+.bb{background:var(--ox);color:#f6e9e4;padding:46px 0;text-align:center}
+.bb p{font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3vw,38px);line-height:1.2;max-width:26ch;margin:0 auto 14px}
+.bb a.u{text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.bb small{display:block;margin-top:6px;font-size:13px;letter-spacing:.06em;color:#e4c9c4}
+/* reviews */
+.rvw{display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:start}
+.q{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3vw,38px);line-height:1.25}
+.qb{font-size:13px;color:var(--mut);margin-top:16px;letter-spacing:.04em}
+/* footer */
+footer{background:#120e0d;color:#cdbfb1;padding:70px 0 26px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px}
+footer h4{font-family:Jost,sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#fff;margin-bottom:16px;font-weight:500}
+footer a{display:block;margin-bottom:9px;font-size:14px}footer a:hover{color:#fff}
+footer .lg img{height:42px;margin-bottom:16px}
+.fb{margin-top:46px;padding-top:22px;border-top:1px solid #2a2321;font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.fb a{display:inline;text-decoration:underline;text-underline-offset:3px;color:#fff}
+/* shop */
+.ph{padding:54px 0 26px}.ph h1{font-size:clamp(42px,6vw,82px)}.ph p{color:var(--mut);max-width:56ch;margin-top:12px}
+.bc{font-size:12.5px;color:var(--mut);margin-bottom:14px}.bc a:hover{color:var(--ink)}
+.shop{display:grid;grid-template-columns:250px 1fr;gap:44px;padding-bottom:90px;align-items:start}
+.fl{position:sticky;top:96px}
+.fl h4{font-family:Jost,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;margin:0 0 12px}
+.fl .g{padding:0 0 24px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid #cdbfae;padding:7px 12px;font-size:13px;background:none;transition:all .2s}.chip:hover{border-color:var(--ink)}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dot{width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.2);position:relative}.dot.on:after{content:"";position:absolute;inset:-4px;border:1.5px solid var(--ink);border-radius:50%}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:14px;flex-wrap:wrap}
+.bar select{padding:10px 12px;border:1px solid #cdbfae;background:#fff;font-size:14px}
+.fbtn{display:none;border:1px solid var(--ink);padding:10px 18px;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.rg{width:100%;accent-color:var(--ox)}
+.empty{padding:60px 0;text-align:center;color:var(--mut)}
+/* product */
+.pd{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;padding:26px 0 80px;align-items:start}
+.gal{display:grid;grid-template-columns:84px 1fr;gap:14px;position:sticky;top:96px}
+.th{display:flex;flex-direction:column;gap:10px}.th button{aspect-ratio:3/4;overflow:hidden;border:1px solid transparent;opacity:.65;background:var(--sand)}.th button.on{border-color:var(--ink);opacity:1}.th img{width:100%;height:100%;object-fit:cover}
+.mi{position:relative;aspect-ratio:3/4.3;overflow:hidden;background:var(--sand);cursor:zoom-in}
+.mi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s}
+.mi.zm img{transform:scale(1.9);cursor:zoom-out}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;background:rgba(247,242,236,.9);border-radius:50%;z-index:3;font-size:18px;display:grid;place-items:center}.arr.l{left:12px}.arr.r{right:12px}
+.pi .br{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.pi h1{font-size:clamp(34px,3.6vw,50px);margin:8px 0 14px}
+.pp{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:22px}.pp s{font-size:16px;color:var(--mut)}.pp em{font-style:normal;background:var(--ox);color:#fff;font-size:11px;letter-spacing:.1em;padding:3px 8px;text-transform:uppercase;align-self:center}
+.stars{color:var(--gold);letter-spacing:2px;font-size:14px;margin-top:10px}.stars a{color:var(--mut);letter-spacing:0;text-decoration:underline;text-underline-offset:3px;margin-left:8px;font-size:13px}
+.pay{font-size:13.5px;color:var(--mut);margin-top:8px}.pay b{color:#5a31f4;font-weight:600}
+.opt{margin-top:26px}.opt .lb{display:flex;justify-content:space-between;font-size:13px;margin-bottom:11px}.opt .lb span{color:var(--mut)}.opt .lb button{text-decoration:underline;text-underline-offset:3px}
+.cs{display:flex;gap:10px;flex-wrap:wrap}.cs button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(0,0,0,.2);position:relative}.cs button.on:after{content:"";position:absolute;inset:-5px;border:1.5px solid var(--ink);border-radius:50%}
+.ss{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.ss button{border:1px solid #cdbfae;padding:13px 0;font-size:14px;background:none;position:relative;transition:all .2s}.ss button:hover:not(.x){border-color:var(--ink)}.ss button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ss button.x{color:#b8aca0;background:repeating-linear-gradient(135deg,transparent 0 6px,#eadfd2 6px 7px);cursor:not-allowed}
+.ss.shake{animation:sh .45s}.ss.need button:not(.x){border-color:var(--ox)}
+@keyframes sh{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.hint{font-size:13px;margin-top:10px;color:var(--mut);min-height:20px}.hint.bad{color:var(--ox);font-weight:500}
+.mini{margin-top:22px;border:1px solid var(--line);padding:18px;background:#fbf8f4}
+.mini h4{font-family:Jost,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;margin-bottom:10px}
+.mini input[type=date]{padding:11px 12px;border:1px solid #cdbfae;background:#fff;font-size:15px;width:100%;max-width:230px}
+.mini .dres{margin-top:12px;font-size:14px;padding:13px 14px;min-height:0}.mini .dres b{font-size:20px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:22px;border:1px solid var(--line)}
+.trust div{padding:14px 10px;text-align:center;font-size:12.5px;line-height:1.35}.trust div+div{border-left:1px solid var(--line)}.trust b{display:block;font-weight:500;font-size:13px;margin-bottom:2px}
+.ret{margin-top:16px;padding:16px 18px;background:var(--sand);font-size:13.5px}.ret b{font-weight:600}.ret a{text-decoration:underline;text-underline-offset:3px}
+.acc{margin-top:26px;border-top:1px solid var(--line)}
+.acc details{border-bottom:1px solid var(--line)}.acc summary{list-style:none;padding:17px 0;cursor:pointer;display:flex;justify-content:space-between;font-size:13px;letter-spacing:.12em;text-transform:uppercase}.acc summary::-webkit-details-marker{display:none}.acc summary:after{content:"+";font-size:20px;line-height:1}.acc details[open] summary:after{content:"–"}
+.acc .b{padding:0 0 20px;color:var(--mut);font-size:14.5px}.acc .b li{margin:6px 0 0 18px}
+.stk{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--cream);border-top:1px solid var(--line);padding:11px 22px;display:flex;align-items:center;gap:18px;transform:translateY(110%);transition:transform .4s cubic-bezier(.2,.7,.2,1);box-shadow:0 -10px 30px rgba(23,20,20,.08)}
+.stk.show{transform:none}.stk .t{flex:1;min-width:0}.stk .t b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}.stk .t span{font-size:13px;color:var(--mut)}
+.stk .btn{padding:14px 26px;white-space:nowrap}
+/* tables */
+.tb{width:100%;border-collapse:collapse;font-size:15px;max-width:720px}.tb th,.tb td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}.tb th{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--mut)}.tb tr.hl td{background:#f0e1d6}
+.tw{overflow-x:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.prose p{margin:0 0 16px;color:#3b332f;max-width:60ch}.prose h3{font-size:32px;margin:30px 0 10px}
+.fx{border-top:1px solid var(--ink)}
+.fxr{display:grid;grid-template-columns:90px 1fr 1fr;gap:34px;padding:34px 0;border-bottom:1px solid var(--line)}
+.fxr .n{font-family:'Cormorant Garamond',serif;font-size:64px;line-height:.9;color:var(--ox)}
+.fxr h3{font-size:32px;margin-bottom:8px}.fxr .tag{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:6px}
+.fxr p{color:#3b332f;font-size:14.5px}
+.ci{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding-bottom:90px}.ci h3{font-size:32px;margin-bottom:8px}.ci p{margin-bottom:22px;color:#3b332f}.ci a.t{text-decoration:underline;text-underline-offset:3px}
+/* drawers */
+.ov{position:fixed;inset:0;background:rgba(18,9,8,.5);z-index:90;opacity:0;pointer-events:none;transition:opacity .35s}.ov.show{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--cream);z-index:95;transform:translateX(104%);transition:transform .45s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
+.dr.show{transform:none}
+.dr .hh{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}.dr .hh h3{font-size:30px}
+.dr .bd2{flex:1;overflow:auto;padding:22px 24px}
+.dr .ft{padding:20px 24px;border-top:1px solid var(--line)}
+.ci2{display:grid;grid-template-columns:78px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}.ci2 img{width:78px;aspect-ratio:3/4;object-fit:cover}.ci2 small{display:block;color:var(--mut);font-size:12.5px}.ci2 button.rm{font-size:12px;color:var(--mut);text-decoration:underline;margin-top:6px}
+.qty{display:inline-flex;border:1px solid #cdbfae;margin-top:8px}.qty button{width:28px;height:28px}.qty span{width:30px;text-align:center;line-height:28px;font-size:13px}
+.mnav{position:fixed;top:0;left:0;bottom:0;width:min(340px,88%);background:var(--cream);z-index:95;transform:translateX(-104%);transition:transform .45s cubic-bezier(.2,.7,.2,1);padding:22px 26px;overflow:auto}
+.mnav.show{transform:none}.mnav a{display:block;padding:15px 0;border-bottom:1px solid var(--line);font-family:'Cormorant Garamond',serif;font-size:28px}
+.fdr{position:fixed;left:0;right:0;bottom:0;z-index:95;background:var(--cream);transform:translateY(104%);transition:transform .45s cubic-bezier(.2,.7,.2,1);max-height:86vh;overflow:auto;padding:22px 24px 26px}.fdr.show{transform:none}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);background:var(--ink);color:#fff;padding:13px 22px;font-size:14px;z-index:120;opacity:0;transition:all .4s;pointer-events:none;max-width:92%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+.xx{width:38px;height:38px;font-size:24px;line-height:1}
+.sr{position:absolute;left:-9999px}
+@media(max-width:1100px){.tiles{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(3,1fr)}.shop{grid-template-columns:210px 1fr;gap:30px}.fg{grid-template-columns:1fr 1fr}.nv{gap:18px}}
+@media(max-width:900px){
+.wrap{padding:0 20px}section{padding:62px 0}
+.nv{display:none}.burger{display:block}.hd{grid-template-columns:auto 1fr auto;height:64px}.logo{justify-self:center}.logo img{height:36px}.rt .tx{display:none}
+.hero{min-height:84vh}.hero .scroll{display:none}.hero .wrap{padding-bottom:48px}
+.dci{grid-template-columns:1fr;gap:26px;padding:48px 0}.fitg{grid-template-columns:1fr;gap:30px}.pol{grid-template-columns:1fr}.pol div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}.pol div{padding:26px 0 10px}
+.rvw,.two,.ci{grid-template-columns:1fr;gap:34px}
+.shop{grid-template-columns:1fr}.fl{display:none}.fbtn{display:block}
+.pd{grid-template-columns:1fr;gap:28px}.gal{position:static;grid-template-columns:1fr}.th{flex-direction:row;order:2;overflow-x:auto}.th button{width:64px;flex:none}
+.fxr{grid-template-columns:1fr;gap:12px}.fxr .n{font-size:48px}
+.stk{padding:11px 16px}
+}
+@media(max-width:600px){
+.tiles{grid-template-columns:repeat(2,1fr);gap:10px}.tile span{font-size:21px;left:12px;bottom:12px}
+.grid{grid-template-columns:repeat(2,1fr);gap:26px 12px}.card h3{font-size:13.5px}
+.fg{grid-template-columns:1fr}.ff{grid-template-columns:1fr 1fr 1fr;gap:8px}
+.ss{grid-template-columns:repeat(4,1fr)}.trust{grid-template-columns:1fr}.trust div+div{border-left:0;border-top:1px solid var(--line)}
+.hero h1{font-size:clamp(44px,13.6vw,70px)}.btn{padding:15px 24px}
+.stk .t span{display:none}.stk .btn{padding:14px 20px;font-size:12px}
+.ph{padding:36px 0 18px}
+}
+@media(max-width:360px){.wrap{padding:0 16px}.btn{letter-spacing:.1em;padding:14px 18px}.ss{grid-template-columns:repeat(3,1fr)}.ff input{padding:12px 8px}.hero .cta .btn{width:100%;text-align:center}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.hero h1 span i{transform:none}.hero p.l,.hero .cta{opacity:1}.rv{clip-path:none}.rv2{opacity:1;transform:none}}
+</style></head><body>
+<div class="cn">Store concept by <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">Michael, Unlikely Technology</a> &middot; <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">michael-unlikelytechnology.web.app</a></div>
+<div class="ann">FREE SHIPPING &nbsp;&middot;&nbsp; CURBSIDE PICKUP IN LOS ANGELES &nbsp;&middot;&nbsp; PRICE MATCH</div>
+<header id="hdr"><div class="wrap hd">
+<div><button class="burger" id="bg" aria-label="Menu"><i></i><i></i><i></i></button><nav class="nv" id="nv"><a href="#/shop/formal">Formal</a><a href="#/shop/prom">Prom</a><a href="#/shop/cocktail">Cocktail</a><a href="#/shop/plus">Plus size</a><a href="#/shop/mob">Mother of the bride</a><a href="#/shop/guest">Wedding guest</a><a href="#/fit">Fit guide</a></nav></div>
+<a class="logo" href="#/"><img src="https://www.thedressoutlet.com/cdn/shop/files/tdologo.webp?v=1755578942&width=260" alt="The Dress Outlet"></a>
+<div class="rt"><a href="tel:+12136421003" class="tx" style="white-space:nowrap">(213) 642-1003</a><button class="bagb" id="bagb" aria-label="Open bag"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="bagn">0</b></button></div>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap"><div class="fg">
+<div class="lg"><img src="https://www.thedressoutlet.com/cdn/shop/files/TDOLOGOWHITE-2.png?v=1736845394&width=260" alt="The Dress Outlet"><p style="max-width:34ch;font-size:14px">Formal, prom, cocktail and mother of the bride dresses, with the answers up front.</p></div>
+<div><h4>Shop</h4><a href="#/shop/prom">Prom</a><a href="#/shop/formal">Formal</a><a href="#/shop/cocktail">Cocktail</a><a href="#/shop/plus">Plus size</a><a href="#/shop/mob">Mother of the bride</a><a href="#/shop/guest">Wedding guest</a></div>
+<div><h4>Help</h4><a href="#/fit">Fit guide</a><a href="#/returns">Returns and exchanges</a><a href="#/contact">Contact</a><a href="#/fixes">What this concept changes</a></div>
+<div><h4>Contact</h4><a href="tel:+12136421003">(213) 642-1003, call or text</a><a href="mailto:info@thedressoutlet.com">info@thedressoutlet.com</a><p style="font-size:14px">1220 Maple Ave, Suite 1205<br>Los Angeles, CA 90015</p></div>
+</div><div class="fb"><span>Concept by <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">Michael, Unlikely Technology</a> &middot; <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">michael-unlikelytechnology.web.app</a></span><span>Product photos, names, size chart and policy wording come from thedressoutlet.com and are used for this concept only. Prices are rounded US dollar conversions.</span></div></div></footer>
+<div class="ov" id="ov"></div>
+<aside class="dr" id="cart" aria-label="Bag"><div class="hh"><h3>Your bag</h3><button class="xx" data-close aria-label="Close">&times;</button></div><div class="bd2" id="cb"></div><div class="ft" id="cf"></div></aside>
+<aside class="mnav" id="mn"><div style="display:flex;justify-content:space-between;margin-bottom:14px"><img src="https://www.thedressoutlet.com/cdn/shop/files/tdologo.webp?v=1755578942&width=260" style="height:34px" alt=""><button class="xx" data-close>&times;</button></div>
+<a href="#/shop/formal">Formal</a><a href="#/shop/prom">Prom</a><a href="#/shop/cocktail">Cocktail</a><a href="#/shop/plus">Plus size</a><a href="#/shop/mob">Mother of the bride</a><a href="#/shop/guest">Wedding guest</a><a href="#/fit">Fit guide</a><a href="#/returns">Returns</a><a href="#/contact">Contact</a>
+<p style="margin-top:24px;font-size:13.5px">Concept by <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener" style="display:inline;border:0;font:inherit;text-decoration:underline"><b>Michael, Unlikely Technology</b></a></p></aside>
+<aside class="fdr" id="fdr"></aside>
+<div class="stk" id="stk"></div>
+<div class="toast" id="toast"></div>
+<script>
+var BASE='https://cdn.shopify.com/s/files/1/1109/3312/files/';
+function im(n,w){return BASE+n+'&width='+(w||700)}
+var HEX={'Black':'#1a1a1a','Navy':'#1f2a4d','Hot Pink':'#e2338a','Red':'#b3142b','Teal':'#157a7a','Rose':'#d99aa6','Baby Blue':'#a9c8e8','Blue':'#2c5db0','Mauve':'#b58aa0','Blush':'#eac3c3','Periwinkle':'#8e9ae0','Lilac':'#bfa6d8','Yellow':'#e8cf5a','Green':'#1f6b46','Burgundy':'#6b1a2b','Magenta':'#b0207a','Black/White':'linear-gradient(135deg,#1a1a1a 50%,#fff 50%)','Light Blue':'#aed0ea','Gold':'#c4a24d','Platinum':'#cfcfd3','Emerald':'#0f6b4a','Rose Gold':'#c99a8b','Eggplant':'#4a2340','Royal':'#2d4fb4','Royal Blue':'#2d4fb4','Charcoal':'#3b3d42','Silver':'#c0c2c8','Sienna':'#a65a3a','Dusty Blue':'#8da6bd','Fuchsia':'#c4217d','Coffee':'#6a4a3a','Steel Blue':'#5b86a5','Ivory':'#f3ecde','Cranberry':'#8a1c3b','Dark Gold':'#a88a3a','Emerald Green':'#0f6b4a','Sage':'#9bb09a','Smoky Blue':'#6f8aa0','Paris Blue':'#3b6fb0','Mauve Rose':'#b9808f','Champagne':'#dcc7a1','Lavender':'#c3b3e0','Snow White':'#f6f4f0','Mint':'#b6dcc6'};
+function hx(c){return HEX[c]||'#999'}
+var S2=[0,2,4,6,8,10,12,14,16,18],LET=['XS','S','M','L','XL','2XL','3XL','4XL','5XL','6XL'];
+function rg(a,b){var r=[];for(var i=a;i<=b;i+=2)r.push(i);return r}
+var P=[
+{h:'sweetheart-neckline-corset-high-slit-prom-dress',t:'Sweetheart Neckline Corset High Slit Prom Dress',c:['prom','formal','guest'],u:91,w:201,i:['1511_RED_1.png?v=1783169416','1511_RED_4.png?v=1784729352','1511_plus.png?v=1793013755'],cl:['Black','Navy','Hot Pink','Red','Teal','Rose','Baby Blue','Blue'],s:rg(2,18),hero:1},
+{h:'sequin-floral-lace-bodice-long-formal-dress',t:'Sequin Floral Lace Bodice Long Formal Dress',c:['formal'],u:141,w:282,i:['1518_BLACK_1.png?v=1789742395','1518_BLACK_2.png?v=1789742395','1518_BLACK_3.png?v=1789742395'],cl:['Black','Mauve'],s:rg(2,14)},
+{h:'beaded-mermaid-formal-evening-gown',t:'Beaded Mermaid Formal Evening Gown',c:['formal','prom'],u:172,w:378,i:['1458_BLUSH_1.png?v=1786427645','1458_PERIWINKLE_1.png?v=1784895001','1458_PERIWINKLE_2.png?v=1784895001'],cl:['Blush','Periwinkle','Mauve','Lilac','Yellow'],s:rg(2,18)},
+{h:'long-one-shoulder-formal-ruffle-crepe-evening-dress',t:'Long One Shoulder Formal Ruffle Crepe Evening Dress',c:['formal','guest'],u:202,w:403,i:['1536_GREEN_1.png?v=1787249036','2_5b4fbf1f-c51f-4253-8179-cbe795df971e.jpg?v=1782158216','1_d451ade2-8ba7-4d92-9c97-1471bc0c17aa.jpg?v=1782158216'],cl:['Green','Navy','Black','Burgundy','Black/White','Magenta'],s:rg(8,18)},
+{h:'prom-fully-beaded-corset-formal-dress',t:'Prom Fully Beaded Corset Formal Dress',c:['prom','formal'],u:182,w:363,i:['1640_LIGHTBLUE_1.png?v=1788531384','1640_LIGHTBLUE_2.png?v=1788531383','1640_LIGHTBLUE_3.png?v=1788531383'],cl:['Light Blue','Gold'],s:rg(6,16)},
+{h:'fitted-corset-long-formal-prom-dress',t:'Fitted Corset Long Formal Prom Dress',c:['prom'],u:142,w:376,i:['1_81521e72-8f0c-464a-a372-be4c8a73dcb9.jpg?v=1776703572','2_e383c012-f541-4e90-a117-a74e27bbbebe.jpg?v=1776703572','DD1238-Red-sequin-spaghetti-strap-mermaid-formal-dress-Sophia-Italian-Street.jpg?v=1776704625'],cl:['Black','Red','Gold','Emerald','Platinum','Lilac','Navy','Rose Gold'],s:rg(0,18)},
+{h:'sparkling-long-formal-ball-gown',t:'Sparkling Spaghetti Strap Long Formal Ball Gown',c:['prom','plus'],u:121,w:266,i:['DD1230-black-spaghetti-strap-layered-tulle-ball-gown.jpg?v=1762620292','DD1230-black-spaghetti-strap-layered-tulle-ball-gown-2.jpg?v=1762620303','DD1230-black-spaghetti-strap-layered-tulle-ball-gown-3.jpg?v=1762620314'],cl:['Black','Mauve','Charcoal','Navy','Periwinkle'],s:rg(4,26)},
+{h:'dylan-davids-fitted-off-shoulder-sequin-prom-formal-dress',t:'Fitted Off Shoulder Sequin Prom Formal Dress',c:['prom','plus','formal'],u:141,w:333,i:['3_1_306ae841-f399-43b0-aae7-971e93b085d0.jpg?v=1776274740','4_1_03bcd34f-a8d2-4042-9939-f3440b9096e0.jpg?v=1776274740','2_1_7bf69554-202f-42df-b286-e067664ed3f3.jpg?v=1776274740'],cl:['Charcoal','Dark Gold','Black','Mauve','Cranberry','Emerald Green','Navy','Rose Gold'],s:LET.slice(),letters:1},
+{h:'long-formal-ball-gown-with-statement-bow',t:'Sleeveless Eggplant Formal Ball Gown with Statement Bow',c:['formal','plus'],u:101,w:177,i:['Eggplant.png?v=1777051715','1376_plus.png?v=1793097094','1376.png?v=1793097243'],cl:['Eggplant','Emerald Green','Burgundy','Navy','Red'],s:rg(6,26)},
+{h:'sculpted-shoulder-formal-evening-dress',t:'Sculpted Shoulder Formal Evening Dress',c:['formal','guest'],u:132,w:311,i:['Navy_front.jpg?v=1785892854','Navy_back1.jpg?v=1785892886','Navy_side.jpg?v=1785892903'],cl:['Navy','Black','Royal','Fuchsia'],s:rg(8,22)},
+{h:'long-off-shoulder-formal-couture-evening-dress',t:'Long Off Shoulder Sleeve Formal Couture Evening Dress',c:['formal','plus','mob'],u:172,w:355,i:['1_2_4e0721ab-628b-4d00-ae50-68a4959884c2.jpg?v=1776705781','4_a6b746ba-ae60-4603-839c-b6cad646912f.jpg?v=1776705820','1517.png?v=1793010972'],cl:['Fuchsia','Green','Coffee','Mauve','Red','Periwinkle','Steel Blue','Burgundy'],s:rg(4,22)},
+{h:'beaded-bodice-long-formal-a-line-evening-dress',t:'Beaded Bodice Long Formal A Line Evening Dress',c:['plus','mob','formal'],u:192,w:284,i:['1_ed7f77ca-106f-4a6c-9841-b07f029e40b6.png?v=1775836205','1432_plus.png?v=1793080615','1432.png?v=1793080706'],cl:['Periwinkle','Navy'],s:['M','L','XL','2XL','3XL','4XL','5XL'],letters:1},
+{h:'dylan-davids-midi-lace-formal-black-cocktail-dress',t:'Elegant Short Sleeve Midi Lace Formal Cocktail Dress',c:['cocktail','guest','plus'],u:91,w:177,i:['11_94f6509c-7689-4c9b-92f8-cd431a7c3200.png?v=1793084240','55.png?v=1793084121','33.png?v=1793084181'],cl:['Black','Ivory'],s:['XS','S','M','L','XL','2XL','3XL','4XL','5XL'],letters:1},
+{h:'floral-print-midi-sheath-cocktail-dress',t:'Floral Print Midi Sheath Cocktail Dress',c:['cocktail','mob','guest'],u:141,w:244,i:['1594_GREEN_1.png?v=1785060429','1594_SIENNA_1.png?v=1787147337','1594_plus.png?v=1796198172'],cl:['Green','Sienna'],s:rg(6,18)},
+{h:'lace-illusion-top-a-line-short-dress-with-beaded-waist',t:'Lace Illusion Top A Line Short Cocktail Dress',c:['cocktail'],u:115,w:234,i:['lace-illusion-top-a-line-short-dress-cocktail-1.jpg?v=1743046711','GS2375-mauve.jpg?v=1743046711','GS2375-mauve1.jpg?v=1743046711'],cl:['Snow White','Burgundy','Sage','Mint','Silver','Navy','Black','Mauve'],s:['XS','S','M','L','XL','2XL','3XL'],letters:1},
+{h:'long-sleeve-formal-dress-evening-gown-1',t:'Long Sleeve Formal Dress Evening Gown',c:['mob','plus','formal','guest'],u:151,w:282,i:['1679_NAVY_1.png?v=1781173000','1679_MAUVE_1.png?v=1781173000','1679_MAUVE_2.png?v=1781173000'],cl:['Navy','Mauve'],s:['M','L','XL','2XL','3XL','4XL'],letters:1},
+{h:'two-tone-formal-long-sleeve-midi-dress',t:'Two Tone Formal Long Sleeve Midi Dress',c:['cocktail','mob','guest'],u:151,w:284,i:['1641_BLACKWHITE_1.png?v=1785501633','1641_BLACKWHITE_2.png?v=1785501632','1641_BLACKWHITE_3.png?v=1785501632'],cl:['Black/White'],s:rg(8,18)},
+{h:'metallic-long-formal-a-line-corset-prom-dress',t:'Metallic Long Formal A Line Corset Prom Dress',c:['prom','guest'],u:161,w:325,i:['1411_Navy_2.jpg?v=1773570378','1_14.png?v=1791044560','3_13.png?v=1791044561'],cl:['Navy','Burgundy'],s:rg(0,12)},
+{h:'long-fitted-ruching-formal-prom-dress',t:'Long Fitted Ruching Formal Prom Dress',c:['prom','guest'],u:102,w:223,i:['1546_BLACK_1.jpg?v=1776546196','1546_BLACK_2.jpg?v=1776546196','1546_BLACK_3.jpg?v=1776546196'],cl:['Black','Emerald Green'],s:rg(0,8)},
+{h:'pleated-bodice-one-shoulder-formal-long-evening-dress',t:'Pleated Bodice One Shoulder Formal Long Evening Dress',c:['formal','guest'],u:203,w:406,i:['1539_BLACK_1.jpg?v=1775745995','1539_NAVY_1.png?v=1791892637','1539_NAVY_2.png?v=1791892636'],cl:['Black','Navy'],s:rg(6,18)},
+{h:'cinderella-divine-cd337-a-line-prom-long-dress',t:'Formal A-Line Prom Long Dress by LaDivine CD337',c:['prom','guest'],u:151,w:303,i:['cd337_sage_1.jpg?v=1769572116','cd337_mauve_2.jpg?v=1769572116','cd337_black_1.jpg?v=1769572116'],cl:['Sage','Black','Red','Smoky Blue','Navy','Champagne','Light Blue','Lavender'],s:rg(2,16)},
+{h:'long-formal-mother-of-the-bride-lace-chiffon-gown',t:'Long Formal Mother of the Bride Lace Chiffon Gown',c:['mob','plus'],u:161,w:305,i:['1629_DUSTYBLUE_1.png?v=1784382361','44.png?v=1794378068','22_450fe4ca-796b-42fb-ab88-657f84ee2617.png?v=1794378065'],cl:['Dusty Blue'],s:['M','L','XL','2XL','3XL'],letters:1}
+];
+var HEROIMG={'Black':'FRONT_bfaed9e5-1419-490a-8518-0620fe682e87.png?v=1796644665','Navy':'1511_NAVY_1.png?v=1788442681','Hot Pink':'1511_HOTPINK_1.png?v=1785250119','Red':'1511_RED_1.png?v=1783169416','Teal':'1511_TEAL_1.png?v=1784729642','Rose':'1511_ROSE_1.png?v=1785250160','Baby Blue':'1511_BABYBLUE_1.png?v=1783169416','Blue':'1511_BABYBLUE_4.png?v=1784729352'};
+var HEROIMGS={'Black':['FRONT_bfaed9e5-1419-490a-8518-0620fe682e87.png?v=1796644665','BACK_1.png?v=1796644665'],'Navy':['1511_NAVY_1.png?v=1788442681','1511_NAVY_2.png?v=1788442681','1511_NAVY_3.png?v=1788442681'],'Hot Pink':['1511_HOTPINK_1.png?v=1785250119','1511_HOTPINK_2.png?v=1785250160','1511_HOTPINK_3.png?v=1785250160'],'Red':['1511_RED_1.png?v=1783169416','1511_RED_4.png?v=1784729352','1511_RED_2.png?v=1783169416','1511_RED_3.png?v=1783169417'],'Teal':['1511_TEAL_1.png?v=1784729642'],'Rose':['1511_ROSE_1.png?v=1785250160','1511_ROSE_2.png?v=1785250160','1511_ROSE_3.png?v=1785250160'],'Baby Blue':['1511_BABYBLUE_1.png?v=1783169416','1511_BABYBLUE_4.png?v=1784729352','1511_BABYBLUE_3.png?v=1783169417'],'Blue':['1511_BABYBLUE_4.png?v=1784729352']};
+var HEROAV={'Black':[2,4,6,8,10,12,14,16,18],'Navy':[6,8,12,14,16],'Hot Pink':[6,8,10,12,14,16],'Red':[4,6,8,12,14,16],'Teal':[6,8,12,14,16],'Rose':[6,8,10,12,14,16],'Baby Blue':[4,10,12,14,16],'Blue':[]};
+var CHART=[[0,30.5,22.5,34.5],[2,32,24,36],[4,33,25,37],[6,34,26,38],[8,36,28,40],[10,38,30,42],[12,40,32,44],[14,43,35,47],[16,46,38,50],[18,48,40,52],[20,50,42,54],[22,52,44,56],[24,54,46,58]];
+var LMAP={'XS':[0,2],'S':[4,6],'M':[8,10],'L':[12,14],'XL':[16],'2XL':[18,20],'3XL':[22],'4XL':[24],'5XL':[26],'6XL':[28]};
+var CATS={prom:'Prom',formal:'Formal',cocktail:'Cocktail',plus:'Plus size',mob:'Mother of the bride',guest:'Wedding guest'};
+var CATDESC={prom:'Corsets, mermaids and ball gowns for prom night.',formal:'Gowns for galas, black tie and every formal invitation.',cocktail:'Midi and short dresses for dinners, parties and graduations.',plus:'Dresses available in extended sizes, with the size chart one tap away.',mob:'Elegant long and midi dresses with sleeves, lace and chiffon.',guest:'Dresses that are right for the wedding guest list.'};
+function money(n){return '$'+n.toLocaleString('en-US')}
+function find(h){for(var i=0;i<P.length;i++)if(P[i].h===h)return P[i]}
+function sizeOk(p,sz){if(sz==null)return true;return p.s.some(function(x){if(typeof x==='number')return x===sz;return (LMAP[x]||[]).indexOf(sz)>-1})}
+/* ---------- date helpers ---------- */
+function addBD(d,n){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());var k=0,dir=n<0?-1:1;n=Math.abs(n);while(k<n){x.setDate(x.getDate()+dir);var w=x.getDay();if(w!==0&&w!==6)k++}return x}
+function fmt(d){return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}
+function today(){var t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dateVerdict(val){
+ if(!val)return '<div class="dres"><b>When is your event?</b>Pick the date and we will tell you if standard shipping makes it in time.</div>';
+ var p=val.split('-'),ev=new Date(+p[0],+p[1]-1,+p[2]),t=today();
+ var fast=addBD(t,4),slow=addBD(t,10);
+ var lastOrder=addBD(new Date(ev.getFullYear(),ev.getMonth(),ev.getDate()-3),-10);
+ var range='If you order today, it ships within 48 to 72 hours and standard ground then takes 2 to 7 business days: expected between <b style="display:inline;font:inherit;font-weight:600">'+fmt(fast)+'</b> and <b style="display:inline;font:inherit;font-weight:600">'+fmt(slow)+'</b>.';
+ if(ev<=t)return '<div class="dres no"><b>That date has passed.</b>Pick a date in the future.</div>';
+ var slowPlus1=new Date(slow.getFullYear(),slow.getMonth(),slow.getDate()+1);
+ if(ev>=slowPlus1)return '<div class="dres ok"><b>You are in good time.</b>'+range+' Even the slow end lands before your event. Order by '+fmt(lastOrder)+' to keep a 3 day cushion.</div>';
+ if(ev>=fast)return '<div class="dres tight"><b>This is tight.</b>'+range+' It may arrive after your event on the slow end. Call (213) 642-1003 and ask about faster options or curbside pickup in Los Angeles.</div>';
+ return '<div class="dres no"><b>Too soon for standard shipping.</b>'+range+' Call (213) 642-1003 and ask about curbside pickup in Los Angeles.</div>';
+}
+/* ---------- cart ---------- */
+var CART=[];try{CART=JSON.parse(localStorage.getItem('tdo_cart')||'[]')}catch(e){}
+function saveCart(){try{localStorage.setItem('tdo_cart',JSON.stringify(CART))}catch(e){}}
+function bagCount(){return CART.reduce(function(a,b){return a+b.q},0)}
+function renderCart(){
+ document.getElementById('bagn').textContent=bagCount();
+ var cb=document.getElementById('cb'),cf=document.getElementById('cf');
+ if(!CART.length){cb.innerHTML='<div class="empty">Your bag is empty.<br><br><a class="btn o" href="#/shop" data-close>Shop dresses</a></div>';cf.innerHTML='';return}
+ var sub=0;cb.innerHTML=CART.map(function(it,ix){var p=find(it.h);sub+=p.u*it.q;return '<div class="ci2"><img src="'+im(it.img,200)+'" alt=""><div><b style="font-weight:500">'+p.t+'</b><small>'+it.c+' &middot; Size '+it.s+'</small><div class="qty"><button data-q="'+ix+'" data-d="-1" aria-label="Less">&minus;</button><span>'+it.q+'</span><button data-q="'+ix+'" data-d="1" aria-label="More">+</button></div><br><button class="rm" data-rm="'+ix+'">Remove</button></div><div>'+money(p.u*it.q)+'</div></div>'}).join('');
+ cf.innerHTML='<div style="display:flex;justify-content:space-between;font-size:17px;margin-bottom:6px"><span>Subtotal</span><b style="font-weight:600">'+money(sub)+'</b></div><p style="font-size:13px;color:var(--mut);margin-bottom:4px">Free shipping. Or pay in 4 of '+money(Math.round(sub/4))+' with Shop Pay.</p><p style="font-size:13px;color:var(--mut);margin-bottom:16px">Returns: contact us within 7 days of delivery. <a href="#/returns" data-close style="text-decoration:underline">Read the plain version</a>.</p><button class="btn ox blk" id="chk">Checkout</button><p style="font-size:12px;color:var(--mut);margin-top:10px;text-align:center">Concept only. On the live store this opens your real Shopify checkout.</p>';
+}
+function openDr(id){document.getElementById('ov').classList.add('show');document.getElementById(id).classList.add('show')}
+function closeAll(){['cart','mn','fdr'].forEach(function(i){document.getElementById(i).classList.remove('show')});document.getElementById('ov').classList.remove('show')}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.x);toast.x=setTimeout(function(){t.classList.remove('show')},2600)}
+document.addEventListener('click',function(e){
+ var t=e.target.closest('[data-close],#ov,#bagb,#bg,[data-q],[data-rm],#chk');if(!t)return;
+ if(t.id==='bagb'){renderCart();openDr('cart')}
+ else if(t.id==='bg')openDr('mn');
+ else if(t.id==='chk')toast('Concept only: your real Shopify checkout opens here.');
+ else if(t.dataset.q!=null){var it=CART[+t.dataset.q];it.q+=+t.dataset.d;if(it.q<1)CART.splice(+t.dataset.q,1);saveCart();renderCart()}
+ else if(t.dataset.rm!=null){CART.splice(+t.dataset.rm,1);saveCart();renderCart()}
+ else closeAll();
+});
+/* ---------- views ---------- */
+function card(p){
+ var sw=p.cl.slice(0,5).map(function(c){return '<i style="background:'+hx(c)+'" title="'+c+'"></i>'}).join('')+(p.cl.length>5?'<small>+'+(p.cl.length-5)+'</small>':'');
+ var off=Math.round((1-p.u/p.w)*100);
+ var rng=p.letters?p.s[0]+' to '+p.s[p.s.length-1]:p.s[0]+' to '+p.s[p.s.length-1];
+ return '<a class="card rv2" href="#/p/'+p.h+'"><div class="im"><span class="bd">'+off+'% off</span><img loading="lazy" src="'+im(p.i[0],600)+'" alt="'+p.t+'"><img loading="lazy" src="'+im(p.i[1]||p.i[0],600)+'" alt=""></div><h3>'+p.t+'</h3><div class="pr"><b>'+money(p.u)+'</b><s>'+money(p.w)+'</s></div><div class="sw">'+sw+'</div><div class="sz">Sizes '+rng+'</div></a>';
+}
+function brandBand(msg){return '<div class="bb"><div class="wrap"><p>'+msg+'</p><a class="u" href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">Michael, Unlikely Technology</a><small><a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener" style="text-decoration:underline">https://michael-unlikelytechnology.web.app/</a></small></div></div>'}
+function fitTool(id){return '<div class="ff"><div><label for="'+id+'b">Bust (in)</label><input id="'+id+'b" type="number" inputmode="decimal" min="25" max="60" step=".5" placeholder="34"></div><div><label for="'+id+'w">Waist (in)</label><input id="'+id+'w" type="number" inputmode="decimal" min="20" max="55" step=".5" placeholder="27"></div><div><label for="'+id+'h">Hips (in)</label><input id="'+id+'h" type="number" inputmode="decimal" min="30" max="65" step=".5" placeholder="38"></div><div class="fres" id="'+id+'r">Enter your three measurements and we will suggest a size from the chart.</div></div>'}
+function calcFit(id,extra){
+ var b=parseFloat(document.getElementById(id+'b').value),w=parseFloat(document.getElementById(id+'w').value),h=parseFloat(document.getElementById(id+'h').value),r=document.getElementById(id+'r');
+ if(isNaN(b)||isNaN(w)||isNaN(h)){r.innerHTML='Enter your three measurements and we will suggest a size from the chart.';return null}
+ function pick(ix,v){for(var i=0;i<CHART.length;i++)if(CHART[i][ix]>=v)return i;return CHART.length-1}
+ var a=pick(1,b),c=pick(2,w),d=pick(3,h),m=Math.max(a,c,d),sz=CHART[m][0];
+ var why=m===a?'bust':m===c?'waist':'hips';
+ r.innerHTML='<b>Size '+sz+'</b>Your '+why+' sets the size. Between two sizes, order the larger one.'+(extra||'');
+ return sz;
+}
+function viewHome(){
+ var best=['sweetheart-neckline-corset-high-slit-prom-dress','beaded-mermaid-formal-evening-gown','long-one-shoulder-formal-ruffle-crepe-evening-dress','prom-fully-beaded-corset-formal-dress','sequin-floral-lace-bodice-long-formal-dress','fitted-corset-long-formal-prom-dress','floral-print-midi-sheath-cocktail-dress','long-off-shoulder-formal-couture-evening-dress'].map(find);
+ var tl=[['prom','1511_RED_1.png?v=1783169416'],['formal','1458_BLUSH_1.png?v=1786427645'],['cocktail','1594_GREEN_1.png?v=1785060429'],['plus','1376_plus.png?v=1793097094'],['mob','1629_DUSTYBLUE_1.png?v=1784382361'],['guest','1546_BLACK_1.jpg?v=1776546196']];
+ return '<div class="hero"><img class="poster" src="https://www.thedressoutlet.com/cdn/shop/files/preview_images/01613babb9164445948cc588d5c2535e.thumbnail.0000000000_400x.jpg?v=1797224990" alt=""><video autoplay muted loop playsinline preload="auto" poster="https://www.thedressoutlet.com/cdn/shop/files/preview_images/01613babb9164445948cc588d5c2535e.thumbnail.0000000000_400x.jpg?v=1797224990"><source src="https://www.thedressoutlet.com/cdn/shop/videos/c/vp/01613babb9164445948cc588d5c2535e/01613babb9164445948cc588d5c2535e.HD-720p-4.5Mbps-105079392.mp4?v=0" type="video/mp4"></video><div class="wrap"><h1><span><i>Sure it fits.</i></span><span><i>Sure it arrives.</i></span></h1><p class="l">Prom, formal, cocktail and mother of the bride dresses, with the size help, delivery dates and return terms shown before you add to bag.</p><div class="cta"><a class="btn w" href="#/shop">Shop all dresses</a><a class="btn ow" href="#dc" data-jump="dc">Check my event date</a></div></div><div class="scroll">Scroll</div></div>'
+ +'<div class="dc" id="dc"><div class="wrap dci"><div><h2>Will it arrive before the night?</h2><p class="s">Tell us the date of your event. We use our real shipping times: orders leave within 48 to 72 hours, and standard ground takes 2 to 7 business days.</p></div><div class="dform"><label for="ev">Event date</label><input type="date" id="ev" min="'+iso(today())+'"><div id="evr">'+dateVerdict('')+'</div><p class="dnote">Estimate based on the shipping times on the live product pages. Weekends are not counted.</p></div></div></div>'
+ +'<section><div class="wrap"><div class="sh"><h2>Shop by occasion</h2><a class="lnk" href="#/shop">View all</a></div><div class="tiles">'+tl.map(function(x){return '<a class="tile rv" href="#/shop/'+x[0]+'"><img loading="lazy" src="'+im(x[1],560)+'" alt="'+CATS[x[0]]+'"><span>'+CATS[x[0]]+'<em>Shop now</em></span></a>'}).join('')+'</div></div></section>'
+ +'<section style="padding-top:10px"><div class="wrap"><div class="sh"><h2>Best sellers</h2><p>Every size you can order is shown on the card, so you know before you click.</p></div><div class="grid">'+best.map(card).join('')+'</div></div></section>'
+ +'<div class="fitb"><section><div class="wrap fitg"><div><h2>Not sure of your size?</h2><p>Enter your measurements and get a size from the same chart used on every product page. No account, no waiting.</p></div><div>'+fitTool('hf')+'</div></div></section></div>'
+ +'<section><div class="wrap"><div class="sh"><h2>Returns, in plain words</h2><p>Know the terms before you pay, not after. This is the current policy, written the way you would say it out loud.</p></div><div class="pol"><div><span class="n">7</span><h3>days to tell us</h3><p>Contact us within 7 days of delivery to start a return or exchange. After we approve it, ship it back within 14 days.</p></div><div><span class="n">0%</span><h3>to exchange</h3><p>An exchange has no restocking fee. One exchange is allowed per order, and the replacement is final sale.</p></div><div><span class="n">20%</span><h3>on refunds</h3><p>Regular-price refunds have a 20% restocking fee. Sale items and international orders are not refundable. Return shipping is paid by you.</p></div></div></div></section>'
+ +brandBand('This is a concept for TheDressOutlet.com, built to show what the first five fixes could look like.')
+ +'<section><div class="wrap rvw"><div><div class="q rv2">&ldquo;Slightly snug around the rib cage. There is no stretch to the bodice at all, so keep that in mind.&rdquo;</div><div class="qb">Customer review, 5\'2", ordered a size 2. Sweetheart Neckline Corset High Slit Prom Dress.</div></div><div class="prose"><h3>Fit notes belong next to the size buttons.</h3><p>One review on the live site says more about fit than most product descriptions do: height, size ordered and how the bodice behaves. In this concept, that kind of note sits right beside the sizes, where the buying decision happens.</p><a class="btn o" href="#/p/sweetheart-neckline-corset-high-slit-prom-dress">See it on a product page</a></div></div></section>';
+}
+function viewShop(cat){
+ var st={cat:cat||'all',size:null,col:null,max:210,sort:'pop'};
+ var h='<div class="wrap"><div class="ph"><div class="bc"><a href="#/">Home</a> / Shop'+(cat&&CATS[cat]?' / '+CATS[cat]:'')+'</div><h1>'+(cat&&CATS[cat]?CATS[cat]:'All dresses')+'</h1><p>'+(cat&&CATDESC[cat]?CATDESC[cat]:'Start with your size, and we will hide what you cannot order.')+'</p></div><div class="shop"><aside class="fl" id="fl"></aside><div><div class="bar"><span id="cnt"></span><div style="display:flex;gap:10px"><button class="fbtn" id="fob">Filters</button><label class="sr" for="so">Sort</label><select id="so"><option value="pop">Featured</option><option value="pl">Price, low to high</option><option value="ph">Price, high to low</option><option value="off">Biggest discount</option></select></div></div><div class="grid" id="gr"></div></div></div></div>'+brandBand('Concept by Michael, built around what shoppers ask before they buy.');
+ setTimeout(function(){
+  function filt(){
+   var l=P.filter(function(p){return (st.cat==='all'||p.c.indexOf(st.cat)>-1)&&sizeOk(p,st.size)&&(!st.col||p.cl.indexOf(st.col)>-1)&&p.u<=st.max});
+   if(st.sort==='pl')l.sort(function(a,b){return a.u-b.u});if(st.sort==='ph')l.sort(function(a,b){return b.u-a.u});if(st.sort==='off')l.sort(function(a,b){return b.w/b.u-a.w/a.u});
+   document.getElementById('cnt').textContent=l.length+' dress'+(l.length===1?'':'es')+(st.size!=null?' in size '+st.size:'');
+   document.getElementById('gr').innerHTML=l.length?l.map(card).join(''):'<div class="empty" style="grid-column:1/-1">Nothing matches those filters. Try a different size or colour.</div>';
+   reveal();
+  }
+  function panel(){
+   var cols=['Black','Navy','Red','Green','Burgundy','Mauve','Emerald','Periwinkle','Light Blue','Fuchsia'];
+   return '<div class="g"><h4>Your size</h4><div class="chips">'+[0,2,4,6,8,10,12,14,16,18,20,22,24].map(function(s){return '<button class="chip'+(st.size===s?' on':'')+'" data-sz="'+s+'">'+s+'</button>'}).join('')+'</div><p style="font-size:12px;color:var(--mut);margin-top:10px">Letter sizes are matched to the nearest number size.</p></div>'
+   +'<div class="g"><h4>Occasion</h4><div class="chips"><button class="chip'+(st.cat==='all'?' on':'')+'" data-ct="all">All</button>'+Object.keys(CATS).map(function(k){return '<button class="chip'+(st.cat===k?' on':'')+'" data-ct="'+k+'">'+CATS[k]+'</button>'}).join('')+'</div></div>'
+   +'<div class="g"><h4>Colour</h4><div class="chips">'+cols.map(function(c){return '<button class="dot'+(st.col===c?' on':'')+'" data-cl="'+c+'" style="background:'+hx(c)+'" title="'+c+'" aria-label="'+c+'"></button>'}).join('')+'</div></div>'
+   +'<div class="g"><h4>Up to <span id="mx">'+money(st.max)+'</span></h4><input class="rg" type="range" min="80" max="210" step="5" value="'+st.max+'" id="rg" aria-label="Maximum price"></div><button class="chip" data-reset>Clear filters</button>';
+  }
+  function draw(){document.getElementById('fl').innerHTML=panel();filt()}
+  function onC(e){
+   var t=e.target.closest('[data-sz],[data-ct],[data-cl],[data-reset]');if(!t)return;
+   if(t.dataset.sz!=null){var v=+t.dataset.sz;st.size=st.size===v?null:v}
+   else if(t.dataset.ct){st.cat=t.dataset.ct}
+   else if(t.dataset.cl){st.col=st.col===t.dataset.cl?null:t.dataset.cl}
+   else{st.size=null;st.col=null;st.max=210;st.cat='all'}
+   draw();var f=document.getElementById('fdr');if(f.classList.contains('show')){f.innerHTML=fdrHtml();}
+  }
+  function fdrHtml(){return '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 style="font-size:32px">Filters</h3><button class="xx" data-close>&times;</button></div>'+panel()+'<button class="btn ox blk" data-close style="margin-top:6px">Show results</button>'}
+  document.getElementById('fl').addEventListener('click',onC);
+  document.getElementById('fdr').onclick=function(e){if(e.target.closest('[data-sz],[data-ct],[data-cl],[data-reset]')){onC(e);this.innerHTML=fdrHtml()}};
+  document.getElementById('fdr').oninput=function(e){if(e.target.id==='rg'){st.max=+e.target.value;var m=document.getElementById('mx');if(m)m.textContent=money(st.max);filt()}};
+  document.getElementById('fl').oninput=function(e){if(e.target.id==='rg'){st.max=+e.target.value;document.getElementById('mx').textContent=money(st.max);filt()}};
+  document.getElementById('so').onchange=function(){st.sort=this.value;filt()};
+  document.getElementById('fob').onclick=function(){document.getElementById('fdr').innerHTML=fdrHtml();openDr('fdr')};
+  draw();
+ },0);
+ return h;
+}
+function viewProduct(hd){
+ var p=find(hd);if(!p)return '<div class="wrap"><div class="ph"><h1>Dress not found</h1><p><a class="lnk" href="#/shop">Back to shop</a></p></div></div>';
+ var st={col:p.cl[0],size:null,ix:0};
+ var imgs=function(){return p.hero?(HEROIMGS[st.col]||p.i):p.i};
+ var avail=function(s){if(p.hero){return (HEROAV[st.col]||[]).indexOf(s)>-1}return true};
+ var off=Math.round((1-p.u/p.w)*100);
+ var det=p.hero?'<p>This Black Sweetheart Neckline Corset High Slit Prom Dress is designed for anyone seeking sculpted shaping with elegant detailing and a clean, modern finish. The bodice is structured with visible corset seams to define the waist, and the skirt opens with a high side slit.</p><ul><li>Sweetheart neckline with slim spaghetti straps</li><li>Corset bodice with crystal embellishment along the neckline</li><li>Lace-up back</li><li>High side slit</li></ul>':'<p>'+p.t+'. Available in '+p.cl.length+' colour'+(p.cl.length>1?'s':'')+' and sizes '+p.s[0]+' to '+p.s[p.s.length-1]+'.</p><p>Fabric, lining and length details load here from the live product description.</p>';
+ var html='<div class="wrap"><div class="bc" style="padding-top:22px"><a href="#/">Home</a> / <a href="#/shop/'+p.c[0]+'">'+CATS[p.c[0]]+'</a> / '+p.t+'</div><div class="pd"><div class="gal"><div class="th" id="th"></div><div class="mi" id="mi"><button class="arr l" id="pv" aria-label="Previous photo">&#8249;</button><button class="arr r" id="nx" aria-label="Next photo">&#8250;</button><img id="mim" src="" alt="'+p.t+'"></div></div>'
+ +'<div class="pi"><div class="br">The Dress Outlet</div><h1>'+p.t+'</h1><div class="pp"><b style="font-weight:500">'+money(p.u)+'</b><s>'+money(p.w)+'</s><em>'+off+'% off</em></div>'
+ +(p.hero?'<div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;<a href="#rev" data-jump="rev">5.00 &middot; 22 reviews</a></div>':'')
+ +'<div class="pay">Pay in 4 payments of '+money(Math.round(p.u/4))+' with <b>Shop Pay</b></div>'
+ +'<div class="opt"><div class="lb"><div>Colour: <span id="cn">'+st.col+'</span></div></div><div class="cs" id="cs"></div></div>'
+ +'<div class="opt"><div class="lb"><div>Size: <span id="sn">choose your size</span></div><button id="szg">Size and fit help</button></div><div class="ss" id="ss"></div><div class="hint" id="hint"></div></div>'
+ +'<button class="btn ox blk" id="atc" style="margin-top:14px">Select a size</button>'
+ +'<div class="mini"><h4>Need it by a date?</h4><input type="date" id="pev" min="'+iso(today())+'" aria-label="Event date"><div id="pevr"></div></div>'
+ +'<div class="ret"><b>Returns in plain words:</b> tell us within 7 days of delivery. Exchanges have no restocking fee. Regular-price refunds have a 20% fee, and sale items cannot be refunded. <a href="#/returns">Full terms</a></div>'
+ +'<div class="trust"><div><b>Free shipping</b>Orders leave in 48 to 72 hours</div><div><b>Curbside pickup</b>Los Angeles</div><div><b>Price match</b>Ask us at checkout</div></div>'
+ +'<div class="acc"><details open><summary>Details and fit</summary><div class="b">'+det+'</div></details><details><summary>Shipping and delivery</summary><div class="b"><p>Orders are generally processed and ready for shipment within 48 to 72 hours. Standard ground shipping typically arrives within 2 to 7 business days. A tracking number is emailed as soon as your gown is dispatched.</p></div></details></div></div></div></div>';
+ if(p.hero)html+='<section id="rev" style="padding-top:20px"><div class="wrap rvw"><div><h2 style="font-size:clamp(34px,4vw,54px)">Loved for the night</h2><div class="stars" style="font-size:20px;margin-top:14px">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p style="margin-top:8px;color:var(--mut)">5.00 based on 22 reviews</p></div><div><div class="q">&ldquo;Worried about ordering online without trying on, and took a chance. The dress was exactly as advertised and perfect fit.&rdquo;</div><div class="qb">Customer review, daughter is 5\'2" and about 120 lbs, usually a 0 to 4, ordered a 2. &ldquo;Slightly snug around the rib cage. There is no stretch to bodice at all so keep that in mind. Larger chest, may want to size up.&rdquo;</div></div></div></section>';
+ html+=brandBand('Concept by Michael, Unlikely Technology. Fit, delivery and returns, answered at the buy button.')+'<section><div class="wrap"><div class="sh"><h2>You may also like</h2></div><div class="grid">'+P.filter(function(x){return x.h!==p.h&&x.c.some(function(c){return p.c.indexOf(c)>-1})}).slice(0,4).map(card).join('')+'</div></div></section>';
+ setTimeout(function(){
+  var mi=document.getElementById('mi'),mim=document.getElementById('mim'),stk=document.getElementById('stk');
+  function paint(){
+   var L=imgs();if(st.ix>=L.length)st.ix=0;
+   mim.style.opacity=0;setTimeout(function(){mim.src=im(L[st.ix],1100);mim.onload=function(){mim.style.opacity=1}},120);
+   document.getElementById('th').innerHTML=L.map(function(n,i){return '<button class="'+(i===st.ix?'on':'')+'" data-ix="'+i+'" aria-label="Photo '+(i+1)+'"><img src="'+im(n,160)+'" alt=""></button>'}).join('');
+   document.getElementById('cs').innerHTML=p.cl.map(function(c){return '<button class="'+(c===st.col?'on':'')+'" data-c="'+c+'" style="background:'+hx(c)+'" title="'+c+'" aria-label="'+c+'"></button>'}).join('');
+   document.getElementById('cn').textContent=st.col;
+   paintSizes();
+  }
+  function paintSizes(){
+   document.getElementById('ss').innerHTML=p.s.map(function(s){var a=avail(s);return '<button class="'+(!a?'x':'')+(st.size===s?' on':'')+'" data-s="'+s+'" '+(a?'':'disabled aria-label="Size '+s+' sold out in '+st.col+'"')+'>'+s+'</button>'}).join('');
+   document.getElementById('sn').textContent=st.size==null?'choose your size':st.size;
+   var left=p.hero?(HEROAV[st.col]||[]):[];
+   var h=document.getElementById('hint');h.className='hint';
+   h.textContent=p.hero?(left.length?('In '+st.col+', '+left.length+' of '+p.s.length+' sizes are available. Crossed out sizes are sold out.'):'Sold out in '+st.col+'. Pick another colour.'):'';
+   var a=document.getElementById('atc');a.textContent=st.size==null?'Select a size':'Add to bag, size '+st.size+' - '+money(p.u);a.disabled=false;
+   stkPaint();
+  }
+  function stkPaint(){stk.innerHTML='<div class="t"><b>'+p.t+'</b><span>'+money(p.u)+' &middot; '+st.col+(st.size!=null?' &middot; size '+st.size:'')+'</span></div><button class="btn ox" id="satc">'+(st.size==null?'Select a size':'Add to bag')+'</button>'}
+  function add(){
+   if(st.size==null){var ss=document.getElementById('ss'),h=document.getElementById('hint');ss.classList.remove('shake');void ss.offsetWidth;ss.classList.add('shake','need');h.className='hint bad';h.textContent='Choose a size first. We do not pick one for you, so you never order the wrong size by accident.';ss.scrollIntoView({behavior:'smooth',block:'center'});return}
+   var img=imgs()[0],f=CART.filter(function(c){return c.h===p.h&&c.c===st.col&&c.s===st.size})[0];
+   if(f)f.q++;else CART.push({h:p.h,c:st.col,s:st.size,q:1,img:img});saveCart();renderCart();openDr('cart');
+  }
+  paint();
+  var pg=document.getElementById('app');
+  pg.onclick=function(e){
+   var t=e.target.closest('[data-ix],[data-c],[data-s],#atc,#pv,#nx,#szg,#mi,[data-jump]');if(!t)return;
+   if(t.dataset.jump){e.preventDefault();var el=document.getElementById(t.dataset.jump);if(el)el.scrollIntoView({behavior:'smooth'});return}
+   if(t.dataset.ix!=null){st.ix=+t.dataset.ix;paint()}
+   else if(t.dataset.c){st.col=t.dataset.c;st.ix=0;if(st.size!=null&&!avail(st.size))st.size=null;paint()}
+   else if(t.dataset.s){var sv=t.dataset.s;st.size=isNaN(+sv)?sv:+sv;document.getElementById('ss').classList.remove('need');paintSizes()}
+   else if(t.id==='atc')add();
+   else if(t.id==='pv'){var L=imgs();st.ix=(st.ix-1+L.length)%L.length;paint()}
+   else if(t.id==='nx'){var L2=imgs();st.ix=(st.ix+1)%L2.length;paint()}
+   else if(t.id==='szg')openFit(p,function(){return st.size},function(s){st.size=s;paintSizes()});
+   else if(t.id==='mi'||t.id==='mim'){mi.classList.toggle('zm')}
+  };
+  mi.addEventListener('mousemove',function(e){if(!mi.classList.contains('zm'))return;var r=mi.getBoundingClientRect();mim.style.transformOrigin=((e.clientX-r.left)/r.width*100)+'% '+((e.clientY-r.top)/r.height*100)+'%'});
+  mi.addEventListener('mouseleave',function(){mi.classList.remove('zm')});
+  stk.onclick=function(e){if(e.target.closest('#satc'))add()};
+  var pe=document.getElementById('pev'),pr=document.getElementById('pevr');pe.onchange=function(){pr.innerHTML=dateVerdict(pe.value)};
+  var obs=new IntersectionObserver(function(en){en.forEach(function(x){stk.classList.toggle('show',!x.isIntersecting&&x.boundingClientRect.top<0)})});obs.observe(document.getElementById('atc'));window.__obs=obs;
+ },0);
+ return html;
+}
+function openFit(p,getS,setS){
+ var f=document.getElementById('fdr');
+ f.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h3 style="font-size:34px">Size and fit help</h3><button class="xx" data-close>&times;</button></div><p style="color:var(--mut);margin-bottom:18px">'+p.t+'</p>'
+ +'<div class="fitb" style="padding:22px;margin-bottom:20px">'+fitTool('pf')+'</div>'
+ +(p.hero?'<div class="ret" style="margin:0 0 18px"><b>From a customer review:</b> &ldquo;There is no stretch to bodice at all so keep that in mind. Larger chest, may want to size up.&rdquo;</div>':'')
+ +'<div class="tw"><table class="tb"><tr><th>Size</th><th>Bust</th><th>Waist</th><th>Hips</th></tr>'+CHART.map(function(r){return '<tr data-r="'+r[0]+'"><td>'+r[0]+'</td><td>'+r[1]+'"</td><td>'+r[2]+'"</td><td>'+r[3]+'"</td></tr>'}).join('')+'</table></div><p style="font-size:12.5px;color:var(--mut);margin-top:10px">Measurements in inches, from the size chart on the live store.</p>';
+ openDr('fdr');
+ ['b','w','h'].forEach(function(k){document.getElementById('pf'+k).oninput=function(){var s=calcFit('pf');f.querySelectorAll('tr.hl').forEach(function(x){x.classList.remove('hl')});if(s!=null){var row=f.querySelector('tr[data-r="'+s+'"]');if(row)row.classList.add('hl');if(p.s.indexOf(s)>-1&&(!p.hero||true)){var r=document.getElementById('pfr');var btn=document.createElement('button');btn.className='btn o';btn.style.cssText='margin-top:12px;padding:11px 18px';btn.textContent='Use size '+s;btn.onclick=function(){setS(s);closeAll()};r.appendChild(btn)}}}});
+}
+function viewFit(){
+ return '<div class="wrap"><div class="ph"><div class="bc"><a href="#/">Home</a> / Fit guide</div><h1>Fit guide</h1><p>Measure yourself, find your size, and read what customers say about fit before you order.</p></div><div class="two" style="padding-bottom:90px"><div><div class="fitb" style="padding:26px">'+fitTool('ff')+'</div><div class="prose" style="margin-top:30px"><h3>How to measure</h3><p><b>Bust:</b> around the fullest part of your chest, tape level under your arms.</p><p><b>Waist:</b> around the narrowest part of your torso, usually just above the belly button.</p><p><b>Hips:</b> around the fullest part, about 8 inches below your waist.</p><p>Between two sizes, order the larger one. Bodices with corset seams often have little stretch.</p></div></div><div class="tw"><table class="tb"><tr><th>Size</th><th>Bust</th><th>Waist</th><th>Hips</th></tr>'+CHART.map(function(r){return '<tr data-r="'+r[0]+'"><td>'+r[0]+'</td><td>'+r[1]+'"</td><td>'+r[2]+'"</td><td>'+r[3]+'"</td></tr>'}).join('')+'</table><p style="font-size:12.5px;color:var(--mut);margin-top:10px">Inches. Size chart from the live product pages.</p></div></div></div>'+brandBand('Concept by Michael, Unlikely Technology.');
+}
+function viewReturns(){
+ return '<div class="wrap"><div class="ph"><div class="bc"><a href="#/">Home</a> / Returns</div><h1>Returns and exchanges</h1><p>The current policy, in plain words. If something is unclear, call (213) 642-1003 before you order.</p></div><div style="padding-bottom:90px"><div class="pol"><div><span class="n">7</span><h3>Tell us in 7 days</h3><p>Contact us within 7 days of delivery to start a return or exchange. Once approved, ship the item back within 14 days. Return shipping is paid by the customer.</p></div><div><span class="n">1</span><h3>One exchange</h3><p>An exchange has no restocking fee. One exchange is allowed per order, and replacement items are final sale.</p></div><div><span class="n">2</span><h3>Refund or credit</h3><p>Refunds go to the original payment method for eligible regular-price items, less a 20% restocking fee. Store credit comes as a digital gift card less 10%, valid for 5 years.</p></div></div><div class="ret" style="margin-top:34px;max-width:760px"><b>Not eligible for return or exchange:</b> items marked SALE or FINAL SALE, items received through an exchange, items bought with store credit, and international orders, except where we sent the wrong item. Special-order items may carry a higher restocking fee, and we tell you before anything is final.</div></div></div>'+brandBand('Concept by Michael, Unlikely Technology.');
+}
+function viewContact(){
+ return '<div class="wrap"><div class="ph"><div class="bc"><a href="#/">Home</a> / Contact</div><h1>Talk to a person</h1><p>Questions about fit, dates or an order. We reply within 24 hours.</p></div><div class="ci"><div><h3>Call or text</h3><p><a class="t" href="tel:+12136421003">(213) 642-1003</a></p><h3>Email</h3><p><a class="t" href="mailto:info@thedressoutlet.com">info@thedressoutlet.com</a></p><h3>Visit</h3><p>1220 Maple Ave, Suite 1205<br>Los Angeles, CA 90015, United States</p></div><div><h3>Hours (Pacific time)</h3><p>Monday to Friday, 8:00 AM to 6:00 PM<br>Saturday and Sunday, 9:00 AM to 3:00 PM</p><h3>Curbside pickup</h3><p>Pickup is available in Los Angeles. Call to arrange a time.</p></div></div></div>'+brandBand('Concept by Michael, Unlikely Technology.');
+}
+function viewFixes(){
+ var R=[['Choose the size on purpose','On the live product page, size 2 is already selected when it opens, so a shopper can add the wrong size without noticing.','No size is pre-selected. The button says "Select a size", sizes sold out in the chosen colour are crossed out, and the size help sits right beside the buttons.','#/p/sweetheart-neckline-corset-high-slit-prom-dress'],
+ ['Answer "will it arrive?" at the buy button','Shipping times are in a tab lower on the page. There is no date shown near Add to cart.','An event date checker on the home page and on every product page. It uses your real times: 48 to 72 hours to ship, then 2 to 7 business days.','#/'],
+ ['Say the returns terms before checkout','The product page shows an "Easy Returns" tile. The refund policy says 7 days from delivery, a 20% restocking fee, and no refunds on sale items.','The terms are written in plain words next to the button and in the bag, and a full page explains them. Fewer surprises means fewer angry reviews.','#/returns'],
+ ['Show price, size and button on the first phone screen','On a phone, the first screen is the photo. Price, size and Add to cart are below it, and the accessibility and chat buttons sit over the title.','A shorter photo area, and a sticky bar at the bottom that keeps the price and the Add to bag button in reach as you scroll.','#/p/beaded-mermaid-formal-evening-gown'],
+ ['Put fit feedback near the decision','Reviews are far down the page. A review that says the bodice has no stretch is the most useful sentence on the page, but few shoppers will reach it.','Fit notes from customers (height, size ordered, how it fits) show beside the size buttons and in the size help panel.','#/p/sweetheart-neckline-corset-high-slit-prom-dress']];
+ return '<div class="wrap"><div class="ph"><div class="bc"><a href="#/">Home</a> / What this concept changes</div><h1>Five fixes, in the order I would test them</h1><p>Everything on the left was checked on thedressoutlet.com on 31 December 2026. These are ideas to test with your analytics, not promises of a result.</p></div><div class="fx" style="margin-bottom:60px">'+R.map(function(r,i){return '<div class="fxr"><div class="n">'+(i+1)+'</div><div><span class="tag">On the live store today</span><h3>'+r[0]+'</h3><p>'+r[1]+'</p></div><div><span class="tag">In this concept</span><p style="margin-top:34px">'+r[2]+'</p><p style="margin-top:12px"><a class="lnk" href="'+r[3]+'">See it</a></p></div></div>'}).join('')+'</div></div>'+brandBand('Want these tested on your live store? That is the work I do.');
+}
+/* ---------- router ---------- */
+function reveal(){var els=document.querySelectorAll('.rv:not(.in),.rv2:not(.in)');var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08,rootMargin:'0px 0px -4% 0px'});els.forEach(function(e,i){e.style.transitionDelay=((i%6)*70)+'ms';io.observe(e)})}
+function route(){
+ closeAll();document.getElementById('app').onclick=null;var fd=document.getElementById('fdr');fd.onclick=null;fd.oninput=null;if(window.__obs){window.__obs.disconnect();window.__obs=null}document.getElementById('stk').classList.remove('show');document.getElementById('stk').innerHTML='';
+ var h=location.hash.replace(/^#/,'')||'/';var a=h.split('/');var v=a[1]||'';var html;
+ if(v==='shop')html=viewShop(a[2]);else if(v==='p')html=viewProduct(a[2]);else if(v==='fit')html=viewFit();else if(v==='returns')html=viewReturns();else if(v==='contact')html=viewContact();else if(v==='fixes')html=viewFixes();else html=viewHome();
+ document.getElementById('app').innerHTML=html;window.scrollTo(0,0);
+ document.querySelectorAll('#nv a').forEach(function(x){x.classList.toggle('on',x.getAttribute('href')===('#'+h)||(v==='fit'&&x.getAttribute('href')==='#/fit'))});
+ document.title=(v==='p'&&find(a[2])?find(a[2]).t+' | ':'')+'The Dress Outlet | Store concept by Michael, Unlikely Technology';
+ reveal();
+ var ev=document.getElementById('ev');if(ev)ev.onchange=function(){document.getElementById('evr').innerHTML=dateVerdict(ev.value)};
+ ['hf','ff'].forEach(function(id){var b=document.getElementById(id+'b');if(b)['b','w','h'].forEach(function(k){document.getElementById(id+k).oninput=function(){var s=calcFit(id);var t=document.querySelectorAll('.tb tr.hl');t.forEach(function(x){x.classList.remove('hl')});if(s!=null){var row=document.querySelector('.tb tr[data-r="'+s+'"]');if(row)row.classList.add('hl')}}})});
+ var vd=document.querySelector('.hero video');if(vd){var pl=vd.play();if(pl&&pl.catch)pl.catch(function(){})}
+}
+document.addEventListener('click',function(e){var j=e.target.closest('[data-jump]');if(j&&!document.querySelector('.pd')){e.preventDefault();var el=document.getElementById(j.dataset.jump);if(el)el.scrollIntoView({behavior:'smooth'})}});
+window.addEventListener('hashchange',route);
+window.addEventListener('scroll',function(){document.getElementById('hdr').classList.toggle('sc',window.scrollY>10)},{passive:true});
+renderCart();route();
+</script></body></html>
