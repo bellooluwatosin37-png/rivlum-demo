@@ -1,0 +1,13 @@
+(function(){var q=new URLSearchParams(location.search).get("b");if(!B[q])q="babylon";
+(function(D){var b=D[q];
+document.title=b.t+" | Plant a Penny Books concept";
+var img=document.getElementById("cimg");img.src=b.img;img.alt="Cover of "+b.t;
+document.getElementById("ccap").textContent="Paperback and hardcover editions are sold as listed on the live store.";
+document.getElementById("ccap").textContent=b.fmt+" · "+b.a;
+document.getElementById("t").textContent=b.t;document.getElementById("a").textContent=b.a;
+document.getElementById("p").textContent="$"+b.p;document.getElementById("fmt").textContent=b.fmt;
+document.getElementById("lvl").textContent=b.lvl;document.getElementById("suits").textContent=b.suits;
+document.getElementById("s1").textContent=b.lvl;document.getElementById("s2").textContent="Step "+b.step+": "+b.stepname;
+document.getElementById("desc").innerHTML=b.body.map(function(x){return "<p>"+x+"</p>"}).join("");
+document.getElementById("add").onclick=function(){sampleAdd(b.t)};
+var nx=document.getElementById("next");Object.keys(D).filter(function(k){return k!==q}).forEach(function(k){var o=D[k];var a=document.createElement("a");a.href="book.html?b="+k;a.innerHTML='<img src="'+o.img+'" alt=""><span><b>'+o.t+'</b><small>Step '+o.step+': '+o.stepname+'</small></span><span class="price" style="font-size:1.05rem">$'+o.p+'</span>';nx.appendChild(a)})})(B)})();

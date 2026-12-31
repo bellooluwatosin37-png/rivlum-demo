@@ -1,0 +1,2 @@
+(function(){var n=0;var cc=document.getElementById("cc");var t=document.getElementById("toast");
+window.sampleAdd=function(name){n++;cc.textContent=n;cc.classList.remove("bump");void cc.offsetWidth;cc.classList.add("bump");t.textContent="Added "+name+". This cart is a sample for the concept.";t.classList.add("show");clearTimeout(window._tt);window._tt=setTimeout(function(){t.classList.remove("show")},2600)}})();
