@@ -187,7 +187,7 @@ footer .lg img{height:42px;margin-bottom:16px}
 .fdr{position:fixed;left:0;right:0;bottom:0;z-index:95;background:var(--cream);transform:translateY(104%);transition:transform .45s cubic-bezier(.2,.7,.2,1);max-height:86vh;overflow:auto;padding:22px 24px 26px}.fdr.show{transform:none}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);background:var(--ink);color:#fff;padding:13px 22px;font-size:14px;z-index:120;opacity:0;transition:all .4s;pointer-events:none;max-width:92%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
 .xx{width:38px;height:38px;font-size:24px;line-height:1}
-.sr{position:absolute;left:-9999px}
+.sr{position:absolute;left:-9999px}.pgc{position:absolute;left:12px;bottom:12px;z-index:3;background:rgba(23,20,20,.72);color:#fff;font-size:12px;letter-spacing:.08em;padding:4px 10px}
 @media(max-width:1100px){.tiles{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(3,1fr)}.shop{grid-template-columns:210px 1fr;gap:30px}.fg{grid-template-columns:1fr 1fr}.nv{gap:18px}}
 @media(max-width:900px){
 .wrap{padding:0 20px}section{padding:62px 0}
@@ -199,6 +199,7 @@ footer .lg img{height:42px;margin-bottom:16px}
 .pd{grid-template-columns:1fr;gap:28px}.gal{position:static;grid-template-columns:1fr}.th{flex-direction:row;order:2;overflow-x:auto}.th button{width:64px;flex:none}
 .fxr{grid-template-columns:1fr;gap:12px}.fxr .n{font-size:48px}
 .stk{padding:11px 16px}
+.ann{display:none}.pbc{display:none}.th{display:none}.mi{aspect-ratio:auto;height:min(54vh,440px)}.mi img{object-position:center 16%}.pi h1{font-size:30px;margin:6px 0 8px}.pp{font-size:19px}.opt{margin-top:18px}body.pdp{padding-bottom:78px}.pd{padding-top:0}.cn{font-size:11.5px;padding:7px 12px}
 }
 @media(max-width:600px){
 .tiles{grid-template-columns:repeat(2,1fr);gap:10px}.tile span{font-size:21px;left:12px;bottom:12px}
@@ -337,7 +338,7 @@ function viewHome(){
  var best=['sweetheart-neckline-corset-high-slit-prom-dress','beaded-mermaid-formal-evening-gown','long-one-shoulder-formal-ruffle-crepe-evening-dress','prom-fully-beaded-corset-formal-dress','sequin-floral-lace-bodice-long-formal-dress','fitted-corset-long-formal-prom-dress','floral-print-midi-sheath-cocktail-dress','long-off-shoulder-formal-couture-evening-dress'].map(find);
  var tl=[['prom','1511_RED_1.png?v=1783169416'],['formal','1458_BLUSH_1.png?v=1786427645'],['cocktail','1594_GREEN_1.png?v=1785060429'],['plus','1376_plus.png?v=1793097094'],['mob','1629_DUSTYBLUE_1.png?v=1784382361'],['guest','1546_BLACK_1.jpg?v=1776546196']];
  return '<div class="hero"><div class="tx"><h1><span><i>Sure it fits.</i></span><span><i>Sure it arrives.</i></span></h1><p class="l">Prom, formal, cocktail and mother of the bride dresses, with the size help, delivery dates and return terms shown before you add to bag.</p><div class="cta"><a class="btn w" href="#/shop">Shop all dresses</a><a class="btn ow" href="#dc" data-jump="dc">Check my event date</a></div></div><div class="vd"><img class="poster" src="https://www.thedressoutlet.com/cdn/shop/files/preview_images/portia-and-scarlett-dress-portia-and-scarlett-ps25998c-1170769126_c441535e-c3b6-4e25-9877-7d137f164d1d_800x.jpg?v=1777390397" alt=""><video autoplay muted loop playsinline preload="auto" poster="https://www.thedressoutlet.com/cdn/shop/files/preview_images/portia-and-scarlett-dress-portia-and-scarlett-ps25998c-1170769126_c441535e-c3b6-4e25-9877-7d137f164d1d_800x.jpg?v=1777390397"><source src="https://www.thedressoutlet.com/cdn/shop/videos/c/vp/5de763de82a6401c845f0d0994a542ad/5de763de82a6401c845f0d0994a542ad.HD-1080p-7.2Mbps-82926636.mp4?v=0" type="video/mp4"></video></div><div class="scroll">Scroll</div></div>'
- +'<div class="dc" id="dc"><div class="wrap dci"><div><h2>Will it arrive before the night?</h2><p class="s">Tell us the date of your event. We use our real shipping times: orders leave within 48 to 72 hours, and standard ground takes 2 to 7 business days.</p></div><div class="dform"><label for="ev">Event date</label><input type="date" id="ev" min="'+iso(today())+'"><div id="evr">'+dateVerdict('')+'</div><p class="dnote">Estimate based on the shipping times on the live product pages. Weekends are not counted.</p></div></div></div>'
+ +'<div class="dc" id="dc"><div class="wrap dci"><div><h2>Will it arrive before the night?</h2><p class="s">Tell us the date of your event. We use our real shipping times: orders leave within 48 to 72 hours, and standard ground takes 2 to 7 business days.</p></div><div class="dform"><label for="ev">Event date</label><input type="date" id="ev" min="'+iso(today())+'"><div id="evr">'+dateVerdict('')+'</div><p class="dnote">Estimate based on the shipping times on the live product pages. Weekends and holidays are not counted.</p></div></div></div>'
  +'<section><div class="wrap"><div class="sh"><h2>Shop by occasion</h2><a class="lnk" href="#/shop">View all</a></div><div class="tiles">'+tl.map(function(x){return '<a class="tile rv" href="#/shop/'+x[0]+'"><img loading="lazy" src="'+im(x[1],560)+'" alt="'+CATS[x[0]]+'"><span>'+CATS[x[0]]+'<em>Shop now</em></span></a>'}).join('')+'</div></div></section>'
  +'<section style="padding-top:10px"><div class="wrap"><div class="sh"><h2>Best sellers</h2><p>Every size you can order is shown on the card, so you know before you click.</p></div><div class="grid">'+best.map(card).join('')+'</div></div></section>'
  +'<div class="fitb"><section><div class="wrap fitg"><div><h2>Not sure of your size?</h2><p>Enter your measurements and get a size from the same chart used on every product page. No account, no waiting.</p></div><div>'+fitTool('hf')+'</div></div></section></div>'
@@ -390,7 +391,7 @@ function viewProduct(hd){
  var avail=function(s){if(p.hero){return (HEROAV[st.col]||[]).indexOf(s)>-1}return true};
  var off=Math.round((1-p.u/p.w)*100);
  var det=p.hero?'<p>This Black Sweetheart Neckline Corset High Slit Prom Dress is designed for anyone seeking sculpted shaping with elegant detailing and a clean, modern finish. The bodice is structured with visible corset seams to define the waist, and the skirt opens with a high side slit.</p><ul><li>Sweetheart neckline with slim spaghetti straps</li><li>Corset bodice with crystal embellishment along the neckline</li><li>Lace-up back</li><li>High side slit</li></ul>':'<p>'+p.t+'. Available in '+p.cl.length+' colour'+(p.cl.length>1?'s':'')+' and sizes '+p.s[0]+' to '+p.s[p.s.length-1]+'.</p><p>Fabric, lining and length details load here from the live product description.</p>';
- var html='<div class="wrap"><div class="bc" style="padding-top:22px"><a href="#/">Home</a> / <a href="#/shop/'+p.c[0]+'">'+CATS[p.c[0]]+'</a> / '+p.t+'</div><div class="pd"><div class="gal"><div class="th" id="th"></div><div class="mi" id="mi"><button class="arr l" id="pv" aria-label="Previous photo">&#8249;</button><button class="arr r" id="nx" aria-label="Next photo">&#8250;</button><img id="mim" src="" alt="'+p.t+'"></div></div>'
+ var html='<div class="wrap"><div class="bc pbc" style="padding-top:22px"><a href="#/">Home</a> / <a href="#/shop/'+p.c[0]+'">'+CATS[p.c[0]]+'</a> / '+p.t+'</div><div class="pd"><div class="gal"><div class="th" id="th"></div><div class="mi" id="mi"><button class="arr l" id="pv" aria-label="Previous photo">&#8249;</button><button class="arr r" id="nx" aria-label="Next photo">&#8250;</button><img id="mim" src="" alt="'+p.t+'"><span class="pgc" id="pgc"></span></div></div>'
  +'<div class="pi"><div class="br">The Dress Outlet</div><h1>'+p.t+'</h1><div class="pp"><b style="font-weight:500">'+money(p.u)+'</b><s>'+money(p.w)+'</s><em>'+off+'% off</em></div>'
  +(p.hero?'<div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;<a href="#rev" data-jump="rev">5.00 &middot; 22 reviews</a></div>':'')
  +'<div class="pay">Pay in 4 payments of '+money(Math.round(p.u/4))+' with <b>Shop Pay</b></div>'
@@ -411,6 +412,7 @@ function viewProduct(hd){
    document.getElementById('th').innerHTML=L.map(function(n,i){return '<button class="'+(i===st.ix?'on':'')+'" data-ix="'+i+'" aria-label="Photo '+(i+1)+'"><img src="'+im(n,160)+'" alt=""></button>'}).join('');
    document.getElementById('cs').innerHTML=p.cl.map(function(c){return '<button class="'+(c===st.col?'on':'')+'" data-c="'+c+'" style="background:'+hx(c)+'" title="'+c+'" aria-label="'+c+'"></button>'}).join('');
    document.getElementById('cn').textContent=st.col;
+   document.getElementById('pgc').textContent=(st.ix+1)+' / '+L.length;
    paintSizes();
   }
   function paintSizes(){
@@ -446,7 +448,7 @@ function viewProduct(hd){
   mi.addEventListener('mouseleave',function(){mi.classList.remove('zm')});
   stk.onclick=function(e){if(e.target.closest('#satc'))add()};
   var pe=document.getElementById('pev'),pr=document.getElementById('pevr');pe.onchange=function(){pr.innerHTML=dateVerdict(pe.value)};
-  var obs=new IntersectionObserver(function(en){en.forEach(function(x){stk.classList.toggle('show',!x.isIntersecting&&x.boundingClientRect.top<0)})});obs.observe(document.getElementById('atc'));window.__obs=obs;
+  var mob=function(){return window.innerWidth<=900};var obs=new IntersectionObserver(function(en){en.forEach(function(x){if(mob()){stk.classList.add('show');return}stk.classList.toggle('show',!x.isIntersecting&&x.boundingClientRect.top<0)})});obs.observe(document.getElementById('atc'));window.__obs=obs;if(mob())stk.classList.add('show');
  },0);
  return html;
 }
@@ -472,7 +474,7 @@ function viewFixes(){
  var R=[['Choose the size on purpose','On the live product page, size 2 is already selected when it opens, so a shopper can add the wrong size without noticing.','No size is pre-selected. The button says "Select a size", sizes sold out in the chosen colour are crossed out, and the size help sits right beside the buttons.','#/p/sweetheart-neckline-corset-high-slit-prom-dress'],
  ['Answer "will it arrive?" at the buy button','Shipping times are in a tab lower on the page. There is no date shown near Add to cart.','An event date checker on the home page and on every product page. It uses your real times: 48 to 72 hours to ship, then 2 to 7 business days.','#/'],
  ['Say the returns terms before checkout','The product page shows an "Easy Returns" tile. The refund policy says 7 days from delivery, a 20% restocking fee, and no refunds on sale items.','The terms are written in plain words next to the button and in the bag, and a full page explains them. Fewer surprises means fewer angry reviews.','#/returns'],
- ['Show price, size and button on the first phone screen','On a phone, the first screen is the photo. Price, size and Add to cart are below it, and the accessibility and chat buttons sit over the title.','A shorter photo area, and a sticky bar at the bottom that keeps the price and the Add to bag button in reach as you scroll.','#/p/beaded-mermaid-formal-evening-gown'],
+ ['Show price, size and button on the first phone screen','On a phone, the first screen is the photo. Price, size and Add to cart are below it, and the accessibility and chat buttons sit over the title.','A shorter photo area, and a bar fixed to the bottom of the screen that always shows the price and the Add to bag button, so they are on the very first screen.','#/p/beaded-mermaid-formal-evening-gown'],
  ['Put fit feedback near the decision','Reviews are far down the page. A review that says the bodice has no stretch is the most useful sentence on the page, but few shoppers will reach it.','Fit notes from customers (height, size ordered, how it fits) show beside the size buttons and in the size help panel.','#/p/sweetheart-neckline-corset-high-slit-prom-dress']];
  return '<div class="wrap"><div class="ph"><div class="bc"><a href="#/">Home</a> / What this concept changes</div><h1>Five fixes, in the order I would test them</h1><p>Everything on the left was checked on thedressoutlet.com on 31 December 2026. These are ideas to test with your analytics, not promises of a result.</p></div><div class="fx" style="margin-bottom:60px">'+R.map(function(r,i){return '<div class="fxr"><div class="n">'+(i+1)+'</div><div><span class="tag">On the live store today</span><h3>'+r[0]+'</h3><p>'+r[1]+'</p></div><div><span class="tag">In this concept</span><p style="margin-top:34px">'+r[2]+'</p><p style="margin-top:12px"><a class="lnk" href="'+r[3]+'">See it</a></p></div></div>'}).join('')+'</div></div>'+brandBand('Want these tested on your live store? That is the work I do.');
 }
@@ -482,7 +484,7 @@ function route(){
  closeAll();document.getElementById('app').onclick=null;var fd=document.getElementById('fdr');fd.onclick=null;fd.oninput=null;if(window.__obs){window.__obs.disconnect();window.__obs=null}document.getElementById('stk').classList.remove('show');document.getElementById('stk').innerHTML='';
  var h=location.hash.replace(/^#/,'')||'/';var a=h.split('/');var v=a[1]||'';var html;
  if(v==='shop')html=viewShop(a[2]);else if(v==='p')html=viewProduct(a[2]);else if(v==='fit')html=viewFit();else if(v==='returns')html=viewReturns();else if(v==='contact')html=viewContact();else if(v==='fixes')html=viewFixes();else html=viewHome();
- document.getElementById('app').innerHTML=html;window.scrollTo(0,0);
+ document.getElementById('app').innerHTML=html;document.body.classList.toggle('pdp',v==='p');window.scrollTo(0,0);
  document.querySelectorAll('#nv a').forEach(function(x){x.classList.toggle('on',x.getAttribute('href')===('#'+h)||(v==='fit'&&x.getAttribute('href')==='#/fit'))});
  document.title=(v==='p'&&find(a[2])?find(a[2]).t+' | ':'')+'The Dress Outlet | Store concept by Michael, Unlikely Technology';
  reveal();
