@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book a Session | The Ark Music Studios (concept design)</title>
+<meta name="description" content="Choose a session type, length and time at The Ark Music Studios in London.">
+<link rel="preload" href="fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-p="book">
+<div id="hdr"></div>
+<main>
+<section class="ph1" style="background:var(--coal)"><div class="wrap" style="padding:64px 0 44px"><span class="kick">Get in the studio</span><h1>Book your session.</h1></div></section>
+<section class="s" style="padding-top:44px"><div class="wrap">
+<div class="steps"><div class="on">1. Service</div><div class="on">2. Date &amp; Time</div><div>3. Your Details</div><div>4. Payment</div><div>5. Confirmation</div></div>
+<div class="bk" id="bk"><div><div class="card"><div class="fg"><label class="f">Session type<select class="in" id="bc"><option>Recording</option><option>Rehearsal</option><option>Production &amp; Mixing</option></select></label><label class="f">Session length<select class="in" id="bl"></select></label><label class="f">Room<select class="in" id="br"><option>Any</option><option>Live Room</option><option>Control Room</option></select></label><label class="f">Preferred date<input class="in" type="date" id="bd"></label></div>
+<div class="tm"><h3>Pick a start time</h3><p class="sub">Open hours run from 8 am to 11 pm. Pick the hour you want to start. The session length is highlighted for you.</p><div class="tr" id="tr"></div><div class="lg"><span><i style="background:var(--ink);border:1px solid var(--line)"></i>Free</span><span><i style="background:var(--gold)"></i>Your session</span><span><i style="background:repeating-linear-gradient(135deg,#1a1815,#1a1815 3px,#26221d 3px,#26221d 6px);border:1px solid var(--line)"></i>Booked</span></div></div>
+<div class="note">Sample availability. On the live site this grid shows your real Bookly calendar.</div></div>
+<form class="card" id="dtl" hidden style="margin-top:24px" data-x><h3 style="font-size:24px;margin-bottom:16px">Your details</h3><div class="fg"><label class="f">First name<input class="in" required></label><label class="f">Last name<input class="in" required></label><label class="f">Email<input class="in" type="email" required></label><label class="f">Phone<input class="in" type="tel"></label><label class="f full">Anything we should know?<textarea class="in"></textarea></label></div><p style="margin-top:18px"><button class="btn" type="submit">Continue to payment</button></p></form></div>
+<aside class="card sum"><h3>Your session</h3><dl><dt>Type</dt><dd id="sc"></dd><dt>Length</dt><dd id="ss"></dd><dt>Room</dt><dd id="sr"></dd><dt>Date</dt><dd id="sd"></dd><dt>Time</dt><dd id="st"></dd></dl><button class="btn" id="go" type="button" disabled>Continue</button><p style="margin-top:14px;font-size:13.5px;color:var(--mut)">The price, deposit and any discount code are shown here from your Bookly settings.</p></aside></div></div></section>
+<div class="mid"></div>
+</main>
+<div id="ftr"></div>
+<script src="app.js"></script>
+</body>
+</html>

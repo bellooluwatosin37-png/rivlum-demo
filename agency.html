@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Music Agency and Talent Directory | The Ark Music Studios (concept design)</title>
+<meta name="description" content="Browse vocalists, players and producers at The Ark Music Agency. Request a custom quote or join the agency.">
+<link rel="preload" href="fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-p="agency">
+<div id="hdr"></div>
+<main>
+<section class="ph1"><div class="wrap"><span class="kick">Music agency</span><h1>The right musician for your project.</h1><p>Browse the directory, open a profile, and request a booking or a custom quote.</p></div></section>
+<section class="s"><div class="wrap"><div class="tools"><div class="tabs" role="group" aria-label="Role"><button class="on" data-r="all" aria-pressed="true">All</button><button data-r="vocals" aria-pressed="false">Vocals</button><button data-r="drums" aria-pressed="false">Drums</button><button data-r="bass" aria-pressed="false">Bass</button><button data-r="keys" aria-pressed="false">Keys</button><button data-r="guitar" aria-pressed="false">Guitar</button><button data-r="production" aria-pressed="false">Production</button></div><input class="in" id="q" type="search" placeholder="Search skills or genre" aria-label="Search the directory"></div>
+<div class="tl" id="tl"></div><p id="empty" hidden style="color:var(--mut);padding:30px 0">No one matches that search yet. Try a different skill or role.</p>
+<div class="note">Sample profiles. Names, photos, audio and rates are added by the Ark team. Each profile can show a photo, bio, skills, audio or video, rates and a booking button.</div></div></section>
+<div class="mid"></div>
+<section class="s alt"><div class="wrap"><div class="sh"><h2>Need something custom, or want to join?</h2><p>Every request is reviewed by the team first. Approved artists appear in the directory.</p></div>
+<div class="split"><form class="card" id="quote" data-demo><h3 style="font-size:26px;margin-bottom:16px">Request a quote</h3><div class="fg"><label class="f">Your name<input class="in" required></label><label class="f">Email<input class="in" type="email" required></label><label class="f full">What do you need?<select class="in"><option>A session musician</option><option>A producer or engineer</option><option>A vocalist</option><option>Something else</option></select></label><label class="f full">Tell us about the project<textarea class="in"></textarea></label></div><p style="margin-top:18px"><button class="btn" type="submit">Request a quote</button></p><div class="ok" role="status">Thank you. In the live site this goes to the Ark team. In this concept nothing is sent.</div></form>
+<form class="card" data-demo><h3 style="font-size:26px;margin-bottom:16px">Join the agency</h3><div class="fg"><label class="f">Your name<input class="in" required></label><label class="f">Email<input class="in" type="email" required></label><label class="f full">Your main role<select class="in"><option>Vocalist</option><option>Instrumentalist</option><option>Producer</option><option>Engineer</option><option>Other</option></select></label><label class="f full">Link to your music<input class="in" type="url" placeholder="https://"></label><label class="f full">A short bio<textarea class="in"></textarea></label></div><p style="margin-top:18px"><button class="btn" type="submit">Send my application</button></p><div class="ok" role="status">Thank you. In the live site your application waits for team approval. In this concept nothing is sent.</div></form></div></div></section>
+</main>
+<div id="ftr"></div>
+<script src="app.js"></script>
+</body>
+</html>
