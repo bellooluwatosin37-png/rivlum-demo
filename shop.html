@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="fonts/rozha.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"><title>Our Sarees | Kranti Priya concept</title></head><body>
+<div class="wrap shead"><h1 class="rz">Our sarees.</h1><p class="sub" style="margin-top:12px" id="cnt"></p>
+<div class="tools"><div class="chips" id="fa"></div><div style="display:flex;gap:10px;flex-wrap:wrap"><label><input type="checkbox" id="ins" style="accent-color:#a8203f"> In stock only</label><select id="so" aria-label="Sort"><option value="f">Featured</option><option value="l">Price low to high</option><option value="h">Price high to low</option><option value="a">A to Z</option></select></div></div>
+<div class="chips" id="pb" style="margin-bottom:26px"></div>
+<div class="pg" id="pg"></div><div style="height:70px"></div></div>
+<script src="data.js"></script><script src="shared.js"></script>
+<script>
+(function(){var fab=['All'];P.forEach(function(p){if(fab.indexOf(p.f)<0)fab.push(p.f)});var st={f:'All',max:+(new URLSearchParams(location.search).get('max'))||0,ins:0,so:'f'};
+var bands=[[0,'Any price'],[1999,'Under 1999'],[2999,'Under 2999'],[3999,'Under 3999'],[4999,'Under 4999']];
+function chips(){document.getElementById('fa').innerHTML=fab.map(function(f){return '<button class="chip'+(st.f==f?' on':'')+'" data-f="'+f+'">'+f+'</button>'}).join('');document.getElementById('pb').innerHTML=bands.map(function(b){return '<button class="chip'+(st.max==b[0]?' on':'')+'" data-m="'+b[0]+'">'+b[1]+'</button>'}).join('')}
+function draw(){var a=P.filter(function(p){return(st.f=='All'||p.f==st.f)&&(!st.max||p.p<=st.max)&&(!st.ins||p.s)});
+if(st.so=='l')a.sort(function(x,y){return x.p-y.p});if(st.so=='h')a.sort(function(x,y){return y.p-x.p});if(st.so=='a')a.sort(function(x,y){return x.n.localeCompare(y.n)});
+document.getElementById('cnt').textContent=a.length+' sarees. Filters, sort and fabric chips work on every phone.';
+document.getElementById('pg').innerHTML=a.length?a.map(card).join(''):'<p>No saree fits that filter. Try a higher price.</p>';observe();chips()}
+document.addEventListener('click',function(e){var t=e.target;if(t.dataset&&t.dataset.f){st.f=t.dataset.f;draw()}if(t.dataset&&t.dataset.m!==undefined){st.max=+t.dataset.m;draw()}});
+document.getElementById('ins').onchange=function(){st.ins=this.checked?1:0;draw()};document.getElementById('so').onchange=function(){st.so=this.value;draw()};draw()})();
+</script></body></html>
