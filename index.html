@@ -36,7 +36,7 @@ header.sc{box-shadow:0 8px 26px rgba(23,20,20,.08)}
 .hero .tx{position:relative;z-index:2;padding:90px 5vw 72px max(28px,calc((100vw - 1320px)/2 + 28px));display:flex;flex-direction:column;justify-content:flex-end}
 .hero .vd{position:relative;overflow:hidden;background:#2b1511}
 .hero .vd video,.hero .vd .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero h1{font-size:clamp(46px,6.4vw,100px);max-width:9ch;font-weight:500}
+.hero h1{font-size:clamp(46px,5.2vw,86px);font-weight:500}
 .hero h1 span{display:block;overflow:hidden}.hero h1 span i{display:block;font-style:normal;transform:translateY(105%);animation:up 1.1s cubic-bezier(.2,.7,.2,1) forwards}
 .hero h1 span:nth-child(2) i{animation-delay:.18s}
 @keyframes up{to{transform:none}}
@@ -52,7 +52,7 @@ section{padding:88px 0}
 .lnk{font-size:13px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px}
 /* date checker */
 .dc{background:var(--sand);padding:0}
-.dci{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:64px 0}
+.dci{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding-top:64px;padding-bottom:64px}
 .dc h2{font-size:clamp(32px,3.8vw,50px)}.dc p.s{color:var(--mut);margin-top:12px;max-width:46ch}
 .dform{background:var(--cream);border:1px solid var(--line);padding:26px}
 .dform label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:8px}
@@ -69,7 +69,7 @@ section{padding:88px 0}
 .tile:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,9,8,.62),rgba(18,9,8,0) 55%)}
 .tile span{position:absolute;left:16px;bottom:16px;right:12px;z-index:2;color:#fff;font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1.05}
 .tile em{display:block;font-family:Jost,sans-serif;font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.85;margin-top:6px}
-.rv{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s cubic-bezier(.2,.7,.2,1)}.rv.in{clip-path:inset(0 0 0 0)}
+.rv img{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}.rv.in img{clip-path:inset(0)}.rv:after,.rv span{opacity:0;transition:opacity .8s .6s}.rv.in:after,.rv.in span{opacity:1}
 .rv2{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s}.rv2.in{opacity:1;transform:none}
 /* grid */
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 18px}
@@ -193,7 +193,7 @@ footer .lg img{height:42px;margin-bottom:16px}
 .wrap{padding:0 20px}section{padding:62px 0}
 .nv{display:none}.burger{display:block}.hd{grid-template-columns:auto 1fr auto;height:64px}.logo{justify-self:center}.logo img{height:36px}.rt .tx{display:none}
 .hero{display:block;min-height:86vh}.hero .vd{position:absolute;inset:0}.hero .vd:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,9,8,.86) 0%,rgba(18,9,8,.35) 55%,rgba(18,9,8,.25) 100%)}.hero .tx{min-height:86vh;padding:90px 20px 48px}.hero .scroll{display:none}
-.dci{grid-template-columns:1fr;gap:26px;padding:48px 0}.fitg{grid-template-columns:1fr;gap:30px}.pol{grid-template-columns:1fr}.pol div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}.pol div{padding:26px 0 10px}
+.dci{grid-template-columns:1fr;gap:26px;padding-top:48px;padding-bottom:48px}.fitg{grid-template-columns:1fr;gap:30px}.pol{grid-template-columns:1fr}.pol div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}.pol div{padding:26px 0 10px}
 .rvw,.two,.ci{grid-template-columns:1fr;gap:34px}
 .shop{grid-template-columns:1fr}.fl{display:none}.fbtn{display:block}
 .pd{grid-template-columns:1fr;gap:28px}.gal{position:static;grid-template-columns:1fr}.th{flex-direction:row;order:2;overflow-x:auto}.th button{width:64px;flex:none}
@@ -210,7 +210,7 @@ footer .lg img{height:42px;margin-bottom:16px}
 .ph{padding:36px 0 18px}
 }
 @media(max-width:360px){.wrap{padding:0 16px}.btn{letter-spacing:.1em;padding:14px 18px}.ss{grid-template-columns:repeat(3,1fr)}.ff input{padding:12px 8px}.hero .cta .btn{width:100%;text-align:center}}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.hero h1 span i{transform:none}.hero p.l,.hero .cta{opacity:1}.rv{clip-path:none}.rv2{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.hero h1 span i{transform:none}.hero p.l,.hero .cta{opacity:1}.rv img{clip-path:none}.rv:after,.rv span{opacity:1}.rv2{opacity:1;transform:none}}
 </style></head><body>
 <div class="cn">Store concept by <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">Michael, Unlikely Technology</a> &middot; <a href="https://michael-unlikelytechnology.web.app/" target="_blank" rel="noopener">michael-unlikelytechnology.web.app</a></div>
 <div class="ann">FREE SHIPPING &nbsp;&middot;&nbsp; CURBSIDE PICKUP IN LOS ANGELES &nbsp;&middot;&nbsp; PRICE MATCH</div>
