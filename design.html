@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Design your shorts | MTM 3D preview</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Space Mono";src:url(fonts/space-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Space Mono";src:url(fonts/space-mono-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Chakra Petch";src:url(fonts/chakra-petch-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:block}
+@font-face{font-family:"Pacifico";src:url(fonts/pacifico-latin-400-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Permanent Marker";src:url(fonts/permanent-marker-latin-400-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Anton";src:url(fonts/anton-latin-400-normal.woff2) format("woff2");font-display:block}
+:root{--ink:#1c1c1c;--line:#dedede;--mute:#5c5c5c}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:"Space Mono",monospace;font-size:13px;line-height:1.5;color:var(--ink);background:#fff;display:flex;flex-direction:column;min-height:100vh}
+.note{background:#000;color:#fff;font:700 11px Inter,sans-serif;text-align:center;padding:9px 10px}
+.bar{background:var(--ink);color:#fff;height:64px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 28px}
+.bar svg{height:34px;width:auto;fill:#fff;display:block}
+.bar nav{display:flex;gap:22px;font:700 12px Inter,sans-serif}
+.bar nav a,.bar nav span{color:#fff;text-decoration:none}
+.bar nav span{border-bottom:1px solid #fff;padding-bottom:2px}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(380px,1fr);min-height:0}
+#stage{position:relative;min-height:520px;overflow:hidden;background:#0b0e14;transition:background .5s}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+#stage.bg0{background:radial-gradient(ellipse 85% 75% at 50% 44%,#7b93b3 0%,#4a5d78 34%,#243145 66%,#0f1520 100%)}
+#stage.bg1{background:radial-gradient(ellipse 75% 65% at 50% 42%,#8a4a3c 0%,#4a2620 40%,#1a0d0b 80%,#0d0706 100%)}
+#stage.bg2{background:radial-gradient(ellipse 75% 65% at 50% 40%,#f6f6f5 0%,#dcdddf 55%,#b4b7bc 100%)}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 62%,rgba(0,0,0,.38) 100%)}
+.bg2::after{background:radial-gradient(ellipse at 50% 45%,transparent 60%,rgba(0,0,0,.12) 100%)!important}
+#floor{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(to bottom,transparent,rgba(255,255,255,.05) 40%,rgba(0,0,0,.25));pointer-events:none;mix-blend-mode:screen}
+.bg2 #floor{display:none}
+.tip{position:absolute;top:18px;left:50%;transform:translateX(-50%);background:#fff;font-size:12px;padding:8px 14px;z-index:3;white-space:nowrap}
+.btns{position:absolute;bottom:14px;z-index:3;display:flex;gap:2px}
+.btns.l{left:14px}.btns.r{right:14px}
+.btns button{min-width:56px;height:46px;padding:0 14px;background:#fff;border:0;font:700 13px Inter,sans-serif;cursor:pointer;color:var(--ink)}
+.btns button:hover{background:#ececec}
+.bgsw{position:absolute;top:18px;right:14px;z-index:3;display:flex;gap:6px}
+.bgsw button{width:26px;height:26px;border:2px solid #fff;cursor:pointer;padding:0;box-shadow:0 0 0 1px #0003}
+.bgsw button.on{outline:2px solid var(--ink);outline-offset:2px}
+#load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;z-index:4;background:#0b0e14;transition:opacity .6s}
+.panel{padding:28px 30px 44px;overflow:auto;border-left:1px solid var(--line)}
+h1{font:700 24px Inter,sans-serif;letter-spacing:-.01em;margin-bottom:18px}
+h2{font:700 15px Inter,sans-serif;margin:26px 0 10px}
+h2:first-child{margin-top:4px}
+.tabs{display:flex;border-bottom:1px solid var(--ink);margin-bottom:22px}
+.tabs button{border:0;background:#fff;padding:13px 16px;font:700 13px Inter,sans-serif;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}
+.part{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:#fff;padding:11px;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink)}
+.part.on{border:2px solid var(--ink);padding:10px}
+.part i{width:30px;height:30px;flex:none;border:1px solid #0002}
+.part b{display:block;font:700 13px Inter,sans-serif}
+.part small{font-size:11px;color:var(--mute)}
+.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:10px}
+.sw button{aspect-ratio:1.5;border:1px solid #0003;cursor:pointer;padding:0}
+.sw button.on{outline:3px solid var(--ink);outline-offset:1px}
+.grp{font-size:11px;color:var(--mute);margin:14px 0 6px}
+label{display:block;font:700 13px Inter,sans-serif;margin:14px 0 6px}
+input[type=text]{width:100%;padding:12px;border:1px solid #9a9ca2;font:700 15px "Space Mono",monospace;text-transform:uppercase;color:var(--ink)}
+input[type=text]::placeholder{text-transform:none;font-weight:400}
+.hint{font-size:12px;color:var(--mute);margin-top:8px;line-height:1.55}
+.seg{display:flex;flex-wrap:wrap;gap:0}
+.seg button{border:1px solid var(--ink);background:#fff;padding:11px 15px;font:400 13px "Space Mono",monospace;cursor:pointer;margin-right:-1px;color:var(--ink)}
+.seg button.on{background:var(--ink);color:#fff}
+.seg button small{display:block;font-size:11px;opacity:.7}
+.dl{width:100%;padding:16px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:700 13px Inter,sans-serif;cursor:pointer}
+.dl:disabled{opacity:.6}
+select{width:100%;padding:12px;border:1px solid #9a9ca2;font:400 14px "Space Mono",monospace;background:#fff;color:var(--ink)}
+.pr{font:400 12px "Space Mono",monospace;color:var(--mute);margin-left:4px}
+input[type=file]{width:100%;font-size:13px}
+.move{display:flex;align-items:center;gap:6px;margin-top:14px;flex-wrap:wrap}
+.move span{font-size:12px;margin-right:6px;color:var(--mute)}
+.move button{width:40px;height:38px;border:1px solid var(--ink);background:#fff;font:700 16px Inter,sans-serif;cursor:pointer;color:var(--ink);padding:0}
+.move button:hover{background:#ececec}
+.move button.rs{width:auto;padding:0 12px;font:400 12px "Space Mono",monospace}
+.sum{margin-top:22px;border-top:1px solid var(--line)}
+.sum div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.sum .tot{font-weight:700}
+.pane{display:none}.pane.on{display:block}
+@media(max-width:860px){
+ html,body{height:auto}
+ main{display:block}
+ #stage{position:sticky;top:0;z-index:10;height:clamp(270px,40vh,400px);min-height:0}
+ .panel{border-left:0;border-top:1px solid var(--line);overflow:visible;padding:20px 18px 48px}
+ .bar{padding:0 16px}.bar nav{gap:14px}
+ .tip{display:none}
+ .bgsw{top:10px;right:10px}.bgsw button{width:22px;height:22px}
+ .btns{bottom:8px}.btns.l{left:8px}
+ .btns.r{display:none}
+ .btns button{min-width:0;height:40px;padding:0 13px;font-size:12px}
+ .tabs button{padding:12px 10px;font-size:12px;flex:1}
+ h1{font-size:22px;margin-bottom:14px}
+ .grid{grid-template-columns:1fr 1fr;gap:6px}
+ .part{padding:9px;gap:9px}.part.on{padding:8px}
+ .sw{gap:6px}
+ .seg button{padding:11px 12px}
+ .move button{width:42px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="note">Preview only. Nothing here changes the live MTM store.</div>
+<div class="bar">
+<nav><a href="./">Shop</a><span>Design yours</span></nav>
+<a href="./" aria-label="Back to shop" style="display:flex;justify-content:center"><svg viewBox="47.8 38.5 357.3 262.6" aria-label="MTM"><path d="M 324.214844 78.933594 L 255.964844 78.933594 L 255.964844 271.609375 L 283.769531 243.808594 L 283.769531 106.734375 L 296.414062 106.734375 L 296.414062 196 L 324.214844 168.199219 L 324.214844 106.734375 L 336.859375 106.734375 L 336.859375 190.71875 L 364.660156 162.917969 L 364.660156 78.933594 Z M 324.214844 78.933594  M 156.585938 78.933594 L 88.339844 78.933594 L 88.339844 162.917969 L 116.140625 190.71875 L 116.140625 106.734375 L 128.785156 106.734375 L 128.785156 168.199219 L 156.585938 196 L 156.585938 106.734375 L 169.230469 106.734375 L 169.230469 243.808594 L 197.03125 271.609375 L 197.03125 78.933594 Z M 156.585938 78.933594  M 47.757812 38.539062 L 75.246094 66.027344 L 213.1875 66.027344 L 213.1875 287.363281 L 226.496094 301.144531 L 240.988281 286.132812 L 240.988281 66.027344 L 377.566406 66.027344 L 405.054688 38.539062 Z M 47.757812 38.539062"/></svg></a>
+<span></span>
+</div>
+<main>
+<section id="stage" class="bg2" aria-label="3D shorts preview">
+ <div id="load"><div><div id="lt">Loading 3D shorts… 0%</div><div style="width:220px;height:3px;background:#2a3140;margin:14px auto 0"><div id="lb" style="height:3px;width:0;background:#fff;transition:width .2s"></div></div></div></div>
+ <div class="tip" id="tip">Tap a part to colour it</div>
+ <div class="bgsw" id="bgsw" aria-label="Backdrop"><button data-b="0" style="background:#2b3442" title="Studio"></button><button data-b="1" style="background:#5a2a24" title="Arena"></button><button data-b="2" class="on" style="background:#d9dadc" title="Light"></button></div>
+ <div id="floor"></div>
+ <div class="btns l"><button data-v="0">Front</button><button data-v="90">Left</button><button data-v="180">Back</button><button data-v="270">Right</button></div>
+ <div class="btns r"><button id="rl" aria-label="Rotate left">←</button><button id="rr" aria-label="Rotate right">→</button><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button></div>
+</section>
+<aside class="panel">
+ <h1>Design your shorts</h1>
+ <div class="tabs"><button class="on" data-t="c">Colours</button><button data-t="n">Names and logos</button><button data-t="o">Size and order</button></div>
+ <div class="pane on" id="p-c">
+  <h2>Fabric</h2>
+  <div class="seg"><button data-fabric="satin" class="on">Satin<small>Shiny</small></button><button data-fabric="micro">Microfibre<small>Matte</small></button></div>
+  <p class="hint">One fabric for the whole short.</p>
+  <h2>Colours</h2>
+  <div class="grid" id="parts"></div>
+  <h2 id="ptitle">Main body</h2>
+  <div id="swatches"></div>
+  <h2>Side panels</h2>
+  <div class="seg"><button data-side="plain" class="on">Plain colour</button><button data-side="pattern">MTM monogram print</button></div>
+  <div id="monotone" style="display:none"><label>Monogram colour</label><div class="seg"><button data-mono="black" class="on">Black</button><button data-mono="white">White</button></div></div>
+  <p class="hint">The side panel colour shows between the marks.</p>
+  <h2>Side badges</h2>
+  <div class="seg" id="badgetog"><button data-b="0" class="on">No badges</button><button data-b="1">Shield badges</button><button data-b="2">Team MTM badges</button></div>
+  <div class="seg" id="teamtone" style="display:none;margin-top:8px"><button data-tt="black" class="on">Black</button><button data-tt="white">White</button></div>
+  <h2>Ribbon</h2>
+  <div class="seg"><button data-rib="none">No ribbon</button><button data-rib="plain">Colour ribbon</button><button data-rib="brand" class="on">Branded ribbon</button></div>
+  <div id="ribup"><label>Where the ribbon runs</label><div class="seg"><button data-rup="0" class="on">Bottom of legs</button><button data-rup="1">Bottom and up the sides</button></div></div>
+  <div id="ribtone"><div class="seg" style="margin-top:10px"><button data-rtone="black" class="on">Black</button><button data-rtone="white">White</button></div></div>
+  <p class="hint">The ribbon always runs along the bottom of each leg. Choose Bottom and up the sides to take it up the edge of each side panel too. A colour ribbon takes any colour from the list. The branded ribbon carries the MTM marks.</p>
+  <h2>Bows</h2>
+  <div class="seg"><button id="bowtog" class="on">Bows: on</button></div>
+ </div>
+ <div class="pane" id="p-n">
+  <h2>Centre front</h2>
+  <div class="seg" data-zone="name"><button data-m="none">None</button><button data-m="text">Text</button><button data-m="logo">Logo</button><button data-m="flag">Flag</button><button data-m="mtm">MTM logo</button></div>
+  <div data-show="name:text">
+   <label for="l1">Name, line 1</label><input id="l1" type="text" maxlength="20" placeholder="Type a name">
+   <label for="l2">Name, line 2</label><input id="l2" type="text" maxlength="20" placeholder="Optional">
+  </div>
+  <div data-show="name:text"><label>Text alignment</label><div class="seg" data-align="name"><button data-al="stagger">Staggered</button><button data-al="left">Left</button><button data-al="center">Centre</button><button data-al="right">Right</button></div></div>
+  <div data-show="name:logo"><label for="fname">Upload logo</label><input id="fname" type="file" accept="image/png,image/jpeg"><div class="seg" data-size="name" style="margin-top:10px"><button data-s="small">Small</button><button data-s="large">Large</button></div><p class="hint">A PNG with a clear background works best. A plain white or black background is removed automatically.</p></div>
+  <div data-show="name:flag"><label for="flagN">Flag</label><select id="flagN"></select><div class="seg" data-size="name" style="margin-top:10px"><button data-s="small">Small</button><button data-s="large">Large</button></div></div>
+  <div data-show="name:mtm"><p class="hint">The large MTM logo. It uses the text colour and outline colour chosen below.</p></div>
+  <div data-show="name:text,logo,flag,mtm"><div class="move" data-move="name"><span>Position and size</span><button data-a="l" aria-label="Move left">←</button><button data-a="r" aria-label="Move right">→</button><button data-a="u" aria-label="Move up">↑</button><button data-a="d" aria-label="Move down">↓</button><button data-a="-" aria-label="Smaller">−</button><button data-a="+" aria-label="Larger">+</button><button data-a="0" class="rs">Reset</button></div></div>
+
+  <h2>Left leg <span class="pr">+£5</span></h2>
+  <div class="seg" data-zone="legL"><button data-m="none">None</button><button data-m="text">Text</button><button data-m="logo">Logo</button><button data-m="flag">Flag</button></div>
+  <div data-show="legL:text"><label for="tl">Left leg text</label><input id="tl" type="text" maxlength="20"></div>
+  <div data-show="legL:text"><label>Text alignment</label><div class="seg" data-align="legL"><button data-al="left">Left</button><button data-al="center">Centre</button><button data-al="right">Right</button></div></div>
+  <div data-show="legL:logo"><label for="fl">Upload logo</label><input id="fl" type="file" accept="image/png,image/jpeg"></div>
+  <div data-show="legL:flag"><label for="flagL">Flag</label><select id="flagL"></select></div>
+  <div data-show="legL:logo,flag"><div class="seg" data-size="legL" style="margin-top:10px"><button data-s="small">Small £5</button><button data-s="large">Large £7</button></div></div>
+  <div data-show="legL:text,logo,flag"><div class="move" data-move="legL"><span>Position and size</span><button data-a="l" aria-label="Move left">←</button><button data-a="r" aria-label="Move right">→</button><button data-a="u" aria-label="Move up">↑</button><button data-a="d" aria-label="Move down">↓</button><button data-a="-" aria-label="Smaller">−</button><button data-a="+" aria-label="Larger">+</button><button data-a="0" class="rs">Reset</button></div></div>
+
+  <h2>Right leg <span class="pr">+£5</span></h2>
+  <div class="seg" data-zone="legR"><button data-m="none">None</button><button data-m="text">Text</button><button data-m="logo">Logo</button><button data-m="flag">Flag</button></div>
+  <div data-show="legR:text"><label for="tr">Right leg text</label><input id="tr" type="text" maxlength="20"></div>
+  <div data-show="legR:text"><label>Text alignment</label><div class="seg" data-align="legR"><button data-al="left">Left</button><button data-al="center">Centre</button><button data-al="right">Right</button></div></div>
+  <div data-show="legR:logo"><label for="fr">Upload logo</label><input id="fr" type="file" accept="image/png,image/jpeg"></div>
+  <div data-show="legR:flag"><label for="flagR">Flag</label><select id="flagR"></select></div>
+  <div data-show="legR:logo,flag"><div class="seg" data-size="legR" style="margin-top:10px"><button data-s="small">Small £5</button><button data-s="large">Large £7</button></div></div>
+  <div data-show="legR:text,logo,flag"><div class="move" data-move="legR"><span>Position and size</span><button data-a="l" aria-label="Move left">←</button><button data-a="r" aria-label="Move right">→</button><button data-a="u" aria-label="Move up">↑</button><button data-a="d" aria-label="Move down">↓</button><button data-a="-" aria-label="Smaller">−</button><button data-a="+" aria-label="Larger">+</button><button data-a="0" class="rs">Reset</button></div></div>
+
+  <h2>Back of left leg <span class="pr">+£5</span></h2>
+  <div class="seg" data-zone="blegL"><button data-m="none">None</button><button data-m="text">Text</button><button data-m="logo">Logo</button><button data-m="flag">Flag</button></div>
+  <div data-show="blegL:text"><label for="tbl">Back left leg text</label><input id="tbl" type="text" maxlength="20"></div>
+  <div data-show="blegL:text"><label>Text alignment</label><div class="seg" data-align="blegL"><button data-al="left">Left</button><button data-al="center">Centre</button><button data-al="right">Right</button></div></div>
+  <div data-show="blegL:logo"><label for="fbl">Upload logo</label><input id="fbl" type="file" accept="image/png,image/jpeg"></div>
+  <div data-show="blegL:flag"><label for="flagBL">Flag</label><select id="flagBL"></select></div>
+  <div data-show="blegL:logo,flag"><div class="seg" data-size="blegL" style="margin-top:10px"><button data-s="small">Small £5</button><button data-s="large">Large £7</button></div></div>
+  <div data-show="blegL:text,logo,flag"><div class="move" data-move="blegL"><span>Position and size</span><button data-a="l" aria-label="Move left">←</button><button data-a="r" aria-label="Move right">→</button><button data-a="u" aria-label="Move up">↑</button><button data-a="d" aria-label="Move down">↓</button><button data-a="-" aria-label="Smaller">−</button><button data-a="+" aria-label="Larger">+</button><button data-a="0" class="rs">Reset</button></div></div>
+
+  <h2>Back of right leg <span class="pr">+£5</span></h2>
+  <div class="seg" data-zone="blegR"><button data-m="none">None</button><button data-m="text">Text</button><button data-m="logo">Logo</button><button data-m="flag">Flag</button></div>
+  <div data-show="blegR:text"><label for="tbr">Back right leg text</label><input id="tbr" type="text" maxlength="20"></div>
+  <div data-show="blegR:text"><label>Text alignment</label><div class="seg" data-align="blegR"><button data-al="left">Left</button><button data-al="center">Centre</button><button data-al="right">Right</button></div></div>
+  <div data-show="blegR:logo"><label for="fbr">Upload logo</label><input id="fbr" type="file" accept="image/png,image/jpeg"></div>
+  <div data-show="blegR:flag"><label for="flagBR">Flag</label><select id="flagBR"></select></div>
+  <div data-show="blegR:logo,flag"><div class="seg" data-size="blegR" style="margin-top:10px"><button data-s="small">Small £5</button><button data-s="large">Large £7</button></div></div>
+  <div data-show="blegR:text,logo,flag"><div class="move" data-move="blegR"><span>Position and size</span><button data-a="l" aria-label="Move left">←</button><button data-a="r" aria-label="Move right">→</button><button data-a="u" aria-label="Move up">↑</button><button data-a="d" aria-label="Move down">↓</button><button data-a="-" aria-label="Smaller">−</button><button data-a="+" aria-label="Larger">+</button><button data-a="0" class="rs">Reset</button></div></div>
+
+  <h2>Back waistband <span class="pr">optional, +£5</span></h2>
+  <label for="tb">Name on the back</label><input id="tb" type="text" maxlength="20" placeholder="Leave empty for none">
+  <div data-show="backwb:text"><label>Text alignment</label><div class="seg" data-align="backwb"><button data-al="left">Left</button><button data-al="center">Centre</button><button data-al="right">Right</button></div></div>
+  <p class="hint">The front waistband always carries the fixed MTM logo.</p>
+  <div data-show="backwb:text"><div class="move" data-move="backwb"><span>Position and size</span><button data-a="l" aria-label="Move left">←</button><button data-a="r" aria-label="Move right">→</button><button data-a="u" aria-label="Move up">↑</button><button data-a="d" aria-label="Move down">↓</button><button data-a="-" aria-label="Smaller">−</button><button data-a="+" aria-label="Larger">+</button><button data-a="0" class="rs">Reset</button></div></div>
+
+  <h2>Back panel <span class="pr">optional extra, price set by MTM</span></h2>
+  <div class="seg" data-zone="backbig"><button data-m="none">None</button><button data-m="text">Text</button><button data-m="mtm">MTM logo</button><button data-m="logo">Logo</button></div>
+  <div data-show="backbig:text"><label for="b1">Big text, line 1</label><input id="b1" type="text" maxlength="20"><label for="b2">Line 2</label><input id="b2" type="text" maxlength="20"></div>
+  <div data-show="backbig:text"><label>Text alignment</label><div class="seg" data-align="backbig"><button data-al="left">Left</button><button data-al="center">Centre</button><button data-al="right">Right</button></div></div>
+  <div data-show="backbig:logo"><label for="fb">Upload logo</label><input id="fb" type="file" accept="image/png,image/jpeg"></div>
+  <div data-show="backbig:text,mtm,logo"><div class="move" data-move="backbig"><span>Position and size</span><button data-a="l" aria-label="Move left">←</button><button data-a="r" aria-label="Move right">→</button><button data-a="u" aria-label="Move up">↑</button><button data-a="d" aria-label="Move down">↓</button><button data-a="-" aria-label="Smaller">−</button><button data-a="+" aria-label="Larger">+</button><button data-a="0" class="rs">Reset</button></div></div>
+
+  <h2>Lettering style</h2>
+  <select id="fontsel"><option value="block">Block</option><option value="tall">Tall</option><option value="script">Script</option><option value="brush">Brush</option></select>
+  <h2>Finish</h2>
+  <div class="seg"><button data-finish="embroidery" class="on">Embroidery</button><button data-finish="patch">Patch</button><button data-finish="sublimation">Sublimation</button></div>
+  <p class="hint">Embroidery is stitched and raised. A patch is a thicker sewn-on piece. Sublimation is printed flat into the fabric.</p>
+  <h2>Text colour</h2>
+  <div id="tsw"></div>
+  <h2>Text outline</h2>
+  <div class="seg" id="outl"><button data-o="0">None</button><button data-o="1">Outline</button></div>
+  <div id="usw"></div>
+ </div>
+ <div id="toast" style="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1c1c1c;color:#fff;font:700 13px Inter,sans-serif;padding:14px 18px;z-index:20;display:none;max-width:90vw;text-align:center"></div>
+ <div class="pane" id="p-o">
+  <h2>Size</h2>
+  <div class="seg" id="sizes"></div>
+  <p class="hint">Measurements for each size will be added from the official MTM size chart.</p>
+  <label for="qty">Quantity</label><input id="qty" type="number" min="1" max="999" value="1" style="width:110px;padding:12px;border:1px solid #9a9ca2;font:700 15px 'Space Mono',monospace">
+  <div style="margin-top:22px"><button id="cart" class="dl" style="margin-bottom:10px">Add to cart · £100.00 (preview)</button><button id="sheet" class="dl" style="background:#fff;color:#1c1c1c">Download production sheet (PDF)</button></div>
+  <div id="sumlist" class="sum"></div>
+  <p class="hint">A one-page sheet for the factory: four views, every colour, all text and the chosen size.</p>
+ </div>
+</aside>
+</main>
+<script type="importmap">{"imports":{"three":"./v/three.module.js"}}</script>
+<script type="module" src="main.js?v=39"></script>
+</body>
+</html>
